@@ -282,6 +282,11 @@ details.adv .fg{box-shadow:none}
 .onum{border-radius:9px}
 .toast{background:var(--ink);border-radius:14px}
 dialog{border-radius:var(--r)}
+.grow td{background:#fafbff}
+.pwho{background:#eef1ff;border-left:3px solid #2f54eb;border-radius:8px;padding:6px 8px;margin:0 0 6px;font-size:11px}.pwho b{color:#2f54eb}.pwho p{margin:3px 0 0;color:#5d6583}
+.po.na{border:1.5px dashed #c9d0ea;background:transparent}
+.pgrid{display:grid;gap:5px}.pgr{background:#fff;border-radius:8px;padding:6px 7px;font-size:11px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.pgr div{display:flex;gap:3px;margin-top:4px;align-items:center}.pgr i{width:14px;height:14px;border-radius:50%;opacity:.6}.pgr u{text-decoration:none;font-size:9.5px;color:#5d6583;background:#f1f3f8;border-radius:5px;padding:1px 5px;margin-left:2px}
 /* 언어 탭: 동그란 국기 */
 .ltabs{gap:6px}
 .ltabs button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:13px}
@@ -316,7 +321,7 @@ dialog{border-radius:var(--r)}
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbznViu76RBQkllGVUk-A_4ajY1rnLgGShpj_VE-hxbH2F1upghjizTDMC4lQtwjh41Bkg/exec',              // 예: 'https://script.google.com/macros/s/AKfy.../exec'
   DEMO_PASSWORD: 'demo',    // 데모 모드 관리자 비밀번호 (실서비스는 Apps Script 쪽 ADMIN_PW 사용)
-  VERSION: '0.9.1'
+  VERSION: '1.0.0'
 };
 
 const LANGS = [
@@ -387,28 +392,37 @@ const DEFAULT_SURVEY = (() => {
     ({ id, type, title: L(title), text: L(text), note: L(note), options: opts(labels), required: true, ...x });
 
   const SAT = ['매우 만족', '만족', '보통', '불만족', '매우 불만족'];
+  const SQ1 = { cond: { q: 'SQ', in: [1] } };   // 공동교육과정 수업 참여자
+  const SQ2 = { cond: { q: 'SQ', in: [2] } };   // 비교과 프로그램 참여자
+  const WHO1 = '공동교육과정 수업 참여자만 응답';
+  const WHO2 = '비교과 프로그램 참여자만 응답';
+  const COURSES = '대학한국어1, 경북학의이해1, 로컬이슈해결(PBL), 디지털문해력, 인공지능(AI)기초, 정보능력, 데이터비즈니스분석, 경북학2, 한국어와한국문화II, 글로벌경영, 대학수학기초, 한국법률과 생활';
+  /* 표 형식(교과목별·분야별) 만족도: 행 = 보기, 열 = 5점 척도 + '해당 없음' */
+  const grid = (id, title, text, note, rows, na, x = {}) =>
+    ({ id, type: 'grid', title: L(title), text: L(text), note: L(note), options: opts(rows), cols: SAT.map((t) => ({ t: L(t) })), na: L(na), required: true, ...x });
 
   const meta = {
-    kicker: L('교육부 RISE 사업'),
+    kicker: L('경상북도 앵커 사업'),
     title: L('MEGAversity 연합대학 참여 유학생 만족도 조사'),
     org: L('조사기관 경운대학교 · 조사 수행기관 한국교육공학연구소'),
     notice: L('통계법 제33조(비밀의 보호 등) — 통계작성과정에서 알려진 사항으로서 개인 또는 법인이나 단체의 비밀에 속하는 사항은 보호되어야 한다.'),
     intro: L([
       '안녕하십니까?',
-      "본 설문조사는 교육부 RISE(지역혁신중심대학지원체계) 사업의 일환으로 추진되는 'MEGAversity 연합대학' 프로그램에 참여한 외국인 유학생 여러분의 교육만족도를 진단하고, 향후 유학생 맞춤형 교육과정 고도화 및 지역정주지원정책을 수립하기 위해 실시됩니다.",
+      "본 설문조사는 경상북도 앵커(지역성장 인재양성체계) 사업의 일환으로 추진되는 'MEGAversity 연합대학' 프로그램에 참여한 외국인 유학생 여러분의 교육만족도를 진단하고, 향후 유학생 맞춤형 교육과정 고도화 및 지역정주지원정책을 수립하기 위해 실시됩니다.",
+      '모든 응답은 익명으로 처리되며, 설문 결과는 프로그램 개선 및 유학생 취업·정착 지원 정책 수립을 위한 기초자료로만 활용됩니다. 여러분의 소중한 참여를 부탁드립니다.',
       '## MEGAversity 연합대학사업 소개',
       '### 1. MEGAversity 연합대학사업이란?',
-      "'MEGAversity 연합대학'은 경운대학교(주관대학), 국립금오공과대학교, 구미대학교 3개 대학이 대학 간 경계를 허물고, 교육자원과 캠퍼스 인프라를 공유·결합하여 운영하는 경북지역 기반 연합교육체계입니다. 유학생 유치수량의 확대를 넘어 교육의 질적 고도화 및 지역정주형 글로벌 인재 양성을 핵심목적으로 하고 있습니다.",
+      "'MEGAversity 연합대학'은 경운대학교(주관대학), 국립금오공과대학교, 구미대학교 3개 대학이 대학 간 경계를 허물고, 교육자원과 캠퍼스 인프라를 공유·결합하여 운영하는 경북지역 기반 연합교육체계입니다. 외국인 유학생 여러분이 질 높은 교육을 받고, 졸업 후 경북 지역에 정착하여 활약하는 글로벌 인재로 성장하도록 돕는 것을 핵심목적으로 하고 있습니다.",
       '### 2. 주요 교육체계(3대 핵심축)',
-      '- 공동교육과정(교과): 3개 대학연합 교과목 운영(글로벌연합캠퍼스 기반 온·오프라인 병행 및 이동수업)',
-      '- 비교과프로그램: K-Culture 문화체험, 지역산업체 현장견학, 취업·비자 특강, 3개 대학 연합학생 교류',
-      '- 한국어 및 지역학(경북학) 교육: 한국어 어휘·실무능력 강화 및 경북지역 문화·산업이해를 통한 정주기반 마련',
+      '- 공동교육과정(교과): 3개 대학 연합 교과목 운영(글로벌연합캠퍼스 기반 온·오프라인 병행 및 이동수업)',
+      '- 비교과프로그램: K-Culture 문화체험, 한국어 학습 지원, 지역산업체 현장견학, 취업·비자 특강, 3개 대학 연합학생 교류',
+      '- 한국어 및 경북학 교육: 한국어 어휘·실무능력 강화 및 경북지역 문화·산업이해를 통한 정주기반 마련',
       '### 3. 사업의 최종목표',
       '교육(Teaching) → 교류(Networking) → 지원(Support) → 정주(Settlement)의 선순환 체계를 구축하여, 유학생 여러분의 학업 성공을 도모하고 졸업 후 경북지역 내 우수기업 취업 및 안정적인 지역정착을 종합 지원합니다.',
       '## Survey Guidelines',
-      '- 조사 대상: 경운대학교, 국립금오공과대학교, 구미대학교 MEGAversity 참여 유학생',
+      '- 조사 대상: MEGAversity 연합대학(경운대학교, 국립금오공과대학교, 구미대학교) 참여 외국인 유학생',
       '- 소요 시간: 약 10분 내외',
-      '※ RISE: 지역혁신중심 대학지원체계(Regional Innovation System & Education)의 약자로, 대학이 지역 혁신의 핵심 주체가 되어 지자체, 산업체와 협력하며 지역 특화 산업과 연계된 인재를 양성하고 지역 발전을 이끄는 것을 목표로 하는 교육부의 지역균형발전 사업'
+      "※ 앵커(ANCHOR): 교육부가 2026년 4월 기존 '지역혁신중심 대학지원체계(RISE)'를 재구조화한 '지역성장 인재양성체계'의 명칭으로, 지방정부(경상북도)가 지역발전전략과 연계하여 대학을 직접 지원하는 사업. 지역 인재가 지역에서 배우고 일하며 정착하는 생태계 조성을 목표로 함"
     ].join('\n')),
     date: L('2026년 12월 경운대학교'),
     thanks: L('소중한 의견 감사합니다.')
@@ -416,54 +430,70 @@ const DEFAULT_SURVEY = (() => {
 
   const items = [
     sec('S1', 'I. 프로그램 인지도 및 프로그램 세부 만족도', 'Program Awareness & Program Details Satisfaction'),
-    scale('Q1', '', "귀하는 'MEGAversity 연합대학' 사업에 대해 사전에 어느 정도로 알고 계셨습니까?",
+    scale('Q1', '', "귀하는 'MEGAversity 연합대학'에 대해 사전에 어느 정도로 알고 계셨습니까?",
       ['매우 잘 알고 있었다', '어느 정도 알고 있었다', '이름 정도는 들어봤다 (보통)', '잘 몰랐다', '전혀 몰랐다 (이번에 처음 알게 됨)']),
-    pick('Q1-1', 'single', '정보 습득 경로', '본 사업에 대한 정보를 주로 어떤 경로를 통해 처음 접하셨습니까?', '1개 선택',
-      ['소속학과/대학홈페이지 및 공식 공지사항', '대학공식 SNS (인스타그램, 유튜브 등)', '유학생지원센터/국제교류처 안내(메일, 단톡방 등)',
-       '지도교수님 또는 친구·선후배 추천', '캠퍼스 내 포스터, 현수막, 리플렛', '기타*'], { sub: true }),
-    pick('Q1-2', 'single', '참여 결정 계기', '본 프로그램에 참여하게 된 가장 결정적인 계기는 무엇입니까?', '1개 선택',
-      ['타 대학 학생들과의 교류 및 네트워크 형성', '새로운 교과/비교과 학습 경험 및 학점 이수', '한국어능력 향상 및 지역문화(경북학) 이해',
-       '장학금 및 프로그램 참여 혜택 지원', '지도교수/유학생지원센터의 적극 권유'], { sub: true }),
-    scale('Q2', '', "MEGAversity의 '공동 교육과정(수업)' 전반에 대해 얼마나 만족하십니까?", SAT),
-    scale('Q2-1', '수업 내 배려 및 지원', '수업 진행 시 외국인 유학생을 위한 배려(쉬운 한국어 설명, 질의응답 대응 등)가 충분히 제공되었습니까?',
-      ['매우 충분', '충분', '보통', '부족', '매우 부족'], { sub: true }),
-    pick('Q2-2', 'multi', '우선 개선 요인', '공동 교육과정 수업에서 향후 가장 우선적으로 개선되어야 할 부분은 무엇입니까?', '최대 2개 선택',
+    pick('Q1-1', 'single', '정보 습득 경로', 'MEGAversity 연합대학에 대한 정보를 주로 어떤 경로를 통해 처음 접하셨습니까?', '1개 선택',
+      ['소속학과/대학홈페이지 및 공식 공지사항', '대학공식 SNS (인스타그램, 유튜브 등)', 'MEGAversity 연합대학 안내(단톡방 등)',
+       '소속 대학 국제처(유학생 담당 부서) 안내(단톡방 등)', '교수님 또는 친구·선후배 추천', '캠퍼스 내 포스터, 현수막, 리플렛', '기타*'], { sub: true }),
+    pick('SQ', 'multi', '참여 프로그램', '2026학년도에 귀하가 참여한 MEGAversity 연합대학 프로그램을 모두 선택해 주십시오.', '복수 응답 가능',
+      ['공동교육과정 수업(교과): ' + COURSES + ' 중 1과목 이상 수강',
+       '비교과 프로그램: 한국어 학습 지원(TOPIK 대비반, 합창반 등), 이룸 입학식·체육대회, 경북학 연계 지역탐방·한국문화 체험, Super Job Day·취업·진로 프로그램 등 1개 이상 참여']),
+    pick('Q1-2', 'single', '참여 결정 계기', 'MEGAversity 연합대학 비교과 프로그램에 참여하게 된 가장 결정적인 계기는 무엇입니까?', '1개 선택',
+      ['타 대학 학생들과의 교류 및 네트워크 형성', '새로운 학습·체험 경험 및 역량 개발', '한국어능력 향상 및 경북 지역문화 이해',
+       '장학금 및 프로그램 참여 혜택 지원', '교수님, 소속 대학 국제처 또는 친구·선후배의 권유', '기타*'], { sub: true, who: L(WHO2), ...SQ2 }),
+    scale('Q2', '', 'MEGAversity 연합대학 공동교육과정 수업 전반에 대해 얼마나 만족하십니까?', SAT,
+      { who: L(WHO1 + '\n※ MEGAversity 연합대학 공동교육과정 수업은 경운대, 국립금오공대, 구미대가 함께 운영하는 교과목으로 ' + COURSES + ' 등의 수업을 말합니다.'), ...SQ1 }),
+    grid('Q2-1', '교과목별 만족도', '귀하가 수강한 MEGAversity 연합대학 공동교육과정 교과목별로 만족도를 선택해 주십시오.', "수강하지 않은 과목은 '수강 안 함'에 표시",
+      ['[1학기] 대학한국어1', '[1학기] 경북학의이해1', '[1학기] 로컬이슈해결(PBL)', '[1학기] 디지털문해력', '[1학기] 인공지능(AI)기초', '[1학기] 정보능력',
+       '[1학기] 데이터비즈니스분석', '[2학기] 경북학2', '[2학기] 한국어와한국문화II', '[2학기] 글로벌경영', '[2학기] 대학수학기초', '[2학기] 한국법률과 생활', '기타 과목*'],
+      '수강 안 함', { sub: true, ...SQ1 }),
+    scale('Q2-2', '언어적 보조', '수업 진행 시 외국인 유학생을 위한 언어적 보조(쉬운 한국어 또는 영어 설명, 질의응답 대응 등)가 충분히 제공되었습니까?',
+      ['매우 충분', '충분', '보통', '부족', '매우 부족'], { sub: true, ...SQ1 }),
+    pick('Q2-3', 'multi', '우선 개선 요인', '공동교육과정 수업에서 향후 가장 우선적으로 개선되어야 할 부분은 무엇입니까?', '최대 2개 선택',
       ['강의내용 및 난이도 조절(유학생 한국어 수준 고려)', '교재 및 수업 보조자료의 품질(다국어 번역 및 요약본 제공)', '교수자의 강의 전달력 및 외국인 학생과의 소통',
-       '성적평가 방식의 공정성 및 명확한 기준 안내', '수업 시간표 편성(소속대학 정규수업과의 충돌 방지)', '기타*'], { sub: true, max: 2 }),
-    scale('Q3', '', "3개 대학 학생이 함께 참여하는 '교과(수업)' 프로그램 전반에 대한 귀하의 전반적인 만족도는 어떻습니까?", SAT),
+       '성적평가 방식의 공정성 및 명확한 기준 안내', '!특별히 개선할 점 없음', '기타*'], { sub: true, max: 2, ...SQ1 }),
+    scale('Q3', '', "3개 대학 학생이 함께 참여하는 '교과(수업)' 프로그램 전반에 대한 귀하의 전반적인 만족도는 어떻습니까?", SAT, SQ1),
     scale('Q3-1', '연합 운영 방식의 효과성', '타 대학 학생들과 함께 수업을 듣는 운영 방식(이동수업, 온·오프라인 병행 등)이 학습에 얼마나 효과적이었습니까?',
-      ['매우 효과적임', '효과적임', '보통', '별로 효과적이지 않음', '매우 효과적이지 않음'], { sub: true }),
-    pick('Q3-2', 'single', '수업 참여 애로사항', '연합교과 수업참여 시 느꼈던 가장 큰 어려움은 무엇입니까?', '1개 선택',
-      ['대학 간 이동거리 및 셔틀버스 배차 시간 불편', '소속대학 정규수업/일정과 시간표 중복', '한국인 및 타 대학 학생들과의 팀 프로젝트/소통 부담',
-       '생각보다 높았던 수업 난이도 및 전공용어 이해 부담', '특별한 어려움 없음', '기타*'], { sub: true }),
-    scale('Q4', '', "3개 대학 학생이 함께 참여하는 '비교과(특강, 체험 등)' 프로그램 전반에 대한 귀하의 전반적인 만족도는 어떻습니까?", SAT),
-    pick('Q4-1', 'single', '유익했던 프로그램 유형', '참여했던 비교과 활동 중 가장 유익했던 프로그램 유형은 무엇입니까?', '1개 선택',
-      ['K-Culture 및 지역문화 탐방·체험', '지역기업 현장 견학 및 산업체 탐방', '취업·비자 특강 및 전공 관련 역량강화 특강',
-       '3개 대학 학생 연합네트워킹 및 친목 행사', '한국어(TOPIK) 집중 자격증 준비반'], { sub: true }),
-    pick('Q4-2', 'single', '운영 개선점', '비교과 프로그램의 만족도를 높이기 위해 가장 개선되어야 할 점은 무엇입니까?', '1개 선택',
-      ['모임/행사 개최 장소의 접근성 향상', '주말/방학 등 참여 가능한 시간대 다양화', '모집 및 신청 공지 기간의 사전에 넉넉한 확보',
-       '모집인원 확대 및 선발기회 균등 제공', '프로그램 내용의 체계화 및 질적 향상', '기타*'], { sub: true }),
-    scale('Q5', '', '공동 교육과정(수업)의 난이도와 내용은 귀하의 한국어 실력이나 전공 수준에 적절했습니까?',
-      ['매우 적절', '적절', '보통', '부적절', '매우 부적절']),
+      ['매우 효과적임', '효과적임', '보통', '별로 효과적이지 않음', '매우 효과적이지 않음'], { sub: true, ...SQ1 }),
+    pick('Q3-2', 'single', '수업 참여 애로사항', '공동교육과정 수업 참여 시 느꼈던 가장 큰 어려움은 무엇입니까?', '1개 선택',
+      ['대학 간 이동거리 및 셔틀버스 배차 시간 불편', '소속대학 정규수업/일정과 시간표 중복', '타 대학 학생들과의 팀 프로젝트/소통 부담',
+       '생각보다 높았던 수업 난이도 및 전공용어 이해 부담', '특별한 어려움 없음', '기타*'], { sub: true, ...SQ1 }),
+    scale('Q4', '', 'MEGAversity 연합대학 비교과 프로그램(3개 대학 공동 프로그램과 글로벌연합캠퍼스 운영 프로그램 모두 포함, 예: Super Job Day, 체육대회, 이룸 입학식, 경북학 연계 지역탐방·산업투어, SNS 자격증 프로그램 등) 전반에 대한 귀하의 전반적인 만족도는 어떻습니까?', SAT,
+      { who: L(WHO2), ...SQ2 }),
+    grid('Q4-1', '분야별 만족도', '귀하가 참여한 MEGAversity 연합대학 비교과 프로그램의 분야별 만족도를 선택해 주십시오.', "참여하지 않은 분야는 '참여 안 함'에 표시",
+      ['① 한국어·학습 지원 (온라인 사전교육, 기초한국어, TOPIK 대비반, 한국어 말하기 대회, 합창반 등)',
+       '② 대학생활 적응·공동체 (이룸 입학식, 체육대회, 플로깅데이 등)',
+       '③ 한국문화·경북학 체험 (한국문화 체험, 경북학 연계 지역탐방·산업투어, 글로벌 컬처 페스티벌, 쇼츠 컨테스트 등)',
+       '④ 전공·진로 역량 (Super Job Day, 외국인유학생 취업박람회, 진로교육·직무멘토링, SNS마케팅 자격증 등)'],
+      '참여 안 함', { sub: true, ...SQ2 }),
+    pick('Q4-2', 'single', '유익했던 프로그램 유형', '참여했던 비교과 활동 중 가장 유익했던 프로그램 유형은 무엇입니까?', '1개 선택',
+      ['한국어·학습 지원', '대학생활 적응·공동체', '한국문화·경북학 체험', '전공·진로 역량', '기타*'], { sub: true, ...SQ2 }),
+    pick('Q4-3', 'single', '운영 개선점', '비교과 프로그램의 만족도를 높이기 위해 가장 개선되어야 할 점은 무엇입니까?', '1개 선택',
+      ['행사 개최 장소의 접근성 향상', '주말/방학 등 참여 가능한 시간대 다양화', '모집 및 신청 공지 기간의 사전에 넉넉한 확보',
+       '모집인원 확대 및 더 많은 학생의 참여 기회 제공', '프로그램 내용의 체계화 및 질적 향상', '특별히 개선할 점 없음', '기타*'], { sub: true, ...SQ2 }),
+    scale('Q5', '', '공동교육과정 수업의 난이도와 내용은 귀하의 한국어(영어 트랙은 영어) 실력이나 전공 수준에 적절했습니까?',
+      ['매우 적절', '적절', '보통', '부적절', '매우 부적절'], { who: L(WHO1), ...SQ1 }),
     scale('Q5-1', '한국어 이해 부담도', '수업 중 한국어 어휘나 전공 용어를 이해하는 데 어느 정도의 어려움을 겪으셨습니까?',
-      ['전혀 어렵지 않음', '별로 어렵지 않음', '보통', '약간 어려움', '매우 어려움'], { sub: true }),
+      ['전혀 어렵지 않음', '별로 어렵지 않음', '보통', '약간 어려움', '매우 어려움'], { sub: true, note: L('한국어 트랙 수강생만 응답'), na: L('해당 없음(영어 트랙 수강생)'), ...SQ1 }),
     pick('Q5-2', 'multi', '학습 지원 제도 수요', '수업 이해도를 높이기 위해 대학 측에서 우선적으로 제공해 주길 바라는 지원은 무엇입니까?', '최대 2개 선택',
       ['강의핵심 요약본 및 다국어 자막/번역자료', '한국인 학생 1:1 멘토링/튜터링 연계 지원', '복습을 위한 강의녹화본(VOD) 재시청 서비스',
-       '주요 전공용어집/비즈니스 한국어 용어사전', '교수님과의 1:1 질의응답(오피스아워) 활성화', '기타*'], { sub: true, max: 2 }),
-    scale('Q6', '', '한국어 교육 및 지역학(경북학) 프로그램이 향후 지역(경북) 취업 및 정주에 어느 정도로 도움이 된다고 생각하십니까?',
-      ['매우 도움이 된다', '도움이 되는 편이다', '보통이다', '별로 도움이 되지 않는다', '전혀 도움이 되지 않는다']),
-    pick('Q6-1', 'single', '교육 내용의 실질적 유익성', '한국어 교육 및 지역학(경북학) 프로그램 내용 중 본인의 지역사회 이해 및 생활·취업 준비에 가장 실질적으로 유익했던 부분은 무엇입니까?', '1개 선택',
+       '주요 전공용어집/비즈니스 한국어 용어사전', '교수님과의 1:1 질의응답(오피스아워) 활성화', '!추가 지원이 필요 없음', '기타*'], { sub: true, max: 2, ...SQ1 }),
+    scale('Q6', '', '한국어 교육 및 경북학 프로그램이 향후 지역(경북) 취업 및 정주에 어느 정도로 도움이 된다고 생각하십니까?',
+      ['매우 도움이 된다', '도움이 되는 편이다', '보통이다', '별로 도움이 되지 않는다', '전혀 도움이 되지 않는다'],
+      { who: L('한국어 교육 또는 경북학 수업 참여자만 응답'), na: L('해당 없음(한국어 교육·경북학 수업 미참여)') }),
+    pick('Q6-1', 'single', '교육 내용의 실질적 유익성', '한국어 교육 및 경북학 프로그램 내용 중 본인의 경상북도 이해 및 생활·취업 준비에 가장 실질적으로 유익했던 부분은 무엇입니까?', '1개 선택',
       ['실전 비즈니스 한국어 및 직무 관련 전문 어휘 학습', '경북 지역 역사·문화·생활 환경 및 거주 정보 이해', '경북 지역 주요 산업(IT, 공학, 보건 등) 및 기업 채용 정보 안내',
-       'TOPIK(한국어능력시험) 대비 및 언어 자격 취득 지원', '한국 사회 문화 적응 및 타 대학 학생과의 소통 역량 강화', '기타*'], { sub: true }),
+       'TOPIK(한국어능력시험) 대비 및 언어 자격 취득 지원', '한국 사회 문화 적응 및 타 대학 학생과의 소통 역량 강화', '기타*', '해당 없음(한국어 교육·경북학 수업 미참여)'],
+      { sub: true, cond: { q: 'Q6', in: [1, 2, 3, 4, 5] } }),
     pick('Q6-2', 'multi', '지역 정착 장벽 요인', '졸업 후 지역 내 정착을 결정할 때 가장 우려되거나 보완이 필요한 부분은 무엇입니까?', '최대 2개 선택',
       ['지역 내 유학생 채용 기업 및 구인 정보 부족', '비자(E-7 취업비자, F-2-R 지역특화비자 등) 발급 및 체류자격 문제', '실전 비즈니스 한국어 및 직무역량 부족',
-       '지역정주 여건(주거환경, 대중교통, 편의시설 등)', '대도시(수도권) 선호 및 임금/복지 격차', '기타*'], { sub: true, max: 2 }),
+       '지역정주 여건(주거환경, 대중교통, 편의시설 등)', '대도시(수도권) 선호 및 임금/복지 격차', '!특별히 우려되는 점 없음', '기타*'], { sub: true, max: 2, who: L('모든 응답자') }),
 
     sec('S2', 'II. 프로그램 운영 만족도 및 개선 방향', 'Program Operation Satisfaction and Improvement Directions'),
     scale('Q7', '', '다른 대학 학생들과의 교류 기회는 충분히 제공되었다고 생각하십니까?',
       ['매우 충분했다', '충분했다', '보통이었다', '부족했다', '매우 부족했다']),
     pick('Q7-1', 'single', '주요 교류 대상', '교류과정에서 주로 어떤 학생들과의 관계 형성이 가장 활발했습니까?', '1개 선택',
-      ['타 대학의 외국인 유학생', '타 대학의 한국인 학생', '소속대학의 유학생 및 한국인 동료', '모든 학생과 고르게 교류함', '교류기회가 적어 친밀도를 쌓지 못함'], { sub: true }),
+      ['타 대학의 외국인 유학생', '소속 대학의 외국인 유학생', '한국인 학생(소속 대학·타 대학)', '모든 학생과 고르게 교류함', '교류기회가 적어 친밀도를 쌓지 못함', '기타*'], { sub: true }),
     pick('Q7-2', 'single', '교류 어려움의 사유', '타 대학 학생들과의 교류활동 진행 시 느낀 가장 큰 어려움은 무엇이었습니까?', '1개 선택',
       ['언어 및 소통의 장벽', '지속적으로 소통할 수 있는 모임 공간 및 시간 부족', '대학 간 이동거리 및 시간 조율의 부담', '문화적 차이 및 초반의 서먹함',
        '특별한 어려움 없음', '기타*'], { sub: true }),
@@ -471,17 +501,19 @@ const DEFAULT_SURVEY = (() => {
       ['매우 원활했다', '원활했다', '보통이었다', '원활하지 않았다', '매우 원활하지 않았다']),
     scale('Q8-1', '정보 전달의 신속·정확성', '프로그램 일정, 이동수단(셔틀버스 등), 준비사항에 대한 안내가 적시에 명확하게 전달되었습니까?',
       ['매우 명확', '명확', '보통', '미흡', '매우 미흡'], { sub: true }),
-    pick('Q9', 'multi', '', 'MEGAversity 연합대학 사업 참여 중 가장 만족스러웠던 점을 1~2가지 선택해 주십시오.', '최대 2개 선택',
-      ['다양한 대학의 학생들과 교류할 수 있었던 점', '새로운 캠퍼스(글로벌연합캠퍼스) 시설을 이용할 수 있었던 점', '공동 교육과정을 통해 새로운 학습 경험을 한 점',
-       '한국어 교육 및 지역학(경북학) 프로그램이 도움이 된 점', '함께 참여하는 비교과 프로그램(문화체험, 특강 등)이 유익했던 점', '기타*'], { max: 2 }),
+    pick('Q9', 'multi', '', 'MEGAversity 연합대학 참여 중 가장 만족스러웠던 점을 최대 2개까지 선택해 주십시오.', '최대 2개 선택',
+      ['다양한 대학의 학생들과 교류할 수 있었던 점', '새로운 캠퍼스(글로벌연합캠퍼스) 시설을 이용할 수 있었던 점', '공동교육과정 수업을 통해 새로운 학습 경험을 한 점',
+       '한국어 교육 및 경북학 프로그램이 도움이 된 점', '함께 참여하는 비교과 프로그램(문화체험, 특강 등)이 유익했던 점',
+       '상담·학사·생활 안내, 셔틀버스 운행 등 학생 지원을 받을 수 있었던 점', '기타*'], { max: 2 }),
     scale('Q9-1', '추천 의향', '동료 유학생이나 후배들에게 MEGAversity 연합대학 프로그램 참여를 추천하시겠습니까?',
       ['적극 추천', '추천하는 편', '보통', '별로 추천 안 함', '전혀 추천 안 함'], { sub: true }),
-    pick('Q10', 'multi', '', '글로벌연합캠퍼스 등 관련 시설 이용이나 이동 과정에서 가장 우선적으로 개선되어야 할 점은 무엇입니까?', '복수 응답 가능',
-      ['대학 간 이동셔틀버스 운행 횟수 증편 및 배차시간 최적화', '타 대학 캠퍼스 내 편의시설(식당, 카페, 휴게공간) 이용 접근성', '강의실 내 Wi-Fi 및 IT/학습 기자재 환경 개선',
-       '시설 위치 및 이용수칙에 대한 사전 다국어 안내', '!특별히 불편한 점 없음', '기타*']),
-    pick('Q11', 'multi', '', '향후 MEGAversity 연합대학에서 가장 우선적으로 신설되길 희망하는 프로그램은 무엇입니까?', '복수 응답 가능',
+    scale('Q9-2', '전반적 만족도', 'MEGAversity 연합대학 프로그램(공동교육과정 수업·비교과 프로그램 등) 참여 경험 전반에 대해 얼마나 만족하십니까?', SAT, { sub: true }),
+    pick('Q10', 'multi', '', '글로벌연합캠퍼스 등 관련 시설 이용이나 이동 과정에서 가장 우선적으로 개선되어야 할 점은 무엇입니까?', '최대 2개 선택',
+      ['대학 간 이동셔틀버스 운행 횟수 증편 및 배차시간 최적화', '글로벌연합캠퍼스 내 휴게·자습 공간(라운지 등) 확충', '강의실 내 Wi-Fi 및 IT/학습 기자재 환경 개선',
+       '시설 위치 및 이용수칙에 대한 사전 다국어 안내', '!특별히 불편한 점 없음', '기타*'], { max: 2 }),
+    pick('Q11', 'multi', '', '향후 MEGAversity 연합대학에서 가장 우선적으로 확대·강화되길 희망하는 프로그램은 무엇입니까?', '최대 2개 선택',
       ['경북지역 기업 인턴십 및 현장실습 프로그램', 'TOPIK(한국어능력시험) 급수별 집중 대비반', 'K-Culture 심화체험 및 지역문화탐방',
-       '3개 대학 유학생-한국인학생 1:1 멘토링/동아리', '외국인 유학생 전용 취업박람회 및 비자상담회', '기타*']),
+       '3개 대학 유학생-한국인학생 1:1 멘토링', '외국인 유학생 전용 취업박람회 및 비자상담회', '한국어 합창 등 동아리 활동을 통한 한국어 능력 향상 및 지역 문화교류', '기타*'], { max: 2 }),
 
     sec('S3', 'III. 지역 정주 및 미래 계획', 'Regional Settlement & Future Plan'),
     scale('Q12', '', '졸업 후 한국(특히 경북 지역)에 취업하고 정주(거주)할 의향이 어느 정도 있으십니까?',
@@ -495,29 +527,38 @@ const DEFAULT_SURVEY = (() => {
       note: L('예: 특정 분야 전문가 되기, 취업 후 영주권 취득, 창업, 한국 문화 체험 등 구체적인 목표를 작성해 주십시오.'), required: false },
 
     sec('S4', 'IV. 응답자 정보', 'Demographic Information'),
-    pick('D1', 'single', '소속 대학', '소속 대학을 선택해 주십시오.', 'School', ['경운대학교', '국립금오공과대학교', '구미대학교']),
-    pick('D0', 'single', '국적', '국적을 선택해 주십시오.', 'Nationality', ['베트남', '캄보디아', '중국', '기타*'], { proposed: true }),
-    pick('D2', 'single', '학년', '학년을 선택해 주십시오.', 'Grade', ['1학년', '2학년', '3학년', '4학년']),
-    { id: 'D3', type: 'text', title: L('전공'), text: L('전공을 입력해 주십시오.'), note: L('Major'), required: true },
+    pick('D1', 'single', '대학', '대학을 선택해 주십시오.', 'University', ['경운대학교', '국립금오공과대학교', '구미대학교']),
+    pick('D2', 'single', '학년', '학년을 선택해 주십시오.', 'Grade', ['1학년', '2학년', '3학년', '4학년', '대학원(석사·박사)']),
+    pick('D3-1', 'single', '전공', '학과·전공을 선택해 주십시오.', 'Major',
+      ['글로벌경영학과', '글로벌한국학과', '디지털콘텐츠학과', '바이오헬스케어학과', '케어서비스전공', '위 목록에 없는 학과·전공*'], { cond: { q: 'D1', in: [1] } }),
+    pick('D3-2', 'single', '전공', '학과·전공을 선택해 주십시오.', 'Major',
+      ['나노소재에너지융합전공', '메디컬IT융합전공', '스마트제조시스템전공', '글로벌경영전공', '위 목록에 없는 학과·전공*'], { cond: { q: 'D1', in: [2] } }),
+    pick('D3-3', 'single', '전공', '학과·전공을 선택해 주십시오.', 'Major',
+      ['반도체전자통신공학전공', '스마트건설기계전공', '기계자동차공학전공', '글로벌경영전공', '위 목록에 없는 학과·전공*'], { cond: { q: 'D1', in: [3] } }),
+    pick('D5', 'single', '수강 트랙', '수강 트랙을 선택해 주십시오.', 'Track', ['한국어 트랙', '영어 트랙']),
     scale('D4', '한국어 구사능력', '본인의 한국어 구사능력은 어느 수준입니까?',
       ['매우 능숙하게 구사함 / 최고 수준', '능숙하게 구사함 / 상급 수준', '보통 수준으로 구사함 / 중급 수준', '능숙하지 못하게 구사함 / 초급 수준', '전혀 구사하지 못함 / 기초 수준']),
-    { id: 'CONTACT', type: 'contact', title: L('한국 연락처 (기프티콘 추첨용)'),
-      text: L('추첨을 통해 기프티콘을 보내 드립니다. 원하지 않으시면 비워 두셔도 됩니다.'),
-      note: L('수집 항목: 휴대전화 번호 · 수집 목적: 기프티콘 추첨 및 발송 · 보유 기간: 경품 발송 완료 후 즉시 파기 · 동의를 거부할 수 있으며, 거부 시 추첨 대상에서만 제외됩니다.'),
+    pick('D0', 'single', '국적', '국적을 선택해 주십시오.', 'Nationality',
+      ['네팔', '우즈베키스탄', '몽골', '베트남', '캄보디아', '미얀마', '중국', '키르기스스탄', '아제르바이잔', '러시아', '필리핀', '기타*']),
+    pick('D6', 'single', '성별', '성별을 선택해 주십시오.', 'Gender', ['남', '여']),
+    { id: 'CONTACT', type: 'contact', title: L('한국 연락처 (선택)'),
+      text: L('추첨을 통해 기프티콘을 보내 드립니다. 적지 않아도 설문 참여에는 영향이 없습니다.'),
+      note: L('※ 연락처는 추첨을 통한 기프티콘 발송에만 사용되며, 발송 후 즉시 파기합니다. 수집 항목: 휴대전화 번호 · 수집 목적: 기프티콘 추첨 및 발송 · 동의를 거부할 수 있으며, 거부 시 추첨 대상에서만 제외됩니다.'),
       required: false }
   ];
-  /* 보고서·관리자 화면용 약칭 */
+  /* 관리자 화면·통계용 약칭 */
   const SHORT = {
-    Q1: '사업 사전 인지도', 'Q1-1': '정보 습득 경로', 'Q1-2': '참여 결정 계기', Q2: '공동 교육과정 만족도', 'Q2-1': '수업 내 배려·지원',
-    'Q2-2': '수업 우선 개선 요인', Q3: '교과 프로그램 만족도', 'Q3-1': '연합 운영 방식 효과성', 'Q3-2': '수업 참여 애로사항', Q4: '비교과 프로그램 만족도',
-    'Q4-1': '유익했던 비교과 유형', 'Q4-2': '비교과 운영 개선점', Q5: '수업 난이도 적절성', 'Q5-1': '한국어 이해 용이성', 'Q5-2': '학습 지원 수요',
-    Q6: '정주 도움 정도', 'Q6-1': '한국어·지역학 유익 내용', 'Q6-2': '지역 정착 장벽', Q7: '교류 기회 충분성', 'Q7-1': '주요 교류 대상',
-    'Q7-2': '교류 어려움', Q8: '행정 지원 원활성', 'Q8-1': '안내 전달 명확성', Q9: '만족 요인', 'Q9-1': '추천 의향', Q10: '시설·이동 개선점',
-    Q11: '신설 희망 프로그램', Q12: '지역 정주 의향', 'Q12-1': '정주 희망 이유·직종', Q13: '정주 망설임 이유', Q14: '한국에서의 목표',
-    D1: '소속 대학', D0: '국적', D2: '학년', D3: '전공', D4: '한국어 구사능력', CONTACT: '연락처(추첨)'
+    Q1: '연합대학 사전 인지도', 'Q1-1': '정보 습득 경로', SQ: '참여 프로그램', 'Q1-2': '비교과 참여 계기', Q2: '공동교육과정 수업 만족도', 'Q2-1': '교과목별 만족도',
+    'Q2-2': '언어적 보조', 'Q2-3': '수업 우선 개선 요인', Q3: '교과 프로그램 만족도', 'Q3-1': '연합 운영 방식 효과성', 'Q3-2': '수업 참여 애로사항',
+    Q4: '비교과 프로그램 만족도', 'Q4-1': '비교과 분야별 만족도', 'Q4-2': '유익했던 비교과 유형', 'Q4-3': '비교과 운영 개선점',
+    Q5: '수업 난이도 적절성', 'Q5-1': '한국어 이해 용이성', 'Q5-2': '학습 지원 수요',
+    Q6: '정주 도움 정도', 'Q6-1': '한국어·경북학 유익 내용', 'Q6-2': '지역 정착 장벽', Q7: '교류 기회 충분성', 'Q7-1': '주요 교류 대상',
+    'Q7-2': '교류 어려움', Q8: '행정 지원 원활성', 'Q8-1': '안내 전달 명확성', Q9: '만족 요인', 'Q9-1': '추천 의향', 'Q9-2': '전반적 만족도', Q10: '시설·이동 개선점',
+    Q11: '확대·강화 희망 프로그램', Q12: '지역 정주 의향', 'Q12-1': '정주 희망 이유·직종', Q13: '정주 망설임 이유', Q14: '한국에서의 목표',
+    D1: '대학', D2: '학년', 'D3-1': '전공(경운대)', 'D3-2': '전공(금오공대)', 'D3-3': '전공(구미대)', D5: '수강 트랙', D4: '한국어 구사능력', D0: '국적', D6: '성별', CONTACT: '연락처(추첨)'
   };
   items.forEach((it) => { if (SHORT[it.id]) it.short = SHORT[it.id]; });
-  return { meta, items, version: '2026-11-26' };
+  return { meta, items, version: '2026-12-06' };
 })();
 const shortLabel = (it) => it.short || tr(it.title, 'ko') || (tr(it.text, 'ko').slice(0, 24) + '…');
 
@@ -526,9 +567,18 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 function tr(obj, lang) { if (!obj) return ''; return (obj[lang] && String(obj[lang]).trim()) ? obj[lang] : (obj.ko || ''); }
 function hasLang(obj, lang) { return !!(obj && obj[lang] && String(obj[lang]).trim()); }
 const isQuestion = (it) => !['section', 'contact'].includes(it.type);
+const NA = 0; // '해당 없음'·'수강 안 함' 응답값 (평균 계산에서 제외)
 function optValue(item, idx) { return item.type === 'scale' ? item.options.length - idx : idx + 1; }
 function optIndex(item, v) { return item.type === 'scale' ? item.options.length - Number(v) : Number(v) - 1; }
-function optLabel(item, v, lang = 'ko') { const o = (item.options || [])[optIndex(item, v)]; return o ? tr(o.t, lang) : String(v); }
+function optLabel(item, v, lang = 'ko') {
+  if (Number(v) === NA && item.na && (item.type === 'scale' || item.type === 'grid')) return tr(item.na, lang);
+  const o = (item.options || [])[optIndex(item, v)]; return o ? tr(o.t, lang) : String(v);
+}
+/* 표 형식 문항: 열 값(5..1)의 이름 */
+function colLabel(item, v, lang = 'ko') {
+  if (Number(v) === NA) return tr(item.na, lang);
+  const c = (item.cols || [])[(item.cols || []).length - Number(v)]; return c ? tr(c.t, lang) : String(v);
+}
 function isVisible(item, answers) {
   if (!item.cond || !item.cond.q) return true;
   const a = answers[item.cond.q];
@@ -548,7 +598,9 @@ function flattenAnswers(survey, answers) {
     if (!isQuestion(it)) continue;
     const vis = isVisible(it, answers);
     const a = vis ? answers[it.id] : undefined;
-    row[it.id] = Array.isArray(a) ? a.join(';') : (a == null ? '' : a);
+    if (it.type === 'grid') {
+      (it.options || []).forEach((o, i) => { const v = a && a[i + 1]; row[it.id + '_' + (i + 1)] = v == null ? '' : v; });
+    } else row[it.id] = Array.isArray(a) ? a.join(';') : (a == null ? '' : a);
     if ((it.options || []).some((o) => o.other)) row[it.id + '_기타'] = vis ? (answers[it.id + '_기타'] || '') : '';
   }
   return row;
@@ -558,11 +610,17 @@ function parseRow(survey, obj) {
   const ans = {};
   for (const it of survey.items) {
     if (!isQuestion(it)) continue;
-    const raw = obj[it.id];
-    if (raw === '' || raw == null) continue;
-    if (it.type === 'multi') ans[it.id] = String(raw).split(';').filter(Boolean).map(Number);
-    else if (it.type === 'scale' || it.type === 'single') ans[it.id] = Number(raw);
-    else ans[it.id] = String(raw);
+    if (it.type === 'grid') {
+      const g = {};
+      (it.options || []).forEach((o, i) => { const raw = obj[it.id + '_' + (i + 1)]; if (raw !== '' && raw != null) g[i + 1] = Number(raw); });
+      if (Object.keys(g).length) ans[it.id] = g;
+    } else {
+      const raw = obj[it.id];
+      if (raw === '' || raw == null) continue;
+      if (it.type === 'multi') ans[it.id] = String(raw).split(';').filter(Boolean).map(Number);
+      else if (it.type === 'scale' || it.type === 'single') ans[it.id] = Number(raw);
+      else ans[it.id] = String(raw);
+    }
     if (obj[it.id + '_기타']) ans[it.id + '_기타'] = String(obj[it.id + '_기타']);
   }
   return ans;
@@ -630,20 +688,23 @@ const Demo = {
       for (const it of s.items) {
         if (!isQuestion(it) || !isVisible(it, ans)) continue;
         const k = (it.options || []).length;
-        if (it.type === 'scale') ans[it.id] = it.id === 'Q5-1' ? rnd([2, 3, 3, 4, 2, 1, 3]) : rnd(bias);
+        if (it.type === 'scale') ans[it.id] = it.na && Math.random() < 0.15 ? NA : (it.id === 'Q5-1' ? rnd([2, 3, 3, 4, 2, 1, 3]) : rnd(bias));
+        else if (it.type === 'grid') {
+          const g = {}; it.options.forEach((o, r) => { if (!o.other) g[r + 1] = Math.random() < (k > 6 ? 0.75 : 0.3) ? NA : rnd(bias); }); ans[it.id] = g;
+        }
         else if (it.type === 'single') { ans[it.id] = 1 + Math.floor(Math.random() * k); if (it.options[ans[it.id] - 1].other) ans[it.id] = 1; }
         else if (it.type === 'multi') {
-          const m = Math.min(it.max || 3, 1 + Math.floor(Math.random() * 2)), set = new Set();
-          while (set.size < m) { const v = 1 + Math.floor(Math.random() * (k - 1)); if (!it.options[v - 1].none) set.add(v); }
-          ans[it.id] = [...set];
-        } else if (it.id === 'D3') ans[it.id] = rnd(['컴퓨터공학', '항공서비스', '경영학', '기계공학', '간호학', '한국어학']);
+          const pool = it.options.map((o, i) => i + 1).filter((v) => !it.options[v - 1].other && !it.options[v - 1].none);
+          const m = Math.min(it.max || pool.length, pool.length, 1 + Math.floor(Math.random() * 2));
+          ans[it.id] = pool.sort(() => Math.random() - 0.5).slice(0, m).sort((x, y) => x - y);
+        }
         else if (Math.random() < 0.35) ans[it.id] = rnd(['한국 IT 기업에 취업해 경북에서 살고 싶습니다.', '한국어를 더 공부해서 통역사가 되고 싶습니다.', '졸업 후 본국에 돌아가 한국 기업과 무역을 하고 싶습니다.', '영주권을 받아 가족과 함께 살고 싶습니다.']);
       }
       const d = new Date(Date.now() - Math.random() * 9 * 864e5), p = (x) => String(x).padStart(2, '0');
       const ts = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
       const rid = 'D' + (Date.now() + i).toString(36).toUpperCase();
       const nat = ans['D0'];
-      list.push(Object.assign({ 응답ID: rid, 제출시각: ts, 언어: nat === 1 ? 'vi' : nat === 2 ? 'km' : nat === 3 ? 'zh' : 'ko', '소요시간(초)': 300 + Math.floor(Math.random() * 600) }, flattenAnswers(s, ans)));
+      list.push(Object.assign({ 응답ID: rid, 제출시각: ts, 언어: nat === 4 ? 'vi' : nat === 5 ? 'km' : nat === 7 ? 'zh' : rnd(['ko', 'en']), '소요시간(초)': 300 + Math.floor(Math.random() * 600) }, flattenAnswers(s, ans)));
       if (Math.random() < 0.6) contacts.push({ 응답ID: rid, 제출시각: ts, 연락처: '010-' + (1000 + Math.floor(Math.random() * 8999)) + '-' + (1000 + Math.floor(Math.random() * 8999)), 동의: 'Y' });
     }
     list.sort((a, b) => a.제출시각.localeCompare(b.제출시각));
@@ -656,8 +717,8 @@ const Demo = {
 <script>
 /* =========================================================================
    MEGAversity 유학생 만족도 조사 — 다국어 번역 (베트남어 vi · 중국어 zh · 크메르어 km · 영어 en)
-   - 초벌 번역(2026-11-26). 배포 전 원어민 검수 권장 — 특히 크메르어
-   - 형식: 문항ID: { 언어: [대괄호 소제목, 질문, 안내, [보기…]] }
+   - 초벌 번역(2026-11-26, 최종본 반영 2026-12-06). 배포 전 원어민 검수 권장 — 특히 크메르어
+   - 형식: 한국어 원문 → { en, zh, vi, km } 사전. 여러 줄 문구(안내문 등)는 줄 단위로 번역
    - 실제 운영 중 문구는 구글 시트 Questions 탭(언어별 열)에서 수정
    ========================================================================= */
 Object.assign(UI, {
@@ -687,410 +748,1931 @@ Object.assign(UI, {
         soon:'កំពុងរៀបចំការបកប្រែ', lang:'ភាសា', unanswered:'មានសំណួរមិនទាន់ឆ្លើយ។' }
 });
 
+
+/* 설문 문구 번역 사전 (한국어 원문 → 언어별 번역) */
+const SURVEY_TR = {
+"경상북도 앵커 사업": {
+"en": "Gyeongsangbuk-do ANCHOR Project",
+"zh": "庆尚北道 ANCHOR 项目",
+"vi": "Dự án ANCHOR tỉnh Gyeongsangbuk",
+"km": "គម្រោង ANCHOR ខេត្ត Gyeongsangbuk"
+},
+"MEGAversity 연합대학 참여 유학생 만족도 조사": {
+"en": "MEGAversity Joint University International Student Satisfaction Survey",
+"zh": "MEGAversity 联合大学参与留学生满意度调查",
+"vi": "Khảo sát mức độ hài lòng của du học sinh tham gia Đại học Liên kết MEGAversity",
+"km": "ការស្ទង់មតិអំពីកម្រិតពេញចិត្តរបស់និស្សិតបរទេសដែលចូលរួមក្នុងសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity"
+},
+"조사기관 경운대학교 · 조사 수행기관 한국교육공학연구소": {
+"en": "Survey by Kyungwoon University · Conducted by the Korea Institute of Educational Technology",
+"zh": "调查机构：庆云大学 · 执行机构：韩国教育工学研究所",
+"vi": "Cơ quan khảo sát: Đại học Kyungwoon · Đơn vị thực hiện: Viện Nghiên cứu Công nghệ Giáo dục Hàn Quốc",
+"km": "ស្ថាប័នស្ទង់មតិ៖ សាកលវិទ្យាល័យ Kyungwoon · ស្ថាប័នអនុវត្ត៖ វិទ្យាស្ថានស្រាវជ្រាវបច្ចេកវិទ្យាអប់រំកូរ៉េ"
+},
+"통계법 제33조(비밀의 보호 등) — 통계작성과정에서 알려진 사항으로서 개인 또는 법인이나 단체의 비밀에 속하는 사항은 보호되어야 한다.": {
+"en": "Statistics Act, Article 33 (Protection of Confidentiality) — Any confidential information about individuals, corporations or organizations learned while compiling statistics must be protected.",
+"zh": "《统计法》第33条（保密）——在统计过程中获知的属于个人、法人或团体秘密的事项应受到保护。",
+"vi": "Luật Thống kê, Điều 33 (Bảo vệ bí mật) — Những thông tin thuộc bí mật của cá nhân, pháp nhân hoặc tổ chức được biết trong quá trình thống kê phải được bảo vệ.",
+"km": "ច្បាប់ស្ថិតិ មាត្រា ៣៣ (ការការពារការសម្ងាត់) — ព័ត៌មានដែលបានដឹងក្នុងដំណើរការធ្វើស្ថិតិ ហើយជាការសម្ងាត់របស់បុគ្គល នីតិបុគ្គល ឬអង្គភាព ត្រូវតែត្រូវបានការពារ។"
+},
+"안녕하십니까?": {
+"en": "Hello!",
+"zh": "您好！",
+"vi": "Xin chào các bạn!",
+"km": "សួស្តី!"
+},
+"본 설문조사는 경상북도 앵커(지역성장 인재양성체계) 사업의 일환으로 추진되는 'MEGAversity 연합대학' 프로그램에 참여한 외국인 유학생 여러분의 교육만족도를 진단하고, 향후 유학생 맞춤형 교육과정 고도화 및 지역정주지원정책을 수립하기 위해 실시됩니다.": {
+"en": "This survey is part of Gyeongsangbuk-do's ANCHOR (Regional Growth Talent Development System) project. It measures how satisfied international students are with the education they received in the 'MEGAversity Joint University' program, so that we can improve courses tailored to international students and build policies that help you settle in the region.",
+"zh": "本问卷调查是庆尚北道 ANCHOR（地区成长人才培养体系）项目的一部分，旨在了解参加“MEGAversity 联合大学”项目的外国留学生对教育的满意度，并为今后完善面向留学生的定制课程、制定地区定居支持政策提供依据。",
+"vi": "Khảo sát này là một phần của dự án ANCHOR (Hệ thống đào tạo nhân tài phát triển vùng) của tỉnh Gyeongsangbuk, nhằm đánh giá mức độ hài lòng về giáo dục của du học sinh nước ngoài tham gia chương trình 'Đại học Liên kết MEGAversity', từ đó nâng cao chương trình đào tạo dành riêng cho du học sinh và xây dựng chính sách hỗ trợ định cư tại địa phương.",
+"km": "ការស្ទង់មតិនេះជាផ្នែកមួយនៃគម្រោង ANCHOR (ប្រព័ន្ធបណ្តុះបណ្តាលធនធានមនុស្សសម្រាប់កំណើនតំបន់) របស់ខេត្ត Gyeongsangbuk ដើម្បីវាយតម្លៃការពេញចិត្តលើការអប់រំរបស់និស្សិតបរទេសដែលបានចូលរួមកម្មវិធី 'សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity' និងដើម្បីកែលម្អកម្មវិធីសិក្សាសម្រាប់និស្សិតបរទេស ព្រមទាំងរៀបចំគោលនយោបាយគាំទ្រការតាំងទីលំនៅក្នុងតំបន់។"
+},
+"모든 응답은 익명으로 처리되며, 설문 결과는 프로그램 개선 및 유학생 취업·정착 지원 정책 수립을 위한 기초자료로만 활용됩니다. 여러분의 소중한 참여를 부탁드립니다.": {
+"en": "All answers are anonymous. The results will be used only as basic data for improving the program and for policies that support international students in finding jobs and settling in the region. Thank you for taking part.",
+"zh": "所有回答均以匿名方式处理，调查结果仅作为改进项目以及制定留学生就业·定居支持政策的基础资料使用。恳请您积极参与。",
+"vi": "Mọi câu trả lời đều được xử lý ẩn danh. Kết quả khảo sát chỉ được dùng làm tài liệu cơ sở để cải thiện chương trình và xây dựng chính sách hỗ trợ du học sinh tìm việc làm, định cư. Rất mong bạn tham gia.",
+"km": "ចម្លើយទាំងអស់នឹងត្រូវរក្សាជាអនាមិក ហើយលទ្ធផលស្ទង់មតិនឹងប្រើតែជាទិន្នន័យមូលដ្ឋានសម្រាប់កែលម្អកម្មវិធី និងរៀបចំគោលនយោបាយគាំទ្រការងារ និងការតាំងទីលំនៅរបស់និស្សិតបរទេសប៉ុណ្ណោះ។ សូមអរគុណចំពោះការចូលរួមរបស់អ្នក។"
+},
+"## MEGAversity 연합대학사업 소개": {
+"en": "## About the MEGAversity Joint University Project",
+"zh": "## MEGAversity 联合大学项目介绍",
+"vi": "## Giới thiệu dự án Đại học Liên kết MEGAversity",
+"km": "## សេចក្តីណែនាំអំពីគម្រោងសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity"
+},
+"### 1. MEGAversity 연합대학사업이란?": {
+"en": "### 1. What is MEGAversity Joint University?",
+"zh": "### 1. 什么是 MEGAversity 联合大学项目？",
+"vi": "### 1. Dự án Đại học Liên kết MEGAversity là gì?",
+"km": "### ១. តើគម្រោងសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ជាអ្វី?"
+},
+"'MEGAversity 연합대학'은 경운대학교(주관대학), 국립금오공과대학교, 구미대학교 3개 대학이 대학 간 경계를 허물고, 교육자원과 캠퍼스 인프라를 공유·결합하여 운영하는 경북지역 기반 연합교육체계입니다. 외국인 유학생 여러분이 질 높은 교육을 받고, 졸업 후 경북 지역에 정착하여 활약하는 글로벌 인재로 성장하도록 돕는 것을 핵심목적으로 하고 있습니다.": {
+"en": "'MEGAversity Joint University' is a joint education system based in the Gyeongbuk region, run by three universities: Kyungwoon University (lead university), Kumoh National Institute of Technology and Gumi University. The three universities break down the walls between campuses and share their educational resources and facilities. Its core goal is to help international students like you receive high-quality education and grow into global talent who settle and thrive in Gyeongbuk after graduation.",
+"zh": "“MEGAversity 联合大学”是由庆云大学（主管大学）、国立金乌工科大学、龟尾大学 3 所大学打破校际界限，共享、整合教育资源和校园设施而运营的庆北地区联合教育体系。其核心目的是帮助外国留学生接受高质量的教育，并在毕业后成长为扎根庆北、大显身手的国际化人才。",
+"vi": "'Đại học Liên kết MEGAversity' là hệ thống giáo dục liên kết tại khu vực Gyeongbuk do 3 trường: Đại học Kyungwoon (trường chủ trì), Học viện Công nghệ Quốc gia Kumoh và Đại học Gumi cùng vận hành, xóa bỏ ranh giới giữa các trường, chia sẻ và kết hợp nguồn lực giáo dục cũng như cơ sở hạ tầng. Mục tiêu cốt lõi là giúp các bạn du học sinh nhận được nền giáo dục chất lượng cao và trưởng thành thành nhân tài toàn cầu, định cư và phát triển tại Gyeongbuk sau khi tốt nghiệp.",
+"km": "'សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity' គឺជាប្រព័ន្ធអប់រំសម្ព័ន្ធផ្អែកលើតំបន់ Gyeongbuk ដែលដំណើរការដោយសាកលវិទ្យាល័យ ៣ គឺ សាកលវិទ្យាល័យ Kyungwoon (សាកលវិទ្យាល័យដឹកនាំ) វិទ្យាស្ថានបច្ចេកវិទ្យាជាតិ Kumoh និងសាកលវិទ្យាល័យ Gumi ដោយលុបបំបាត់ព្រំដែនរវាងសាកលវិទ្យាល័យ និងចែករំលែកធនធានអប់រំ និងហេដ្ឋារចនាសម្ព័ន្ធបរិវេណសិក្សា។ គោលបំណងស្នូលគឺជួយនិស្សិតបរទេសឱ្យទទួលបានការអប់រំប្រកបដោយគុណភាព និងរីកចម្រើនជាធនធានមនុស្សសកលដែលតាំងទីលំនៅ និងបំពេញការងារនៅតំបន់ Gyeongbuk ក្រោយបញ្ចប់ការសិក្សា។"
+},
+"### 2. 주요 교육체계(3대 핵심축)": {
+"en": "### 2. Main Education Areas (3 Pillars)",
+"zh": "### 2. 主要教育体系（三大核心支柱）",
+"vi": "### 2. Hệ thống giáo dục chính (3 trụ cột)",
+"km": "### ២. ប្រព័ន្ធអប់រំសំខាន់ៗ (សសរស្តម្ភស្នូល ៣)"
+},
+"- 공동교육과정(교과): 3개 대학 연합 교과목 운영(글로벌연합캠퍼스 기반 온·오프라인 병행 및 이동수업)": {
+"en": "- Joint curriculum (credit courses): courses run jointly by the three universities (online and offline classes and on-the-move classes based on the Global Joint Campus)",
+"zh": "- 联合课程（学分课程）：3 所大学联合开设课程（以全球联合校区为基础，线上线下结合及流动授课）",
+"vi": "- Chương trình đào tạo chung (môn học tín chỉ): 3 trường cùng mở các môn học liên kết (kết hợp trực tuyến – trực tiếp và lớp học di động dựa trên Khuôn viên Liên kết Toàn cầu)",
+"km": "- កម្មវិធីសិក្សារួម (មុខវិជ្ជាក្រេឌីត)៖ មុខវិជ្ជាដែលសាកលវិទ្យាល័យទាំង ៣ រួមគ្នាបង្រៀន (រៀនទាំងតាមអនឡាញ និងផ្ទាល់ និងថ្នាក់ចល័តផ្អែកលើបរិវេណសិក្សាសម្ព័ន្ធសកល)"
+},
+"- 비교과프로그램: K-Culture 문화체험, 한국어 학습 지원, 지역산업체 현장견학, 취업·비자 특강, 3개 대학 연합학생 교류": {
+"en": "- Extracurricular programs: K-Culture experiences, Korean language learning support, field trips to local companies, special lectures on jobs and visas, exchanges among students of the three universities",
+"zh": "- 非学分项目：K-Culture 文化体验、韩国语学习支持、地区企业现场参观、就业·签证专题讲座、3 所大学学生联合交流",
+"vi": "- Chương trình ngoại khóa: trải nghiệm văn hóa K-Culture, hỗ trợ học tiếng Hàn, tham quan doanh nghiệp địa phương, chuyên đề việc làm – visa, giao lưu sinh viên 3 trường",
+"km": "- កម្មវិធីក្រៅកម្មវិធីសិក្សា៖ បទពិសោធន៍វប្បធម៌ K-Culture ការគាំទ្រការរៀនភាសាកូរ៉េ ទស្សនកិច្ចសហគ្រាសក្នុងតំបន់ បាឋកថាពិសេសអំពីការងារ និងទិដ្ឋាការ និងការផ្លាស់ប្តូររវាងនិស្សិតនៃសាកលវិទ្យាល័យទាំង ៣"
+},
+"- 한국어 및 경북학 교육: 한국어 어휘·실무능력 강화 및 경북지역 문화·산업이해를 통한 정주기반 마련": {
+"en": "- Korean language and Gyeongbuk Studies: building Korean vocabulary and practical skills, and understanding the culture and industries of Gyeongbuk as a foundation for settling in the region",
+"zh": "- 韩国语及庆北学教育：强化韩国语词汇·实务能力，通过了解庆北地区文化·产业奠定定居基础",
+"vi": "- Giáo dục tiếng Hàn và Gyeongbuk học: nâng cao từ vựng và năng lực thực hành tiếng Hàn, hiểu biết về văn hóa – công nghiệp vùng Gyeongbuk để tạo nền tảng định cư",
+"km": "- ការអប់រំភាសាកូរ៉េ និង Gyeongbuk សិក្សា៖ ពង្រឹងវាក្យសព្ទ និងសមត្ថភាពអនុវត្តភាសាកូរ៉េ និងយល់ដឹងពីវប្បធម៌ និងឧស្សាហកម្មតំបន់ Gyeongbuk ដើម្បីកសាងមូលដ្ឋានសម្រាប់ការតាំងទីលំនៅ"
+},
+"### 3. 사업의 최종목표": {
+"en": "### 3. Final Goal",
+"zh": "### 3. 项目最终目标",
+"vi": "### 3. Mục tiêu cuối cùng",
+"km": "### ៣. គោលដៅចុងក្រោយនៃគម្រោង"
+},
+"교육(Teaching) → 교류(Networking) → 지원(Support) → 정주(Settlement)의 선순환 체계를 구축하여, 유학생 여러분의 학업 성공을 도모하고 졸업 후 경북지역 내 우수기업 취업 및 안정적인 지역정착을 종합 지원합니다.": {
+"en": "We are building a positive cycle of Teaching → Networking → Support → Settlement. It helps you succeed in your studies and supports you in getting a job at a good company in Gyeongbuk and settling in the region after graduation.",
+"zh": "构建 教育（Teaching）→ 交流（Networking）→ 支援（Support）→ 定居（Settlement）的良性循环体系，助力各位留学生学业成功，并为毕业后在庆北地区优秀企业就业及稳定定居提供全方位支援。",
+"vi": "Xây dựng vòng tuần hoàn Giáo dục (Teaching) → Giao lưu (Networking) → Hỗ trợ (Support) → Định cư (Settlement), giúp các bạn thành công trong học tập và hỗ trợ toàn diện để các bạn tìm được việc làm tại các doanh nghiệp tốt ở Gyeongbuk và ổn định cuộc sống tại địa phương sau khi tốt nghiệp.",
+"km": "កសាងវដ្តវិជ្ជមាន ការអប់រំ (Teaching) → ការផ្លាស់ប្តូរ (Networking) → ការគាំទ្រ (Support) → ការតាំងទីលំនៅ (Settlement) ដើម្បីជួយឱ្យនិស្សិតទទួលបានជោគជ័យក្នុងការសិក្សា និងគាំទ្រយ៉ាងទូលំទូលាយឱ្យទទួលបានការងារនៅក្រុមហ៊ុនល្អៗក្នុងតំបន់ Gyeongbuk និងតាំងទីលំនៅប្រកបដោយស្ថិរភាពក្រោយបញ្ចប់ការសិក្សា។"
+},
+"## Survey Guidelines": {
+"en": "## Survey Guidelines",
+"zh": "## 调查说明",
+"vi": "## Hướng dẫn khảo sát",
+"km": "## ការណែនាំអំពីការស្ទង់មតិ"
+},
+"- 조사 대상: MEGAversity 연합대학(경운대학교, 국립금오공과대학교, 구미대학교) 참여 외국인 유학생": {
+"en": "- Participants: international students taking part in MEGAversity Joint University (Kyungwoon University, Kumoh National Institute of Technology, Gumi University)",
+"zh": "- 调查对象：参加 MEGAversity 联合大学（庆云大学、国立金乌工科大学、龟尾大学）的外国留学生",
+"vi": "- Đối tượng: du học sinh nước ngoài tham gia Đại học Liên kết MEGAversity (Đại học Kyungwoon, Học viện Công nghệ Quốc gia Kumoh, Đại học Gumi)",
+"km": "- អ្នកចូលរួម៖ និស្សិតបរទេសដែលចូលរួមសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity (សាកលវិទ្យាល័យ Kyungwoon វិទ្យាស្ថានបច្ចេកវិទ្យាជាតិ Kumoh សាកលវិទ្យាល័យ Gumi)"
+},
+"- 소요 시간: 약 10분 내외": {
+"en": "- Time required: about 10 minutes",
+"zh": "- 所需时间：约 10 分钟",
+"vi": "- Thời gian: khoảng 10 phút",
+"km": "- រយៈពេល៖ ប្រហែល ១០ នាទី"
+},
+"※ 앵커(ANCHOR): 교육부가 2026년 4월 기존 '지역혁신중심 대학지원체계(RISE)'를 재구조화한 '지역성장 인재양성체계'의 명칭으로, 지방정부(경상북도)가 지역발전전략과 연계하여 대학을 직접 지원하는 사업. 지역 인재가 지역에서 배우고 일하며 정착하는 생태계 조성을 목표로 함": {
+"en": "※ ANCHOR is the name of the 'Regional Growth Talent Development System', which the Ministry of Education created in April 2026 by restructuring the former 'Regional Innovation System & Education (RISE)'. Under it, the local government (Gyeongsangbuk-do) supports universities directly in line with its regional development strategy. Its goal is an ecosystem where local talent studies, works and settles in the region.",
+"zh": "※ ANCHOR：教育部于 2026 年 4 月将原“地区创新中心大学支持体系（RISE）”重组而成的“地区成长人才培养体系”的名称，由地方政府（庆尚北道）结合地区发展战略直接支持大学的项目，目标是营造地区人才在当地学习、工作并定居的生态环境。",
+"vi": "※ ANCHOR: tên gọi của 'Hệ thống đào tạo nhân tài phát triển vùng' do Bộ Giáo dục tái cấu trúc từ 'Hệ thống hỗ trợ đại học trọng tâm đổi mới vùng (RISE)' vào tháng 4/2026. Đây là dự án trong đó chính quyền địa phương (tỉnh Gyeongsangbuk) trực tiếp hỗ trợ các trường đại học gắn với chiến lược phát triển vùng, nhằm tạo hệ sinh thái để nhân tài địa phương học tập, làm việc và định cư tại địa phương.",
+"km": "※ ANCHOR៖ ជាឈ្មោះនៃ 'ប្រព័ន្ធបណ្តុះបណ្តាលធនធានមនុស្សសម្រាប់កំណើនតំបន់' ដែលក្រសួងអប់រំបានរៀបចំឡើងវិញពី 'ប្រព័ន្ធគាំទ្រសាកលវិទ្យាល័យផ្តោតលើនវានុវត្តន៍តំបន់ (RISE)' កាលពីខែមេសា ឆ្នាំ ២០២៦។ ក្នុងគម្រោងនេះ រដ្ឋាភិបាលមូលដ្ឋាន (ខេត្ត Gyeongsangbuk) គាំទ្រសាកលវិទ្យាល័យដោយផ្ទាល់ស្របតាមយុទ្ធសាស្ត្រអភិវឌ្ឍន៍តំបន់ ក្នុងគោលដៅបង្កើតប្រព័ន្ធអេកូដែលធនធានមនុស្សក្នុងតំបន់រៀន ធ្វើការ និងតាំងទីលំនៅក្នុងតំបន់។"
+},
+"2026년 12월 경운대학교": {
+"en": "December 2026 · Kyungwoon University",
+"zh": "2026年12月 · 庆云大学",
+"vi": "Tháng 12 năm 2026 · Đại học Kyungwoon",
+"km": "ខែធ្នូ ឆ្នាំ២០២៦ · សាកលវិទ្យាល័យ Kyungwoon"
+},
+"소중한 의견 감사합니다.": {
+"en": "Thank you for your valuable opinion.",
+"zh": "衷心感谢您的宝贵意见。",
+"vi": "Xin chân thành cảm ơn ý kiến quý báu của bạn.",
+"km": "សូមអរគុណយ៉ាងជ្រាលជ្រៅចំពោះមតិដ៏មានតម្លៃរបស់អ្នក។"
+},
+"I. 프로그램 인지도 및 프로그램 세부 만족도": {
+"en": "I. Program Awareness and Satisfaction with Program Details",
+"zh": "I. 项目认知度及项目细节满意度",
+"vi": "I. Mức độ nhận biết và mức độ hài lòng chi tiết về chương trình",
+"km": "I. កម្រិតនៃការស្គាល់ និងកម្រិតពេញចិត្តលម្អិតលើកម្មវិធី"
+},
+"Program Awareness & Program Details Satisfaction": {
+"en": "Program Awareness & Program Details Satisfaction",
+"zh": "Program Awareness & Program Details Satisfaction",
+"vi": "Program Awareness & Program Details Satisfaction",
+"km": "Program Awareness & Program Details Satisfaction"
+},
+"귀하는 'MEGAversity 연합대학'에 대해 사전에 어느 정도로 알고 계셨습니까?": {
+"en": "How much did you know about 'MEGAversity Joint University' before taking part?",
+"zh": "参加之前，您对“MEGAversity 联合大学”了解多少？",
+"vi": "Trước khi tham gia, bạn biết về 'Đại học Liên kết MEGAversity' ở mức độ nào?",
+"km": "មុនពេលចូលរួម តើអ្នកដឹងអំពី 'សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity' កម្រិតណា?"
+},
+"매우 잘 알고 있었다": {
+"en": "I knew it very well",
+"zh": "非常了解",
+"vi": "Biết rất rõ",
+"km": "ដឹងច្បាស់ណាស់"
+},
+"어느 정도 알고 있었다": {
+"en": "I knew it fairly well",
+"zh": "比较了解",
+"vi": "Biết khá rõ",
+"km": "ដឹងបានខ្លះ"
+},
+"이름 정도는 들어봤다 (보통)": {
+"en": "I had heard the name (neutral)",
+"zh": "听说过名字（一般）",
+"vi": "Đã nghe tên (bình thường)",
+"km": "ធ្លាប់ឮឈ្មោះ (មធ្យម)"
+},
+"잘 몰랐다": {
+"en": "I did not know much",
+"zh": "不太了解",
+"vi": "Không biết rõ",
+"km": "មិនសូវដឹង"
+},
+"전혀 몰랐다 (이번에 처음 알게 됨)": {
+"en": "I did not know it at all (first time hearing about it)",
+"zh": "完全不了解（这次才第一次知道）",
+"vi": "Hoàn toàn không biết (lần đầu biết đến)",
+"km": "មិនដឹងសោះ (ទើបដឹងលើកនេះ)"
+},
+"정보 습득 경로": {
+"en": "How you heard about it",
+"zh": "信息获取渠道",
+"vi": "Kênh tiếp nhận thông tin",
+"km": "ប្រភពព័ត៌មាន"
+},
+"MEGAversity 연합대학에 대한 정보를 주로 어떤 경로를 통해 처음 접하셨습니까?": {
+"en": "Through which channel did you first hear about MEGAversity Joint University?",
+"zh": "您最初主要是通过什么渠道了解到 MEGAversity 联合大学信息的？",
+"vi": "Bạn biết đến thông tin về Đại học Liên kết MEGAversity lần đầu tiên chủ yếu qua kênh nào?",
+"km": "តើអ្នកបានទទួលព័ត៌មានអំពីសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ជាលើកដំបូងតាមរយៈប្រភពណាជាចម្បង?"
+},
+"1개 선택": {
+"en": "Choose one",
+"zh": "单选",
+"vi": "Chọn 1",
+"km": "ជ្រើសរើស ១"
+},
+"소속학과/대학홈페이지 및 공식 공지사항": {
+"en": "Department/university website and official notices",
+"zh": "所属院系/大学官网及官方公告",
+"vi": "Trang web khoa/trường và thông báo chính thức",
+"km": "គេហទំព័រមហាវិទ្យាល័យ/សាកលវិទ្យាល័យ និងសេចក្តីជូនដំណឹងផ្លូវការ"
+},
+"대학공식 SNS (인스타그램, 유튜브 등)": {
+"en": "Official university social media (Instagram, YouTube, etc.)",
+"zh": "大学官方社交媒体（Instagram、YouTube 等）",
+"vi": "Mạng xã hội chính thức của trường (Instagram, YouTube…)",
+"km": "បណ្តាញសង្គមផ្លូវការរបស់សាកលវិទ្យាល័យ (Instagram, YouTube ។ល។)"
+},
+"MEGAversity 연합대학 안내(단톡방 등)": {
+"en": "Notices from MEGAversity Joint University (group chat, etc.)",
+"zh": "MEGAversity 联合大学的通知（群聊等）",
+"vi": "Thông báo của Đại học Liên kết MEGAversity (nhóm chat…)",
+"km": "សេចក្តីជូនដំណឹងពីសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity (ក្រុមជជែក ។ល។)"
+},
+"소속 대학 국제처(유학생 담당 부서) 안내(단톡방 등)": {
+"en": "Notices from my university's international office (the office for international students) (group chat, etc.)",
+"zh": "所属大学国际处（留学生负责部门）的通知（群聊等）",
+"vi": "Thông báo của phòng quốc tế trường tôi (bộ phận phụ trách du học sinh) (nhóm chat…)",
+"km": "សេចក្តីជូនដំណឹងពីការិយាល័យអន្តរជាតិនៃសាកលវិទ្យាល័យខ្លួន (ផ្នែកទទួលបន្ទុកនិស្សិតបរទេស) (ក្រុមជជែក ។ល។)"
+},
+"교수님 또는 친구·선후배 추천": {
+"en": "Recommendation from a professor, friends or senior/junior students",
+"zh": "教授或朋友、学长学姐/学弟学妹推荐",
+"vi": "Giáo sư hoặc bạn bè, anh chị khóa trên/khóa dưới giới thiệu",
+"km": "ការណែនាំពីសាស្ត្រាចារ្យ ឬមិត្តភក្តិ បងប្អូនជំនាន់មុន/ក្រោយ"
+},
+"캠퍼스 내 포스터, 현수막, 리플렛": {
+"en": "Posters, banners or leaflets on campus",
+"zh": "校园内海报、横幅、宣传单",
+"vi": "Áp phích, băng rôn, tờ rơi trong khuôn viên trường",
+"km": "ផ្ទាំងរូបភាព បដា ខិត្តប័ណ្ណក្នុងបរិវេណសាលា"
+},
+"기타": {
+"en": "Other",
+"zh": "其他",
+"vi": "Khác",
+"km": "ផ្សេងៗ"
+},
+"참여 프로그램": {
+"en": "Programs you joined",
+"zh": "参加的项目",
+"vi": "Chương trình đã tham gia",
+"km": "កម្មវិធីដែលបានចូលរួម"
+},
+"2026학년도에 귀하가 참여한 MEGAversity 연합대학 프로그램을 모두 선택해 주십시오.": {
+"en": "Please select all MEGAversity Joint University programs you took part in during the 2026 academic year.",
+"zh": "请选择您在 2026 学年参加的所有 MEGAversity 联合大学项目。",
+"vi": "Vui lòng chọn tất cả các chương trình của Đại học Liên kết MEGAversity mà bạn đã tham gia trong năm học 2026.",
+"km": "សូមជ្រើសរើសកម្មវិធីទាំងអស់របស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ដែលអ្នកបានចូលរួមក្នុងឆ្នាំសិក្សា ២០២៦។"
+},
+"복수 응답 가능": {
+"en": "Choose all that apply",
+"zh": "可多选",
+"vi": "Có thể chọn nhiều",
+"km": "អាចជ្រើសរើសបានច្រើន"
+},
+"공동교육과정 수업(교과): 대학한국어1, 경북학의이해1, 로컬이슈해결(PBL), 디지털문해력, 인공지능(AI)기초, 정보능력, 데이터비즈니스분석, 경북학2, 한국어와한국문화II, 글로벌경영, 대학수학기초, 한국법률과 생활 중 1과목 이상 수강": {
+"en": "Joint curriculum classes (credit courses): took at least one of University Korean 1, Understanding Gyeongbuk Studies 1, Local Issue Solving (PBL), Digital Literacy, Fundamentals of AI, Information Skills, Data Business Analysis, Gyeongbuk Studies 2, Korean Language and Culture II, Global Management, Basic College Mathematics, Korean Law and Daily Life",
+"zh": "联合课程（学分课程）：修读过 大学韩国语1、庆北学概论1、地区问题解决（PBL）、数字素养、人工智能（AI）基础、信息能力、数据商务分析、庆北学2、韩国语与韩国文化II、全球经营、大学数学基础、韩国法律与生活 中的 1 门以上",
+"vi": "Môn học chương trình đào tạo chung (tín chỉ): đã học ít nhất 1 môn trong số Tiếng Hàn Đại học 1, Tìm hiểu Gyeongbuk học 1, Giải quyết vấn đề địa phương (PBL), Năng lực số, Cơ sở Trí tuệ nhân tạo (AI), Năng lực thông tin, Phân tích dữ liệu kinh doanh, Gyeongbuk học 2, Tiếng Hàn và Văn hóa Hàn Quốc II, Quản trị toàn cầu, Toán đại cương cơ bản, Pháp luật Hàn Quốc và đời sống",
+"km": "មុខវិជ្ជាកម្មវិធីសិក្សារួម (ក្រេឌីត)៖ បានរៀនយ៉ាងហោចណាស់ ១ មុខវិជ្ជាក្នុងចំណោម ភាសាកូរ៉េសាកលវិទ្យាល័យ ១, ការយល់ដឹងអំពី Gyeongbuk សិក្សា ១, ការដោះស្រាយបញ្ហាក្នុងតំបន់ (PBL), អក្ខរកម្មឌីជីថល, មូលដ្ឋានបញ្ញាសិប្បនិម្មិត (AI), សមត្ថភាពព័ត៌មាន, ការវិភាគទិន្នន័យអាជីវកម្ម, Gyeongbuk សិក្សា ២, ភាសាកូរ៉េ និងវប្បធម៌កូរ៉េ II, ការគ្រប់គ្រងសកល, គណិតវិទ្យាមូលដ្ឋានសាកលវិទ្យាល័យ, ច្បាប់កូរ៉េ និងជីវិតប្រចាំថ្ងៃ"
+},
+"비교과 프로그램: 한국어 학습 지원(TOPIK 대비반, 합창반 등), 이룸 입학식·체육대회, 경북학 연계 지역탐방·한국문화 체험, Super Job Day·취업·진로 프로그램 등 1개 이상 참여": {
+"en": "Extracurricular programs: joined at least one, such as Korean learning support (TOPIK prep class, choir class, etc.), the Irum entrance ceremony or sports day, Gyeongbuk Studies local tours or Korean culture experiences, Super Job Day or job and career programs",
+"zh": "非学分项目：参加过韩国语学习支持（TOPIK 备考班、合唱班等）、Irum 入学典礼·运动会、庆北学联动地区探访·韩国文化体验、Super Job Day·就业·职业规划项目等其中 1 项以上",
+"vi": "Chương trình ngoại khóa: đã tham gia ít nhất 1 hoạt động như hỗ trợ học tiếng Hàn (lớp luyện TOPIK, lớp hợp xướng…), lễ nhập học Irum – hội thao, tham quan địa phương gắn với Gyeongbuk học – trải nghiệm văn hóa Hàn Quốc, Super Job Day – chương trình việc làm, định hướng nghề nghiệp",
+"km": "កម្មវិធីក្រៅកម្មវិធីសិក្សា៖ បានចូលរួមយ៉ាងហោចណាស់ ១ ដូចជា ការគាំទ្រការរៀនភាសាកូរ៉េ (ថ្នាក់ត្រៀម TOPIK ថ្នាក់ចម្រៀងក្រុម ។ល។) ពិធីចូលរៀន Irum និងទិវាកីឡា ដំណើរកម្សាន្តក្នុងតំបន់ភ្ជាប់នឹង Gyeongbuk សិក្សា និងបទពិសោធន៍វប្បធម៌កូរ៉េ Super Job Day និងកម្មវិធីការងារ និងអាជីព"
+},
+"참여 결정 계기": {
+"en": "Reason for joining",
+"zh": "参加动机",
+"vi": "Động lực tham gia",
+"km": "មូលហេតុចូលរួម"
+},
+"MEGAversity 연합대학 비교과 프로그램에 참여하게 된 가장 결정적인 계기는 무엇입니까?": {
+"en": "What was the main reason you decided to join the MEGAversity Joint University extracurricular programs?",
+"zh": "您参加 MEGAversity 联合大学非学分项目的最主要契机是什么？",
+"vi": "Lý do quyết định nhất khiến bạn tham gia các chương trình ngoại khóa của Đại học Liên kết MEGAversity là gì?",
+"km": "តើអ្វីជាហេតុផលសំខាន់បំផុតដែលធ្វើឱ្យអ្នកចូលរួមកម្មវិធីក្រៅកម្មវិធីសិក្សារបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity?"
+},
+"비교과 프로그램 참여자만 응답": {
+"en": "Only for students who joined the extracurricular programs",
+"zh": "仅限参加过非学分项目的同学作答",
+"vi": "Chỉ dành cho sinh viên đã tham gia chương trình ngoại khóa",
+"km": "សម្រាប់តែនិស្សិតដែលបានចូលរួមកម្មវិធីក្រៅកម្មវិធីសិក្សា"
+},
+"타 대학 학생들과의 교류 및 네트워크 형성": {
+"en": "Meeting and networking with students from other universities",
+"zh": "与其他大学学生交流并建立人际网络",
+"vi": "Giao lưu và xây dựng mạng lưới với sinh viên các trường khác",
+"km": "ការផ្លាស់ប្តូរ និងបង្កើតបណ្តាញទំនាក់ទំនងជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេង"
+},
+"새로운 학습·체험 경험 및 역량 개발": {
+"en": "New learning and hands-on experiences, and developing my skills",
+"zh": "新的学习·体验经历及能力提升",
+"vi": "Trải nghiệm học tập – thực tế mới và phát triển năng lực",
+"km": "បទពិសោធន៍សិក្សា និងបទពិសោធន៍ជាក់ស្តែងថ្មី និងការអភិវឌ្ឍសមត្ថភាព"
+},
+"한국어능력 향상 및 경북 지역문화 이해": {
+"en": "Improving my Korean and understanding the culture of Gyeongbuk",
+"zh": "提高韩国语能力及了解庆北地区文化",
+"vi": "Nâng cao năng lực tiếng Hàn và hiểu văn hóa vùng Gyeongbuk",
+"km": "ការលើកកម្ពស់ភាសាកូរ៉េ និងការយល់ដឹងពីវប្បធម៌តំបន់ Gyeongbuk"
+},
+"장학금 및 프로그램 참여 혜택 지원": {
+"en": "Scholarships and other benefits for participants",
+"zh": "奖学金及参与项目的优惠支持",
+"vi": "Học bổng và các quyền lợi khi tham gia chương trình",
+"km": "អាហារូបករណ៍ និងអត្ថប្រយោជន៍នៃការចូលរួមកម្មវិធី"
+},
+"교수님, 소속 대학 국제처 또는 친구·선후배의 권유": {
+"en": "Encouraged by a professor, my university's international office, or friends or senior/junior students",
+"zh": "教授、所属大学国际处或朋友、学长学姐/学弟学妹的推荐",
+"vi": "Được giáo sư, phòng quốc tế của trường hoặc bạn bè, anh chị khóa trên/khóa dưới khuyến khích",
+"km": "ការលើកទឹកចិត្តពីសាស្ត្រាចារ្យ ការិយាល័យអន្តរជាតិនៃសាកលវិទ្យាល័យខ្លួន ឬមិត្តភក្តិ បងប្អូនជំនាន់មុន/ក្រោយ"
+},
+"MEGAversity 연합대학 공동교육과정 수업 전반에 대해 얼마나 만족하십니까?": {
+"en": "Overall, how satisfied are you with the MEGAversity Joint University joint curriculum classes?",
+"zh": "您对 MEGAversity 联合大学联合课程授课的总体满意度如何？",
+"vi": "Nhìn chung, bạn hài lòng như thế nào với các môn học của chương trình đào tạo chung thuộc Đại học Liên kết MEGAversity?",
+"km": "ជារួម តើអ្នកពេញចិត្តកម្រិតណាចំពោះការបង្រៀននៃកម្មវិធីសិក្សារួមរបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity?"
+},
+"공동교육과정 수업 참여자만 응답": {
+"en": "Only for students who took joint curriculum classes",
+"zh": "仅限修读过联合课程的同学作答",
+"vi": "Chỉ dành cho sinh viên đã học các môn của chương trình đào tạo chung",
+"km": "សម្រាប់តែនិស្សិតដែលបានរៀនមុខវិជ្ជានៃកម្មវិធីសិក្សារួម"
+},
+"※ MEGAversity 연합대학 공동교육과정 수업은 경운대, 국립금오공대, 구미대가 함께 운영하는 교과목으로 대학한국어1, 경북학의이해1, 로컬이슈해결(PBL), 디지털문해력, 인공지능(AI)기초, 정보능력, 데이터비즈니스분석, 경북학2, 한국어와한국문화II, 글로벌경영, 대학수학기초, 한국법률과 생활 등의 수업을 말합니다.": {
+"en": "※ MEGAversity Joint University joint curriculum classes are courses run together by Kyungwoon University, Kumoh National Institute of Technology and Gumi University, such as University Korean 1, Understanding Gyeongbuk Studies 1, Local Issue Solving (PBL), Digital Literacy, Fundamentals of AI, Information Skills, Data Business Analysis, Gyeongbuk Studies 2, Korean Language and Culture II, Global Management, Basic College Mathematics, Korean Law and Daily Life.",
+"zh": "※ MEGAversity 联合大学联合课程是指由庆云大学、国立金乌工科大学、龟尾大学共同开设的课程，如 大学韩国语1、庆北学概论1、地区问题解决（PBL）、数字素养、人工智能（AI）基础、信息能力、数据商务分析、庆北学2、韩国语与韩国文化II、全球经营、大学数学基础、韩国法律与生活 等。",
+"vi": "※ Các môn học của chương trình đào tạo chung thuộc Đại học Liên kết MEGAversity là các môn do Đại học Kyungwoon, Học viện Công nghệ Quốc gia Kumoh và Đại học Gumi cùng giảng dạy, như Tiếng Hàn Đại học 1, Tìm hiểu Gyeongbuk học 1, Giải quyết vấn đề địa phương (PBL), Năng lực số, Cơ sở Trí tuệ nhân tạo (AI), Năng lực thông tin, Phân tích dữ liệu kinh doanh, Gyeongbuk học 2, Tiếng Hàn và Văn hóa Hàn Quốc II, Quản trị toàn cầu, Toán đại cương cơ bản, Pháp luật Hàn Quốc và đời sống…",
+"km": "※ មុខវិជ្ជាកម្មវិធីសិក្សារួមរបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity គឺជាមុខវិជ្ជាដែលសាកលវិទ្យាល័យ Kyungwoon វិទ្យាស្ថានបច្ចេកវិទ្យាជាតិ Kumoh និងសាកលវិទ្យាល័យ Gumi រួមគ្នាបង្រៀន ដូចជា ភាសាកូរ៉េសាកលវិទ្យាល័យ ១, ការយល់ដឹងអំពី Gyeongbuk សិក្សា ១, ការដោះស្រាយបញ្ហាក្នុងតំបន់ (PBL), អក្ខរកម្មឌីជីថល, មូលដ្ឋានបញ្ញាសិប្បនិម្មិត (AI), សមត្ថភាពព័ត៌មាន, ការវិភាគទិន្នន័យអាជីវកម្ម, Gyeongbuk សិក្សា ២, ភាសាកូរ៉េ និងវប្បធម៌កូរ៉េ II, ការគ្រប់គ្រងសកល, គណិតវិទ្យាមូលដ្ឋានសាកលវិទ្យាល័យ, ច្បាប់កូរ៉េ និងជីវិតប្រចាំថ្ងៃ ។ល។"
+},
+"매우 만족": {
+"en": "Very satisfied",
+"zh": "非常满意",
+"vi": "Rất hài lòng",
+"km": "ពេញចិត្តខ្លាំង"
+},
+"만족": {
+"en": "Satisfied",
+"zh": "满意",
+"vi": "Hài lòng",
+"km": "ពេញចិត្ត"
+},
+"보통": {
+"en": "Neutral",
+"zh": "一般",
+"vi": "Bình thường",
+"km": "មធ្យម"
+},
+"불만족": {
+"en": "Dissatisfied",
+"zh": "不满意",
+"vi": "Không hài lòng",
+"km": "មិនពេញចិត្ត"
+},
+"매우 불만족": {
+"en": "Very dissatisfied",
+"zh": "非常不满意",
+"vi": "Rất không hài lòng",
+"km": "មិនពេញចិត្តខ្លាំង"
+},
+"교과목별 만족도": {
+"en": "Satisfaction by course",
+"zh": "各课程满意度",
+"vi": "Mức độ hài lòng theo từng môn học",
+"km": "ការពេញចិត្តតាមមុខវិជ្ជា"
+},
+"귀하가 수강한 MEGAversity 연합대학 공동교육과정 교과목별로 만족도를 선택해 주십시오.": {
+"en": "For each MEGAversity Joint University joint curriculum course you took, please rate your satisfaction.",
+"zh": "请针对您修读的每门 MEGAversity 联合大学联合课程选择满意度。",
+"vi": "Vui lòng chọn mức độ hài lòng cho từng môn học của chương trình đào tạo chung thuộc Đại học Liên kết MEGAversity mà bạn đã học.",
+"km": "សូមជ្រើសរើសកម្រិតពេញចិត្តសម្រាប់មុខវិជ្ជានីមួយៗនៃកម្មវិធីសិក្សារួមរបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ដែលអ្នកបានរៀន។"
+},
+"수강하지 않은 과목은 '수강 안 함'에 표시": {
+"en": "Mark courses you did not take as 'Did not take'",
+"zh": "未修读的课程请选“未修读”",
+"vi": "Môn không học hãy chọn 'Không học'",
+"km": "មុខវិជ្ជាដែលមិនបានរៀន សូមជ្រើសរើស 'មិនបានរៀន'"
+},
+"수강 안 함": {
+"en": "Did not take",
+"zh": "未修读",
+"vi": "Không học",
+"km": "មិនបានរៀន"
+},
+"[1학기] 대학한국어1": {
+"en": "[Semester 1] University Korean 1 (대학한국어1)",
+"zh": "[第1学期] 大学韩国语1 (대학한국어1)",
+"vi": "[Học kỳ 1] Tiếng Hàn Đại học 1 (대학한국어1)",
+"km": "[ឆមាសទី ១] ភាសាកូរ៉េសាកលវិទ្យាល័យ ១ (대학한국어1)"
+},
+"[1학기] 경북학의이해1": {
+"en": "[Semester 1] Understanding Gyeongbuk Studies 1 (경북학의이해1)",
+"zh": "[第1学期] 庆北学概论1 (경북학의이해1)",
+"vi": "[Học kỳ 1] Tìm hiểu Gyeongbuk học 1 (경북학의이해1)",
+"km": "[ឆមាសទី ១] ការយល់ដឹងអំពី Gyeongbuk សិក្សា ១ (경북학의이해1)"
+},
+"[1학기] 로컬이슈해결(PBL)": {
+"en": "[Semester 1] Local Issue Solving (PBL) (로컬이슈해결(PBL))",
+"zh": "[第1学期] 地区问题解决（PBL） (로컬이슈해결(PBL))",
+"vi": "[Học kỳ 1] Giải quyết vấn đề địa phương (PBL) (로컬이슈해결(PBL))",
+"km": "[ឆមាសទី ១] ការដោះស្រាយបញ្ហាក្នុងតំបន់ (PBL) (로컬이슈해결(PBL))"
+},
+"[1학기] 디지털문해력": {
+"en": "[Semester 1] Digital Literacy (디지털문해력)",
+"zh": "[第1学期] 数字素养 (디지털문해력)",
+"vi": "[Học kỳ 1] Năng lực số (디지털문해력)",
+"km": "[ឆមាសទី ១] អក្ខរកម្មឌីជីថល (디지털문해력)"
+},
+"[1학기] 인공지능(AI)기초": {
+"en": "[Semester 1] Fundamentals of AI (인공지능(AI)기초)",
+"zh": "[第1学期] 人工智能（AI）基础 (인공지능(AI)기초)",
+"vi": "[Học kỳ 1] Cơ sở Trí tuệ nhân tạo (AI) (인공지능(AI)기초)",
+"km": "[ឆមាសទី ១] មូលដ្ឋានបញ្ញាសិប្បនិម្មិត (AI) (인공지능(AI)기초)"
+},
+"[1학기] 정보능력": {
+"en": "[Semester 1] Information Skills (정보능력)",
+"zh": "[第1学期] 信息能力 (정보능력)",
+"vi": "[Học kỳ 1] Năng lực thông tin (정보능력)",
+"km": "[ឆមាសទី ១] សមត្ថភាពព័ត៌មាន (정보능력)"
+},
+"[1학기] 데이터비즈니스분석": {
+"en": "[Semester 1] Data Business Analysis (데이터비즈니스분석)",
+"zh": "[第1学期] 数据商务分析 (데이터비즈니스분석)",
+"vi": "[Học kỳ 1] Phân tích dữ liệu kinh doanh (데이터비즈니스분석)",
+"km": "[ឆមាសទី ១] ការវិភាគទិន្នន័យអាជីវកម្ម (데이터비즈니스분석)"
+},
+"[2학기] 경북학2": {
+"en": "[Semester 2] Gyeongbuk Studies 2 (경북학2)",
+"zh": "[第2学期] 庆北学2 (경북학2)",
+"vi": "[Học kỳ 2] Gyeongbuk học 2 (경북학2)",
+"km": "[ឆមាសទី ២] Gyeongbuk សិក្សា ២ (경북학2)"
+},
+"[2학기] 한국어와한국문화II": {
+"en": "[Semester 2] Korean Language and Culture II (한국어와한국문화II)",
+"zh": "[第2学期] 韩国语与韩国文化II (한국어와한국문화II)",
+"vi": "[Học kỳ 2] Tiếng Hàn và Văn hóa Hàn Quốc II (한국어와한국문화II)",
+"km": "[ឆមាសទី ២] ភាសាកូរ៉េ និងវប្បធម៌កូរ៉េ II (한국어와한국문화II)"
+},
+"[2학기] 글로벌경영": {
+"en": "[Semester 2] Global Management (글로벌경영)",
+"zh": "[第2学期] 全球经营 (글로벌경영)",
+"vi": "[Học kỳ 2] Quản trị toàn cầu (글로벌경영)",
+"km": "[ឆមាសទី ២] ការគ្រប់គ្រងសកល (글로벌경영)"
+},
+"[2학기] 대학수학기초": {
+"en": "[Semester 2] Basic College Mathematics (대학수학기초)",
+"zh": "[第2学期] 大学数学基础 (대학수학기초)",
+"vi": "[Học kỳ 2] Toán đại cương cơ bản (대학수학기초)",
+"km": "[ឆមាសទី ២] គណិតវិទ្យាមូលដ្ឋានសាកលវិទ្យាល័យ (대학수학기초)"
+},
+"[2학기] 한국법률과 생활": {
+"en": "[Semester 2] Korean Law and Daily Life (한국법률과 생활)",
+"zh": "[第2学期] 韩国法律与生活 (한국법률과 생활)",
+"vi": "[Học kỳ 2] Pháp luật Hàn Quốc và đời sống (한국법률과 생활)",
+"km": "[ឆមាសទី ២] ច្បាប់កូរ៉េ និងជីវិតប្រចាំថ្ងៃ (한국법률과 생활)"
+},
+"기타 과목": {
+"en": "Other course",
+"zh": "其他课程",
+"vi": "Môn khác",
+"km": "មុខវិជ្ជាផ្សេងៗ"
+},
+"언어적 보조": {
+"en": "Language support",
+"zh": "语言辅助",
+"vi": "Hỗ trợ ngôn ngữ",
+"km": "ការគាំទ្រផ្នែកភាសា"
+},
+"수업 진행 시 외국인 유학생을 위한 언어적 보조(쉬운 한국어 또는 영어 설명, 질의응답 대응 등)가 충분히 제공되었습니까?": {
+"en": "In class, was enough language support given to international students (explanations in easy Korean or English, answering questions, etc.)?",
+"zh": "授课时，是否为外国留学生提供了充分的语言辅助（用简单韩国语或英语讲解、答疑等）？",
+"vi": "Trong giờ học, sinh viên quốc tế có được hỗ trợ ngôn ngữ đầy đủ không (giải thích bằng tiếng Hàn dễ hiểu hoặc tiếng Anh, giải đáp thắc mắc…)?",
+"km": "ក្នុងម៉ោងសិក្សា តើនិស្សិតបរទេសទទួលបានការគាំទ្រផ្នែកភាសាគ្រប់គ្រាន់ដែរឬទេ (ការពន្យល់ជាភាសាកូរ៉េងាយៗ ឬភាសាអង់គ្លេស ការឆ្លើយសំណួរ ។ល។)?"
+},
+"매우 충분": {
+"en": "More than enough",
+"zh": "非常充分",
+"vi": "Rất đầy đủ",
+"km": "គ្រប់គ្រាន់ខ្លាំង"
+},
+"충분": {
+"en": "Enough",
+"zh": "充分",
+"vi": "Đầy đủ",
+"km": "គ្រប់គ្រាន់"
+},
+"부족": {
+"en": "Not enough",
+"zh": "不足",
+"vi": "Thiếu",
+"km": "មិនគ្រប់គ្រាន់"
+},
+"매우 부족": {
+"en": "Far from enough",
+"zh": "非常不足",
+"vi": "Rất thiếu",
+"km": "មិនគ្រប់គ្រាន់ខ្លាំង"
+},
+"우선 개선 요인": {
+"en": "What to improve first",
+"zh": "优先改进因素",
+"vi": "Yếu tố cần cải thiện ưu tiên",
+"km": "កត្តាដែលត្រូវកែលម្អជាអាទិភាព"
+},
+"공동교육과정 수업에서 향후 가장 우선적으로 개선되어야 할 부분은 무엇입니까?": {
+"en": "In the joint curriculum classes, what should be improved first?",
+"zh": "联合课程授课中，今后最需要优先改进的部分是什么？",
+"vi": "Trong các môn học của chương trình đào tạo chung, điều gì cần được cải thiện ưu tiên nhất trong thời gian tới?",
+"km": "ក្នុងការបង្រៀននៃកម្មវិធីសិក្សារួម តើផ្នែកណាដែលត្រូវកែលម្អជាអាទិភាពបំផុតនាពេលខាងមុខ?"
+},
+"최대 2개 선택": {
+"en": "Choose up to 2",
+"zh": "最多选 2 项",
+"vi": "Chọn tối đa 2",
+"km": "ជ្រើសរើសបានច្រើនបំផុត ២"
+},
+"강의내용 및 난이도 조절(유학생 한국어 수준 고려)": {
+"en": "Adjusting lecture content and difficulty (considering students' Korean level)",
+"zh": "讲课内容及难度调整（考虑留学生的韩语水平）",
+"vi": "Điều chỉnh nội dung và độ khó bài giảng (phù hợp trình độ tiếng Hàn của du học sinh)",
+"km": "ការកែសម្រួលខ្លឹមសារ និងកម្រិតលំបាកនៃមេរៀន (គិតគូរពីកម្រិតភាសាកូរ៉េរបស់និស្សិតបរទេស)"
+},
+"교재 및 수업 보조자료의 품질(다국어 번역 및 요약본 제공)": {
+"en": "Quality of textbooks and class materials (multilingual translations and summaries)",
+"zh": "教材及课堂辅助资料的质量（提供多语种翻译及摘要）",
+"vi": "Chất lượng giáo trình và tài liệu hỗ trợ (cung cấp bản dịch đa ngôn ngữ và bản tóm tắt)",
+"km": "គុណភាពសៀវភៅសិក្សា និងឯកសារជំនួយ (ផ្តល់ការបកប្រែពហុភាសា និងសេចក្តីសង្ខេប)"
+},
+"교수자의 강의 전달력 및 외국인 학생과의 소통": {
+"en": "Instructors' delivery and communication with international students",
+"zh": "教师的授课表达能力及与外国学生的沟通",
+"vi": "Khả năng truyền đạt của giảng viên và giao tiếp với sinh viên nước ngoài",
+"km": "សមត្ថភាពបង្រៀនរបស់សាស្ត្រាចារ្យ និងការប្រាស្រ័យទាក់ទងជាមួយនិស្សិតបរទេស"
+},
+"성적평가 방식의 공정성 및 명확한 기준 안내": {
+"en": "Fair grading and clear explanation of grading criteria",
+"zh": "成绩评价方式的公平性及明确标准的说明",
+"vi": "Tính công bằng của phương thức đánh giá và hướng dẫn tiêu chí rõ ràng",
+"km": "ភាពយុត្តិធម៌នៃវិធីវាយតម្លៃពិន្ទុ និងការណែនាំលក្ខណៈវិនិច្ឆ័យឱ្យច្បាស់លាស់"
+},
+"특별히 개선할 점 없음": {
+"en": "Nothing in particular needs improvement",
+"zh": "没有特别需要改进之处",
+"vi": "Không có điểm nào đặc biệt cần cải thiện",
+"km": "គ្មានចំណុចពិសេសដែលត្រូវកែលម្អ"
+},
+"3개 대학 학생이 함께 참여하는 '교과(수업)' 프로그램 전반에 대한 귀하의 전반적인 만족도는 어떻습니까?": {
+"en": "How satisfied are you overall with the 'credit course (class)' program that students from the three universities take together?",
+"zh": "您对 3 所大学学生共同参与的“学分课程（授课）”项目的整体满意度如何？",
+"vi": "Mức độ hài lòng chung của bạn đối với chương trình 'môn học chính khóa' mà sinh viên 3 trường cùng tham gia là như thế nào?",
+"km": "តើកម្រិតពេញចិត្តទូទៅរបស់អ្នកចំពោះកម្មវិធី 'មុខវិជ្ជាក្នុងកម្មវិធីសិក្សា (ការបង្រៀន)' ដែលនិស្សិតនៃសាកលវិទ្យាល័យទាំង ៣ ចូលរួមជាមួយគ្នា ស្ថិតក្នុងកម្រិតណា?"
+},
+"연합 운영 방식의 효과성": {
+"en": "Effectiveness of joint classes",
+"zh": "联合运营方式的有效性",
+"vi": "Hiệu quả của phương thức vận hành liên kết",
+"km": "ប្រសិទ្ធភាពនៃវិធីដំណើរការសម្ព័ន្ធ"
+},
+"타 대학 학생들과 함께 수업을 듣는 운영 방식(이동수업, 온·오프라인 병행 등)이 학습에 얼마나 효과적이었습니까?": {
+"en": "How effective for your learning was taking classes with students from other universities (on-the-move classes, online and offline classes, etc.)?",
+"zh": "与其他大学学生一起上课的运营方式（移动授课、线上线下并行等）对学习的效果如何？",
+"vi": "Phương thức học cùng sinh viên các trường khác (học luân chuyển, kết hợp trực tiếp và trực tuyến…) có hiệu quả đối với việc học của bạn ở mức độ nào?",
+"km": "តើវិធីសិក្សារួមជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេង (ការសិក្សាផ្លាស់ទី ការសិក្សាដោយផ្ទាល់ និងអនឡាញ ។ល។) មានប្រសិទ្ធភាពចំពោះការសិក្សារបស់អ្នកកម្រិតណា?"
+},
+"매우 효과적임": {
+"en": "Very effective",
+"zh": "非常有效",
+"vi": "Rất hiệu quả",
+"km": "មានប្រសិទ្ធភាពខ្លាំង"
+},
+"효과적임": {
+"en": "Effective",
+"zh": "有效",
+"vi": "Hiệu quả",
+"km": "មានប្រសិទ្ធភាព"
+},
+"별로 효과적이지 않음": {
+"en": "Not very effective",
+"zh": "不太有效",
+"vi": "Không mấy hiệu quả",
+"km": "មិនសូវមានប្រសិទ្ធភាព"
+},
+"매우 효과적이지 않음": {
+"en": "Not effective at all",
+"zh": "非常无效",
+"vi": "Hoàn toàn không hiệu quả",
+"km": "គ្មានប្រសិទ្ធភាពសោះ"
+},
+"수업 참여 애로사항": {
+"en": "Difficulties in joint classes",
+"zh": "上课困难",
+"vi": "Khó khăn khi tham gia lớp học",
+"km": "ការលំបាកក្នុងការចូលរៀន"
+},
+"공동교육과정 수업 참여 시 느꼈던 가장 큰 어려움은 무엇입니까?": {
+"en": "What was your biggest difficulty when taking the joint curriculum classes?",
+"zh": "修读联合课程时，您感到的最大困难是什么？",
+"vi": "Khó khăn lớn nhất bạn gặp phải khi học các môn của chương trình đào tạo chung là gì?",
+"km": "តើការលំបាកធំបំផុតដែលអ្នកជួបប្រទះពេលរៀនមុខវិជ្ជានៃកម្មវិធីសិក្សារួមគឺអ្វី?"
+},
+"대학 간 이동거리 및 셔틀버스 배차 시간 불편": {
+"en": "Travel distance between universities and inconvenient shuttle bus times",
+"zh": "大学间移动距离远及班车发车时间不便",
+"vi": "Khoảng cách di chuyển giữa các trường và giờ xe đưa đón không thuận tiện",
+"km": "ចម្ងាយធ្វើដំណើររវាងសាកលវិទ្យាល័យ និងម៉ោងឡានដឹកជញ្ជូនមិនងាយស្រួល"
+},
+"소속대학 정규수업/일정과 시간표 중복": {
+"en": "Timetable clashes with regular classes or schedules at my university",
+"zh": "与所属大学正规课程/日程时间冲突",
+"vi": "Trùng lịch với giờ học chính/lịch trình của trường mình",
+"km": "ជាន់ម៉ោងជាមួយថ្នាក់ធម្មតា/កាលវិភាគនៃសាកលវិទ្យាល័យខ្លួន"
+},
+"타 대학 학생들과의 팀 프로젝트/소통 부담": {
+"en": "Pressure of team projects and communicating with students from other universities",
+"zh": "与其他大学学生开展小组项目/沟通的压力",
+"vi": "Áp lực làm dự án nhóm/giao tiếp với sinh viên trường khác",
+"km": "សម្ពាធនៃគម្រោងក្រុម/ការប្រាស្រ័យទាក់ទងជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេង"
+},
+"생각보다 높았던 수업 난이도 및 전공용어 이해 부담": {
+"en": "Classes were harder than expected and technical terms were hard to understand",
+"zh": "课程难度高于预期，专业术语理解困难",
+"vi": "Độ khó môn học cao hơn dự kiến và khó hiểu thuật ngữ chuyên ngành",
+"km": "មុខវិជ្ជាលំបាកជាងការរំពឹងទុក និងពិបាកយល់ពាក្យបច្ចេកទេស"
+},
+"특별한 어려움 없음": {
+"en": "No particular difficulty",
+"zh": "没有特别的困难",
+"vi": "Không có khó khăn đặc biệt",
+"km": "គ្មានការលំបាកពិសេស"
+},
+"MEGAversity 연합대학 비교과 프로그램(3개 대학 공동 프로그램과 글로벌연합캠퍼스 운영 프로그램 모두 포함, 예: Super Job Day, 체육대회, 이룸 입학식, 경북학 연계 지역탐방·산업투어, SNS 자격증 프로그램 등) 전반에 대한 귀하의 전반적인 만족도는 어떻습니까?": {
+"en": "How satisfied are you overall with the MEGAversity Joint University extracurricular programs (including both joint programs of the three universities and programs run by the Global Joint Campus, e.g. Super Job Day, sports day, Irum entrance ceremony, Gyeongbuk Studies local tours and industry tours, SNS certificate program)?",
+"zh": "您对 MEGAversity 联合大学非学分项目（包括 3 所大学共同项目和全球联合校区运营项目，例如：Super Job Day、运动会、Irum 入学典礼、庆北学联动地区探访·产业参观、SNS 资格证项目等）的总体满意度如何？",
+"vi": "Nhìn chung, bạn hài lòng như thế nào với các chương trình ngoại khóa của Đại học Liên kết MEGAversity (bao gồm cả chương trình chung của 3 trường và chương trình do Khuôn viên Liên kết Toàn cầu tổ chức, ví dụ: Super Job Day, hội thao, lễ nhập học Irum, tham quan địa phương – tham quan công nghiệp gắn với Gyeongbuk học, chương trình chứng chỉ SNS…)?",
+"km": "ជារួម តើអ្នកពេញចិត្តកម្រិតណាចំពោះកម្មវិធីក្រៅកម្មវិធីសិក្សារបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity (រួមទាំងកម្មវិធីរួមរបស់សាកលវិទ្យាល័យទាំង ៣ និងកម្មវិធីដែលរៀបចំដោយបរិវេណសិក្សាសម្ព័ន្ធសកល ឧទាហរណ៍៖ Super Job Day ទិវាកីឡា ពិធីចូលរៀន Irum ដំណើរកម្សាន្តតំបន់ និងទស្សនកិច្ចឧស្សាហកម្មភ្ជាប់នឹង Gyeongbuk សិក្សា កម្មវិធីវិញ្ញាបនបត្រ SNS ។ល។)?"
+},
+"분야별 만족도": {
+"en": "Satisfaction by area",
+"zh": "各领域满意度",
+"vi": "Mức độ hài lòng theo lĩnh vực",
+"km": "ការពេញចិត្តតាមវិស័យ"
+},
+"귀하가 참여한 MEGAversity 연합대학 비교과 프로그램의 분야별 만족도를 선택해 주십시오.": {
+"en": "For each area of the MEGAversity Joint University extracurricular programs you joined, please rate your satisfaction.",
+"zh": "请选择您参加的 MEGAversity 联合大学非学分项目各领域的满意度。",
+"vi": "Vui lòng chọn mức độ hài lòng theo từng lĩnh vực của các chương trình ngoại khóa thuộc Đại học Liên kết MEGAversity mà bạn đã tham gia.",
+"km": "សូមជ្រើសរើសកម្រិតពេញចិត្តតាមវិស័យនីមួយៗនៃកម្មវិធីក្រៅកម្មវិធីសិក្សារបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ដែលអ្នកបានចូលរួម។"
+},
+"참여하지 않은 분야는 '참여 안 함'에 표시": {
+"en": "Mark areas you did not join as 'Did not join'",
+"zh": "未参加的领域请选“未参加”",
+"vi": "Lĩnh vực không tham gia hãy chọn 'Không tham gia'",
+"km": "វិស័យដែលមិនបានចូលរួម សូមជ្រើសរើស 'មិនបានចូលរួម'"
+},
+"참여 안 함": {
+"en": "Did not join",
+"zh": "未参加",
+"vi": "Không tham gia",
+"km": "មិនបានចូលរួម"
+},
+"① 한국어·학습 지원 (온라인 사전교육, 기초한국어, TOPIK 대비반, 한국어 말하기 대회, 합창반 등)": {
+"en": "① Korean and study support (online pre-training, basic Korean, TOPIK prep class, Korean speech contest, choir class, etc.)",
+"zh": "① 韩国语·学习支持（线上预备教育、基础韩国语、TOPIK 备考班、韩国语演讲比赛、合唱班等）",
+"vi": "① Hỗ trợ tiếng Hàn – học tập (đào tạo trực tuyến trước khóa học, tiếng Hàn cơ bản, lớp luyện TOPIK, cuộc thi hùng biện tiếng Hàn, lớp hợp xướng…)",
+"km": "① ការគាំទ្រភាសាកូរ៉េ និងការសិក្សា (វគ្គបណ្តុះបណ្តាលមុនតាមអនឡាញ ភាសាកូរ៉េមូលដ្ឋាន ថ្នាក់ត្រៀម TOPIK ការប្រកួតនិយាយភាសាកូរ៉េ ថ្នាក់ចម្រៀងក្រុម ។ល។)"
+},
+"② 대학생활 적응·공동체 (이룸 입학식, 체육대회, 플로깅데이 등)": {
+"en": "② Adapting to university life and community (Irum entrance ceremony, sports day, plogging day, etc.)",
+"zh": "② 大学生活适应·共同体（Irum 入学典礼、运动会、拾跑日等）",
+"vi": "② Thích nghi đời sống đại học – cộng đồng (lễ nhập học Irum, hội thao, ngày plogging…)",
+"km": "② ការសម្របខ្លួនជីវិតសាកលវិទ្យាល័យ និងសហគមន៍ (ពិធីចូលរៀន Irum ទិវាកីឡា ទិវា Plogging ។ល។)"
+},
+"③ 한국문화·경북학 체험 (한국문화 체험, 경북학 연계 지역탐방·산업투어, 글로벌 컬처 페스티벌, 쇼츠 컨테스트 등)": {
+"en": "③ Korean culture and Gyeongbuk Studies experiences (Korean culture experiences, Gyeongbuk Studies local tours and industry tours, Global Culture Festival, shorts contest, etc.)",
+"zh": "③ 韩国文化·庆北学体验（韩国文化体验、庆北学联动地区探访·产业参观、全球文化节、短视频大赛等）",
+"vi": "③ Trải nghiệm văn hóa Hàn Quốc – Gyeongbuk học (trải nghiệm văn hóa Hàn Quốc, tham quan địa phương – tham quan công nghiệp gắn với Gyeongbuk học, Lễ hội Văn hóa Toàn cầu, cuộc thi video ngắn…)",
+"km": "③ បទពិសោធន៍វប្បធម៌កូរ៉េ និង Gyeongbuk សិក្សា (បទពិសោធន៍វប្បធម៌កូរ៉េ ដំណើរកម្សាន្តតំបន់ និងទស្សនកិច្ចឧស្សាហកម្មភ្ជាប់នឹង Gyeongbuk សិក្សា មហោស្រពវប្បធម៌សកល ការប្រកួតវីដេអូខ្លី ។ល។)"
+},
+"④ 전공·진로 역량 (Super Job Day, 외국인유학생 취업박람회, 진로교육·직무멘토링, SNS마케팅 자격증 등)": {
+"en": "④ Major and career skills (Super Job Day, job fair for international students, career education and job mentoring, SNS marketing certificate, etc.)",
+"zh": "④ 专业·职业能力（Super Job Day、外国留学生招聘会、职业教育·职务导师指导、SNS 营销资格证等）",
+"vi": "④ Năng lực chuyên ngành – nghề nghiệp (Super Job Day, hội chợ việc làm cho du học sinh, giáo dục hướng nghiệp – cố vấn nghề nghiệp, chứng chỉ marketing SNS…)",
+"km": "④ សមត្ថភាពជំនាញ និងអាជីព (Super Job Day ពិព័រណ៍ការងារសម្រាប់និស្សិតបរទេស ការអប់រំអាជីព និងការណែនាំការងារ វិញ្ញាបនបត្រទីផ្សារ SNS ។ល។)"
+},
+"유익했던 프로그램 유형": {
+"en": "Most useful program type",
+"zh": "有益的项目类型",
+"vi": "Loại chương trình hữu ích",
+"km": "ប្រភេទកម្មវិធីដែលមានប្រយោជន៍"
+},
+"참여했던 비교과 활동 중 가장 유익했던 프로그램 유형은 무엇입니까?": {
+"en": "Among the extracurricular activities you joined, which type of program was the most useful?",
+"zh": "在参加过的非学分活动中，最有益的项目类型是什么？",
+"vi": "Trong các hoạt động ngoại khóa đã tham gia, loại chương trình nào hữu ích nhất?",
+"km": "ក្នុងចំណោមសកម្មភាពក្រៅកម្មវិធីសិក្សាដែលបានចូលរួម តើប្រភេទកម្មវិធីណាដែលមានប្រយោជន៍បំផុត?"
+},
+"한국어·학습 지원": {
+"en": "Korean and study support",
+"zh": "韩国语·学习支持",
+"vi": "Hỗ trợ tiếng Hàn – học tập",
+"km": "ការគាំទ្រភាសាកូរ៉េ និងការសិក្សា"
+},
+"대학생활 적응·공동체": {
+"en": "Adapting to university life and community",
+"zh": "大学生活适应·共同体",
+"vi": "Thích nghi đời sống đại học – cộng đồng",
+"km": "ការសម្របខ្លួនជីវិតសាកលវិទ្យាល័យ និងសហគមន៍"
+},
+"한국문화·경북학 체험": {
+"en": "Korean culture and Gyeongbuk Studies experiences",
+"zh": "韩国文化·庆北学体验",
+"vi": "Trải nghiệm văn hóa Hàn Quốc – Gyeongbuk học",
+"km": "បទពិសោធន៍វប្បធម៌កូរ៉េ និង Gyeongbuk សិក្សា"
+},
+"전공·진로 역량": {
+"en": "Major and career skills",
+"zh": "专业·职业能力",
+"vi": "Năng lực chuyên ngành – nghề nghiệp",
+"km": "សមត្ថភាពជំនាញ និងអាជីព"
+},
+"운영 개선점": {
+"en": "What to improve",
+"zh": "运营改进点",
+"vi": "Điểm cần cải thiện trong vận hành",
+"km": "ចំណុចដែលត្រូវកែលម្អក្នុងការដំណើរការ"
+},
+"비교과 프로그램의 만족도를 높이기 위해 가장 개선되어야 할 점은 무엇입니까?": {
+"en": "What most needs to improve to make the extracurricular programs more satisfying?",
+"zh": "为了提高非学分项目的满意度，最需要改进的是什么？",
+"vi": "Để nâng cao mức độ hài lòng với chương trình ngoại khóa, điều gì cần được cải thiện nhất?",
+"km": "ដើម្បីបង្កើនកម្រិតពេញចិត្តលើកម្មវិធីក្រៅកម្មវិធីសិក្សា តើចំណុចណាដែលត្រូវកែលម្អបំផុត?"
+},
+"행사 개최 장소의 접근성 향상": {
+"en": "Easier access to event venues",
+"zh": "提高活动举办场所的可达性",
+"vi": "Cải thiện khả năng tiếp cận địa điểm tổ chức sự kiện",
+"km": "ធ្វើឱ្យទីតាំងរៀបចំកម្មវិធីងាយស្រួលទៅដល់"
+},
+"주말/방학 등 참여 가능한 시간대 다양화": {
+"en": "More time options to take part (weekends, vacations, etc.)",
+"zh": "增加可参与的时间段（周末/假期等）",
+"vi": "Đa dạng hóa khung giờ có thể tham gia (cuối tuần, kỳ nghỉ…)",
+"km": "បង្កើនភាពចម្រុះនៃពេលវេលាដែលអាចចូលរួមបាន (ចុងសប្តាហ៍ វិស្សមកាល ។ល។)"
+},
+"모집 및 신청 공지 기간의 사전에 넉넉한 확보": {
+"en": "Announcing recruitment and applications well in advance",
+"zh": "提前留出充足的招募及报名通知时间",
+"vi": "Thông báo tuyển chọn và đăng ký sớm, đủ thời gian",
+"km": "ផ្សព្វផ្សាយការជ្រើសរើស និងការចុះឈ្មោះឱ្យបានមុន និងមានពេលគ្រប់គ្រាន់"
+},
+"모집인원 확대 및 더 많은 학생의 참여 기회 제공": {
+"en": "More places, so more students can take part",
+"zh": "扩大招募人数，为更多学生提供参与机会",
+"vi": "Tăng số lượng tuyển và tạo cơ hội tham gia cho nhiều sinh viên hơn",
+"km": "បង្កើនចំនួនអ្នកចូលរួម និងផ្តល់ឱកាសចូលរួមដល់និស្សិតកាន់តែច្រើន"
+},
+"프로그램 내용의 체계화 및 질적 향상": {
+"en": "Better organized, higher-quality program content",
+"zh": "使项目内容系统化并提升质量",
+"vi": "Hệ thống hóa và nâng cao chất lượng nội dung chương trình",
+"km": "រៀបចំខ្លឹមសារកម្មវិធីឱ្យមានប្រព័ន្ធ និងលើកកម្ពស់គុណភាព"
+},
+"공동교육과정 수업의 난이도와 내용은 귀하의 한국어(영어 트랙은 영어) 실력이나 전공 수준에 적절했습니까?": {
+"en": "Were the difficulty and content of the joint curriculum classes right for your Korean level (English level for the English track) or your major level?",
+"zh": "联合课程的难度和内容是否适合您的韩国语（英语授课方向为英语）水平或专业水平？",
+"vi": "Độ khó và nội dung các môn học của chương trình đào tạo chung có phù hợp với trình độ tiếng Hàn (tiếng Anh đối với hệ tiếng Anh) hoặc trình độ chuyên ngành của bạn không?",
+"km": "តើកម្រិតលំបាក និងខ្លឹមសារនៃមុខវិជ្ជាកម្មវិធីសិក្សារួមសមស្របនឹងកម្រិតភាសាកូរ៉េ (ភាសាអង់គ្លេសសម្រាប់ផ្លូវសិក្សាភាសាអង់គ្លេស) ឬកម្រិតជំនាញរបស់អ្នកដែរឬទេ?"
+},
+"매우 적절": {
+"en": "Very appropriate",
+"zh": "非常适合",
+"vi": "Rất phù hợp",
+"km": "សមស្របខ្លាំង"
+},
+"적절": {
+"en": "Appropriate",
+"zh": "适合",
+"vi": "Phù hợp",
+"km": "សមស្រប"
+},
+"부적절": {
+"en": "Not appropriate",
+"zh": "不适合",
+"vi": "Không phù hợp",
+"km": "មិនសមស្រប"
+},
+"매우 부적절": {
+"en": "Not appropriate at all",
+"zh": "非常不适合",
+"vi": "Rất không phù hợp",
+"km": "មិនសមស្របខ្លាំង"
+},
+"한국어 이해 부담도": {
+"en": "Difficulty understanding Korean",
+"zh": "韩语理解负担",
+"vi": "Mức độ khó khăn khi hiểu tiếng Hàn",
+"km": "កម្រិតលំបាកក្នុងការយល់ភាសាកូរ៉េ"
+},
+"수업 중 한국어 어휘나 전공 용어를 이해하는 데 어느 정도의 어려움을 겪으셨습니까?": {
+"en": "In class, how difficult was it to understand Korean words or technical terms?",
+"zh": "上课时，您在理解韩语词汇或专业术语方面遇到了多大的困难？",
+"vi": "Trong giờ học, bạn gặp khó khăn ở mức độ nào khi hiểu từ vựng tiếng Hàn hoặc thuật ngữ chuyên ngành?",
+"km": "ក្នុងពេលរៀន តើអ្នកជួបការលំបាកកម្រិតណាក្នុងការយល់វាក្យសព្ទភាសាកូរ៉េ ឬពាក្យបច្ចេកទេស?"
+},
+"한국어 트랙 수강생만 응답": {
+"en": "Only for students in the Korean track",
+"zh": "仅限韩国语授课方向的同学作答",
+"vi": "Chỉ dành cho sinh viên hệ tiếng Hàn",
+"km": "សម្រាប់តែនិស្សិតផ្លូវសិក្សាភាសាកូរ៉េ"
+},
+"해당 없음(영어 트랙 수강생)": {
+"en": "Not applicable (English track student)",
+"zh": "不适用（英语授课方向学生）",
+"vi": "Không áp dụng (sinh viên hệ tiếng Anh)",
+"km": "មិនពាក់ព័ន្ធ (និស្សិតផ្លូវសិក្សាភាសាអង់គ្លេស)"
+},
+"전혀 어렵지 않음": {
+"en": "Not difficult at all",
+"zh": "完全不难",
+"vi": "Hoàn toàn không khó",
+"km": "មិនពិបាកសោះ"
+},
+"별로 어렵지 않음": {
+"en": "Not very difficult",
+"zh": "不太难",
+"vi": "Không mấy khó",
+"km": "មិនសូវពិបាក"
+},
+"약간 어려움": {
+"en": "A little difficult",
+"zh": "有点难",
+"vi": "Hơi khó",
+"km": "ពិបាកបន្តិច"
+},
+"매우 어려움": {
+"en": "Very difficult",
+"zh": "非常难",
+"vi": "Rất khó",
+"km": "ពិបាកខ្លាំង"
+},
+"학습 지원 제도 수요": {
+"en": "Learning support needed",
+"zh": "学习支援需求",
+"vi": "Nhu cầu hỗ trợ học tập",
+"km": "តម្រូវការជំនួយការសិក្សា"
+},
+"수업 이해도를 높이기 위해 대학 측에서 우선적으로 제공해 주길 바라는 지원은 무엇입니까?": {
+"en": "What support would you most like the university to provide to help you understand classes better?",
+"zh": "为了提高对课程的理解，您希望学校优先提供哪种支援？",
+"vi": "Để giúp bạn hiểu bài tốt hơn, bạn mong nhà trường ưu tiên cung cấp hình thức hỗ trợ nào?",
+"km": "ដើម្បីជួយឱ្យយល់មេរៀនកាន់តែច្បាស់ តើអ្នកចង់ឱ្យសាកលវិទ្យាល័យផ្តល់ជំនួយប្រភេទណាជាអាទិភាព?"
+},
+"강의핵심 요약본 및 다국어 자막/번역자료": {
+"en": "Lecture summaries and multilingual subtitles/translations",
+"zh": "课程核心摘要及多语种字幕/翻译资料",
+"vi": "Bản tóm tắt nội dung chính và phụ đề/tài liệu dịch đa ngôn ngữ",
+"km": "សេចក្តីសង្ខេបខ្លឹមសារសំខាន់ៗ និងចំណងជើងរង/ឯកសារបកប្រែពហុភាសា"
+},
+"한국인 학생 1:1 멘토링/튜터링 연계 지원": {
+"en": "1:1 mentoring/tutoring with Korean students",
+"zh": "与韩国学生 1:1 结对辅导（mentoring/tutoring）支援",
+"vi": "Hỗ trợ kết nối mentoring/tutoring 1:1 với sinh viên Hàn Quốc",
+"km": "ការភ្ជាប់អ្នកណែនាំ/គ្រូជំនួយ ១:១ ជាមួយនិស្សិតកូរ៉េ"
+},
+"복습을 위한 강의녹화본(VOD) 재시청 서비스": {
+"en": "Recorded lectures (VOD) to watch again for review",
+"zh": "用于复习的课程录像（VOD）回看服务",
+"vi": "Dịch vụ xem lại video bài giảng (VOD) để ôn tập",
+"km": "សេវាមើលវីដេអូមេរៀនឡើងវិញ (VOD) សម្រាប់រំលឹកមេរៀន"
+},
+"주요 전공용어집/비즈니스 한국어 용어사전": {
+"en": "Glossary of key major terms / business Korean dictionary",
+"zh": "主要专业术语集/商务韩语词典",
+"vi": "Sổ tay thuật ngữ chuyên ngành/từ điển tiếng Hàn thương mại",
+"km": "សៀវភៅពាក្យបច្ចេកទេសជំនាញ/វចនានុក្រមភាសាកូរ៉េពាណិជ្ជកម្ម"
+},
+"교수님과의 1:1 질의응답(오피스아워) 활성화": {
+"en": "More 1:1 Q&A time with professors (office hours)",
+"zh": "与教授 1:1 答疑（office hour）常态化",
+"vi": "Tăng cường giờ hỏi đáp 1:1 với giáo sư (office hour)",
+"km": "ពង្រឹងម៉ោងសួរ-ឆ្លើយ ១:១ ជាមួយសាស្ត្រាចារ្យ (office hour)"
+},
+"추가 지원이 필요 없음": {
+"en": "No extra support needed",
+"zh": "不需要额外支持",
+"vi": "Không cần hỗ trợ thêm",
+"km": "មិនត្រូវការការគាំទ្របន្ថែម"
+},
+"한국어 교육 및 경북학 프로그램이 향후 지역(경북) 취업 및 정주에 어느 정도로 도움이 된다고 생각하십니까?": {
+"en": "How helpful do you think the Korean language and Gyeongbuk Studies programs will be for finding a job and settling in the region (Gyeongbuk)?",
+"zh": "您认为韩国语教育及庆北学项目对今后在地区（庆北）就业及定居有多大帮助？",
+"vi": "Bạn nghĩ chương trình giáo dục tiếng Hàn và Gyeongbuk học giúp ích ở mức độ nào cho việc làm và định cư tại địa phương (Gyeongbuk) sau này?",
+"km": "តើអ្នកគិតថាកម្មវិធីអប់រំភាសាកូរ៉េ និង Gyeongbuk សិក្សាមានប្រយោជន៍កម្រិតណាសម្រាប់ការងារ និងការតាំងទីលំនៅក្នុងតំបន់ (Gyeongbuk) នាពេលអនាគត?"
+},
+"한국어 교육 또는 경북학 수업 참여자만 응답": {
+"en": "Only for students who took Korean language education or Gyeongbuk Studies classes",
+"zh": "仅限参加过韩国语教育或庆北学课程的同学作答",
+"vi": "Chỉ dành cho sinh viên đã học tiếng Hàn hoặc Gyeongbuk học",
+"km": "សម្រាប់តែនិស្សិតដែលបានរៀនភាសាកូរ៉េ ឬ Gyeongbuk សិក្សា"
+},
+"해당 없음(한국어 교육·경북학 수업 미참여)": {
+"en": "Not applicable (did not take Korean language education or Gyeongbuk Studies classes)",
+"zh": "不适用（未参加韩国语教育·庆北学课程）",
+"vi": "Không áp dụng (không học tiếng Hàn – Gyeongbuk học)",
+"km": "មិនពាក់ព័ន្ធ (មិនបានរៀនភាសាកូរ៉េ ឬ Gyeongbuk សិក្សា)"
+},
+"매우 도움이 된다": {
+"en": "Very helpful",
+"zh": "非常有帮助",
+"vi": "Rất có ích",
+"km": "មានប្រយោជន៍ខ្លាំង"
+},
+"도움이 되는 편이다": {
+"en": "Somewhat helpful",
+"zh": "比较有帮助",
+"vi": "Khá có ích",
+"km": "មានប្រយោជន៍"
+},
+"보통이다": {
+"en": "Neutral",
+"zh": "一般",
+"vi": "Bình thường",
+"km": "មធ្យម"
+},
+"별로 도움이 되지 않는다": {
+"en": "Not very helpful",
+"zh": "不太有帮助",
+"vi": "Không mấy có ích",
+"km": "មិនសូវមានប្រយោជន៍"
+},
+"전혀 도움이 되지 않는다": {
+"en": "Not helpful at all",
+"zh": "完全没有帮助",
+"vi": "Hoàn toàn không có ích",
+"km": "គ្មានប្រយោជន៍សោះ"
+},
+"교육 내용의 실질적 유익성": {
+"en": "Most practical content",
+"zh": "教育内容的实际益处",
+"vi": "Tính hữu ích thực tế của nội dung",
+"km": "ប្រយោជន៍ជាក់ស្តែងនៃខ្លឹមសារអប់រំ"
+},
+"한국어 교육 및 경북학 프로그램 내용 중 본인의 경상북도 이해 및 생활·취업 준비에 가장 실질적으로 유익했던 부분은 무엇입니까?": {
+"en": "In the Korean language and Gyeongbuk Studies programs, which part was most useful for understanding Gyeongsangbuk-do and preparing for life and work?",
+"zh": "在韩国语教育及庆北学项目内容中，对您了解庆尚北道以及准备生活·就业最有实际帮助的部分是什么？",
+"vi": "Trong nội dung chương trình giáo dục tiếng Hàn và Gyeongbuk học, phần nào thiết thực nhất giúp bạn hiểu về tỉnh Gyeongsangbuk và chuẩn bị cho cuộc sống – việc làm?",
+"km": "ក្នុងខ្លឹមសារកម្មវិធីអប់រំភាសាកូរ៉េ និង Gyeongbuk សិក្សា តើផ្នែកណាមានប្រយោជន៍ជាក់ស្តែងបំផុតសម្រាប់ការយល់ដឹងពីខេត្ត Gyeongsangbuk និងការត្រៀមជីវិត និងការងារ?"
+},
+"실전 비즈니스 한국어 및 직무 관련 전문 어휘 학습": {
+"en": "Practical business Korean and job-related vocabulary",
+"zh": "实用商务韩语及与职务相关的专业词汇学习",
+"vi": "Học tiếng Hàn thương mại thực tế và từ vựng chuyên môn liên quan đến công việc",
+"km": "ការរៀនភាសាកូរ៉េពាណិជ្ជកម្មជាក់ស្តែង និងវាក្យសព្ទជំនាញពាក់ព័ន្ធនឹងការងារ"
+},
+"경북 지역 역사·문화·생활 환경 및 거주 정보 이해": {
+"en": "History, culture, living environment and housing information of Gyeongbuk",
+"zh": "了解庆北地区历史·文化·生活环境及居住信息",
+"vi": "Hiểu biết về lịch sử, văn hóa, môi trường sống và thông tin cư trú tại Gyeongbuk",
+"km": "ការយល់ដឹងពីប្រវត្តិសាស្ត្រ វប្បធម៌ បរិយាកាសរស់នៅ និងព័ត៌មានស្នាក់នៅក្នុងតំបន់ Gyeongbuk"
+},
+"경북 지역 주요 산업(IT, 공학, 보건 등) 및 기업 채용 정보 안내": {
+"en": "Information on major industries (IT, engineering, health, etc.) and job openings in Gyeongbuk",
+"zh": "庆北地区主要产业（IT、工程、保健等）及企业招聘信息介绍",
+"vi": "Giới thiệu các ngành công nghiệp chính (IT, kỹ thuật, y tế…) và thông tin tuyển dụng tại Gyeongbuk",
+"km": "ការណែនាំអំពីឧស្សាហកម្មសំខាន់ៗ (IT វិស្វកម្ម សុខាភិបាល ។ល។) និងព័ត៌មានជ្រើសរើសបុគ្គលិកក្នុងតំបន់ Gyeongbuk"
+},
+"TOPIK(한국어능력시험) 대비 및 언어 자격 취득 지원": {
+"en": "TOPIK (Test of Proficiency in Korean) preparation and language certificates",
+"zh": "TOPIK（韩国语能力考试）备考及语言资格证取得支援",
+"vi": "Hỗ trợ luyện thi TOPIK và lấy chứng chỉ ngôn ngữ",
+"km": "ការគាំទ្រការត្រៀមប្រឡង TOPIK និងការទទួលបានវិញ្ញាបនបត្រភាសា"
+},
+"한국 사회 문화 적응 및 타 대학 학생과의 소통 역량 강화": {
+"en": "Adapting to Korean society and culture, and communicating with students from other universities",
+"zh": "适应韩国社会文化及增强与其他大学学生的沟通能力",
+"vi": "Thích nghi với văn hóa xã hội Hàn Quốc và nâng cao năng lực giao tiếp với sinh viên trường khác",
+"km": "ការសម្របខ្លួនទៅនឹងវប្បធម៌សង្គមកូរ៉េ និងការពង្រឹងសមត្ថភាពប្រាស្រ័យទាក់ទងជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេង"
+},
+"지역 정착 장벽 요인": {
+"en": "Barriers to settling in the region",
+"zh": "地区定居障碍因素",
+"vi": "Rào cản định cư tại địa phương",
+"km": "ឧបសគ្គក្នុងការតាំងទីលំនៅក្នុងតំបន់"
+},
+"졸업 후 지역 내 정착을 결정할 때 가장 우려되거나 보완이 필요한 부분은 무엇입니까?": {
+"en": "When deciding whether to settle in the region after graduation, what worries you most or needs more support?",
+"zh": "毕业后决定在本地区定居时，您最担心或最需要补充的是什么？",
+"vi": "Khi quyết định định cư tại địa phương sau khi tốt nghiệp, điều bạn lo ngại nhất hoặc cần được bổ sung là gì?",
+"km": "នៅពេលសម្រេចចិត្តតាំងទីលំនៅក្នុងតំបន់ក្រោយបញ្ចប់ការសិក្សា តើអ្វីដែលអ្នកព្រួយបារម្ភបំផុត ឬត្រូវការការគាំទ្របន្ថែម?"
+},
+"모든 응답자": {
+"en": "For all respondents",
+"zh": "所有答卷人",
+"vi": "Tất cả người trả lời",
+"km": "អ្នកឆ្លើយទាំងអស់"
+},
+"지역 내 유학생 채용 기업 및 구인 정보 부족": {
+"en": "Few companies hiring international students and little job information in the region",
+"zh": "地区内招聘留学生的企业及招聘信息不足",
+"vi": "Thiếu doanh nghiệp tuyển dụng du học sinh và thông tin tuyển dụng tại địa phương",
+"km": "ខ្វះក្រុមហ៊ុនដែលជ្រើសរើសនិស្សិតបរទេស និងព័ត៌មានការងារក្នុងតំបន់"
+},
+"비자(E-7 취업비자, F-2-R 지역특화비자 등) 발급 및 체류자격 문제": {
+"en": "Visa issuance (E-7 work visa, F-2-R regional visa, etc.) and residence status",
+"zh": "签证（E-7 就业签证、F-2-R 地区特色签证等）办理及滞留资格问题",
+"vi": "Vấn đề cấp visa (visa lao động E-7, visa đặc thù vùng F-2-R…) và tư cách lưu trú",
+"km": "បញ្ហាការចេញទិដ្ឋាការ (ទិដ្ឋាការការងារ E-7 ទិដ្ឋាការពិសេសតំបន់ F-2-R ។ល។) និងសិទ្ធិស្នាក់នៅ"
+},
+"실전 비즈니스 한국어 및 직무역량 부족": {
+"en": "Lack of practical business Korean and job skills",
+"zh": "实用商务韩语及职务能力不足",
+"vi": "Thiếu tiếng Hàn thương mại thực tế và năng lực chuyên môn",
+"km": "ខ្វះភាសាកូរ៉េពាណិជ្ជកម្មជាក់ស្តែង និងសមត្ថភាពការងារ"
+},
+"지역정주 여건(주거환경, 대중교통, 편의시설 등)": {
+"en": "Living conditions in the region (housing, public transport, amenities, etc.)",
+"zh": "地区居住条件（居住环境、公共交通、便利设施等）",
+"vi": "Điều kiện sống tại địa phương (nhà ở, giao thông công cộng, tiện ích…)",
+"km": "លក្ខខណ្ឌរស់នៅក្នុងតំបន់ (លំនៅដ្ឋាន ការដឹកជញ្ជូនសាធារណៈ សេវាកម្មងាយស្រួល ។ល។)"
+},
+"대도시(수도권) 선호 및 임금/복지 격차": {
+"en": "Preference for big cities (Seoul area) and gaps in pay/benefits",
+"zh": "偏好大城市（首都圈）及工资/福利差距",
+"vi": "Ưu tiên thành phố lớn (vùng thủ đô) và chênh lệch lương/phúc lợi",
+"km": "ចូលចិត្តទីក្រុងធំ (តំបន់រាជធានី) និងគម្លាតប្រាក់ខែ/អត្ថប្រយោជន៍"
+},
+"특별히 우려되는 점 없음": {
+"en": "No particular concerns",
+"zh": "没有特别担心的地方",
+"vi": "Không có điều gì đặc biệt lo ngại",
+"km": "គ្មានការព្រួយបារម្ភពិសេស"
+},
+"II. 프로그램 운영 만족도 및 개선 방향": {
+"en": "II. Program Operation Satisfaction and Improvements",
+"zh": "II. 项目运营满意度及改进方向",
+"vi": "II. Mức độ hài lòng về vận hành chương trình và hướng cải thiện",
+"km": "II. កម្រិតពេញចិត្តលើការដំណើរការកម្មវិធី និងទិសដៅកែលម្អ"
+},
+"Program Operation Satisfaction and Improvement Directions": {
+"en": "Program Operation Satisfaction and Improvement Directions",
+"zh": "Program Operation Satisfaction and Improvement Directions",
+"vi": "Program Operation Satisfaction and Improvement Directions",
+"km": "Program Operation Satisfaction and Improvement Directions"
+},
+"다른 대학 학생들과의 교류 기회는 충분히 제공되었다고 생각하십니까?": {
+"en": "Do you think you had enough chances to interact with students from other universities?",
+"zh": "您认为与其他大学学生交流的机会是否充分？",
+"vi": "Bạn có nghĩ rằng cơ hội giao lưu với sinh viên các trường khác đã được cung cấp đầy đủ không?",
+"km": "តើអ្នកគិតថាឱកាសផ្លាស់ប្តូរជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេងត្រូវបានផ្តល់ឱ្យគ្រប់គ្រាន់ដែរឬទេ?"
+},
+"매우 충분했다": {
+"en": "More than enough",
+"zh": "非常充分",
+"vi": "Rất đầy đủ",
+"km": "គ្រប់គ្រាន់ខ្លាំង"
+},
+"충분했다": {
+"en": "Enough",
+"zh": "充分",
+"vi": "Đầy đủ",
+"km": "គ្រប់គ្រាន់"
+},
+"보통이었다": {
+"en": "Neutral",
+"zh": "一般",
+"vi": "Bình thường",
+"km": "មធ្យម"
+},
+"부족했다": {
+"en": "Not enough",
+"zh": "不足",
+"vi": "Thiếu",
+"km": "មិនគ្រប់គ្រាន់"
+},
+"매우 부족했다": {
+"en": "Far from enough",
+"zh": "非常不足",
+"vi": "Rất thiếu",
+"km": "មិនគ្រប់គ្រាន់ខ្លាំង"
+},
+"주요 교류 대상": {
+"en": "Who you mainly interacted with",
+"zh": "主要交流对象",
+"vi": "Đối tượng giao lưu chính",
+"km": "អ្នកផ្លាស់ប្តូរសំខាន់"
+},
+"교류과정에서 주로 어떤 학생들과의 관계 형성이 가장 활발했습니까?": {
+"en": "During the exchanges, with which students did you build the closest relationships?",
+"zh": "在交流过程中，您主要与哪些学生建立了最活跃的关系？",
+"vi": "Trong quá trình giao lưu, bạn xây dựng mối quan hệ tích cực nhất với nhóm sinh viên nào?",
+"km": "ក្នុងដំណើរការផ្លាស់ប្តូរ តើអ្នកបានបង្កើតទំនាក់ទំនងសកម្មបំផុតជាមួយនិស្សិតក្រុមណា?"
+},
+"타 대학의 외국인 유학생": {
+"en": "International students from other universities",
+"zh": "其他大学的外国留学生",
+"vi": "Du học sinh nước ngoài của trường khác",
+"km": "និស្សិតបរទេសនៃសាកលវិទ្យាល័យផ្សេង"
+},
+"소속 대학의 외국인 유학생": {
+"en": "International students from my own university",
+"zh": "本校的外国留学生",
+"vi": "Du học sinh nước ngoài cùng trường",
+"km": "និស្សិតបរទេសនៃសាកលវិទ្យាល័យខ្លួន"
+},
+"한국인 학생(소속 대학·타 대학)": {
+"en": "Korean students (my university or other universities)",
+"zh": "韩国学生（本校·其他大学）",
+"vi": "Sinh viên Hàn Quốc (cùng trường – trường khác)",
+"km": "និស្សិតកូរ៉េ (សាកលវិទ្យាល័យខ្លួន ឬផ្សេង)"
+},
+"모든 학생과 고르게 교류함": {
+"en": "I interacted evenly with all students",
+"zh": "与所有学生均衡交流",
+"vi": "Giao lưu đều với tất cả sinh viên",
+"km": "ផ្លាស់ប្តូរស្មើៗគ្នាជាមួយនិស្សិតទាំងអស់"
+},
+"교류기회가 적어 친밀도를 쌓지 못함": {
+"en": "There were too few chances to get close to anyone",
+"zh": "交流机会少，未能建立亲密关系",
+"vi": "Ít cơ hội giao lưu nên chưa thân thiết với ai",
+"km": "ឱកាសផ្លាស់ប្តូរតិច មិនទាន់បានស្និទ្ធស្នាល"
+},
+"교류 어려움의 사유": {
+"en": "Difficulties in exchanges",
+"zh": "交流困难原因",
+"vi": "Lý do gặp khó khăn khi giao lưu",
+"km": "មូលហេតុនៃការលំបាកក្នុងការផ្លាស់ប្តូរ"
+},
+"타 대학 학생들과의 교류활동 진행 시 느낀 가장 큰 어려움은 무엇이었습니까?": {
+"en": "What was your biggest difficulty in exchange activities with students from other universities?",
+"zh": "在与其他大学学生开展交流活动时，您感到的最大困难是什么？",
+"vi": "Khó khăn lớn nhất bạn cảm thấy khi tham gia hoạt động giao lưu với sinh viên các trường khác là gì?",
+"km": "តើការលំបាកធំបំផុតដែលអ្នកមានអារម្មណ៍នៅពេលធ្វើសកម្មភាពផ្លាស់ប្តូរជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេងគឺអ្វី?"
+},
+"언어 및 소통의 장벽": {
+"en": "Language and communication barriers",
+"zh": "语言及沟通障碍",
+"vi": "Rào cản ngôn ngữ và giao tiếp",
+"km": "របាំងភាសា និងការប្រាស្រ័យទាក់ទង"
+},
+"지속적으로 소통할 수 있는 모임 공간 및 시간 부족": {
+"en": "Not enough space or time to keep meeting",
+"zh": "缺乏可持续交流的聚会空间和时间",
+"vi": "Thiếu không gian và thời gian gặp gỡ để giao lưu thường xuyên",
+"km": "ខ្វះទីកន្លែង និងពេលវេលាជួបជុំដើម្បីទំនាក់ទំនងជាប្រចាំ"
+},
+"대학 간 이동거리 및 시간 조율의 부담": {
+"en": "Travel distance between universities and coordinating schedules",
+"zh": "大学间移动距离及时间协调的负担",
+"vi": "Áp lực về khoảng cách di chuyển và sắp xếp thời gian giữa các trường",
+"km": "បន្ទុកនៃចម្ងាយធ្វើដំណើរ និងការសម្របសម្រួលពេលវេលារវាងសាកលវិទ្យាល័យ"
+},
+"문화적 차이 및 초반의 서먹함": {
+"en": "Cultural differences and awkwardness at first",
+"zh": "文化差异及初期的生疏感",
+"vi": "Khác biệt văn hóa và sự ngượng ngùng ban đầu",
+"km": "ភាពខុសគ្នាផ្នែកវប្បធម៌ និងភាពមិនទាន់ស្និទ្ធស្នាលនៅដំណាក់កាលដំបូង"
+},
+"프로그램 참여 중 행정적 지원(안내, 시설 이용 등)은 어느 정도로 원활하게 이루어졌습니까?": {
+"en": "How smooth was the administrative support (guidance, use of facilities, etc.) during the program?",
+"zh": "参与项目期间，行政支援（指导、设施使用等）的顺畅程度如何？",
+"vi": "Trong quá trình tham gia chương trình, các hỗ trợ hành chính (hướng dẫn, sử dụng cơ sở vật chất…) được thực hiện thuận lợi ở mức độ nào?",
+"km": "ក្នុងអំឡុងពេលចូលរួមកម្មវិធី តើការគាំទ្រផ្នែករដ្ឋបាល (ការណែនាំ ការប្រើប្រាស់សម្ភារៈបរិក្ខារ ។ល។) ដំណើរការរលូនកម្រិតណា?"
+},
+"매우 원활했다": {
+"en": "Very smooth",
+"zh": "非常顺畅",
+"vi": "Rất thuận lợi",
+"km": "រលូនខ្លាំង"
+},
+"원활했다": {
+"en": "Smooth",
+"zh": "顺畅",
+"vi": "Thuận lợi",
+"km": "រលូន"
+},
+"원활하지 않았다": {
+"en": "Not smooth",
+"zh": "不顺畅",
+"vi": "Không thuận lợi",
+"km": "មិនរលូន"
+},
+"매우 원활하지 않았다": {
+"en": "Not smooth at all",
+"zh": "非常不顺畅",
+"vi": "Rất không thuận lợi",
+"km": "មិនរលូនខ្លាំង"
+},
+"정보 전달의 신속·정확성": {
+"en": "Timely and clear information",
+"zh": "信息传达的及时性与准确性",
+"vi": "Tính kịp thời và chính xác của thông tin",
+"km": "ភាពទាន់ពេល និងភាពត្រឹមត្រូវនៃការផ្តល់ព័ត៌មាន"
+},
+"프로그램 일정, 이동수단(셔틀버스 등), 준비사항에 대한 안내가 적시에 명확하게 전달되었습니까?": {
+"en": "Was information about the schedule, transport (shuttle bus, etc.) and things to prepare given on time and clearly?",
+"zh": "有关项目日程、交通工具（班车等）、准备事项的通知是否及时、明确地传达？",
+"vi": "Các thông báo về lịch trình chương trình, phương tiện di chuyển (xe đưa đón…) và những điều cần chuẩn bị có được truyền đạt kịp thời và rõ ràng không?",
+"km": "តើការជូនដំណឹងអំពីកាលវិភាគកម្មវិធី មធ្យោបាយធ្វើដំណើរ (ឡានដឹកជញ្ជូន ។ល។) និងរបស់ដែលត្រូវត្រៀម ត្រូវបានផ្តល់ទាន់ពេល និងច្បាស់លាស់ដែរឬទេ?"
+},
+"매우 명확": {
+"en": "Very clear",
+"zh": "非常明确",
+"vi": "Rất rõ ràng",
+"km": "ច្បាស់លាស់ខ្លាំង"
+},
+"명확": {
+"en": "Clear",
+"zh": "明确",
+"vi": "Rõ ràng",
+"km": "ច្បាស់លាស់"
+},
+"미흡": {
+"en": "Unclear",
+"zh": "欠佳",
+"vi": "Chưa tốt",
+"km": "មិនសូវល្អ"
+},
+"매우 미흡": {
+"en": "Very unclear",
+"zh": "非常欠佳",
+"vi": "Rất chưa tốt",
+"km": "មិនល្អខ្លាំង"
+},
+"MEGAversity 연합대학 참여 중 가장 만족스러웠던 점을 최대 2개까지 선택해 주십시오.": {
+"en": "Choose up to 2 things you were most satisfied with while taking part in MEGAversity Joint University.",
+"zh": "请选择参加 MEGAversity 联合大学期间最满意的地方（最多 2 项）。",
+"vi": "Hãy chọn tối đa 2 điều bạn hài lòng nhất khi tham gia Đại học Liên kết MEGAversity.",
+"km": "សូមជ្រើសរើសយ៉ាងច្រើន ២ ចំណុចដែលអ្នកពេញចិត្តបំផុតក្នុងអំឡុងពេលចូលរួមសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity។"
+},
+"다양한 대학의 학생들과 교류할 수 있었던 점": {
+"en": "Meeting students from different universities",
+"zh": "能够与多所大学的学生交流",
+"vi": "Được giao lưu với sinh viên nhiều trường khác nhau",
+"km": "បានផ្លាស់ប្តូរជាមួយនិស្សិតពីសាកលវិទ្យាល័យជាច្រើន"
+},
+"새로운 캠퍼스(글로벌연합캠퍼스) 시설을 이용할 수 있었던 점": {
+"en": "Using the facilities of a new campus (Global Joint Campus)",
+"zh": "能够使用新校区（全球联合校区）的设施",
+"vi": "Được sử dụng cơ sở vật chất của khuôn viên mới (Khuôn viên Liên kết Toàn cầu)",
+"km": "បានប្រើប្រាស់សម្ភារៈបរិក្ខារនៃបរិវេណសិក្សាថ្មី (បរិវេណសិក្សាសម្ព័ន្ធសកល)"
+},
+"공동교육과정 수업을 통해 새로운 학습 경험을 한 점": {
+"en": "New learning experiences through the joint curriculum classes",
+"zh": "通过联合课程获得了新的学习经历",
+"vi": "Có trải nghiệm học tập mới qua các môn học của chương trình đào tạo chung",
+"km": "បានបទពិសោធន៍សិក្សាថ្មីតាមរយៈមុខវិជ្ជាកម្មវិធីសិក្សារួម"
+},
+"한국어 교육 및 경북학 프로그램이 도움이 된 점": {
+"en": "The Korean language and Gyeongbuk Studies programs were helpful",
+"zh": "韩国语教育及庆北学项目很有帮助",
+"vi": "Chương trình giáo dục tiếng Hàn và Gyeongbuk học hữu ích",
+"km": "កម្មវិធីអប់រំភាសាកូរ៉េ និង Gyeongbuk សិក្សាមានប្រយោជន៍"
+},
+"함께 참여하는 비교과 프로그램(문화체험, 특강 등)이 유익했던 점": {
+"en": "The joint extracurricular programs (cultural experiences, special lectures, etc.) were useful",
+"zh": "共同参与的非学分项目（文化体验、专题讲座等）很有益",
+"vi": "Các chương trình ngoại khóa cùng tham gia (trải nghiệm văn hóa, chuyên đề…) bổ ích",
+"km": "កម្មវិធីក្រៅកម្មវិធីសិក្សាដែលចូលរួមជាមួយគ្នា (បទពិសោធន៍វប្បធម៌ បាឋកថាពិសេស ។ល។) មានប្រយោជន៍"
+},
+"상담·학사·생활 안내, 셔틀버스 운행 등 학생 지원을 받을 수 있었던 점": {
+"en": "Getting student support such as counseling, academic and daily-life guidance, and shuttle buses",
+"zh": "能够获得咨询、学务·生活指导、班车运营等学生支持",
+"vi": "Được hỗ trợ sinh viên như tư vấn, hướng dẫn học vụ – đời sống, xe đưa đón…",
+"km": "បានទទួលការគាំទ្រនិស្សិត ដូចជាការប្រឹក្សា ការណែនាំផ្នែកសិក្សា និងជីវិតប្រចាំថ្ងៃ និងឡានដឹកជញ្ជូន"
+},
+"추천 의향": {
+"en": "Would you recommend it?",
+"zh": "推荐意向",
+"vi": "Ý định giới thiệu",
+"km": "បំណងណែនាំ"
+},
+"동료 유학생이나 후배들에게 MEGAversity 연합대학 프로그램 참여를 추천하시겠습니까?": {
+"en": "Would you recommend the MEGAversity Joint University program to other international students or juniors?",
+"zh": "您是否会向其他留学生或学弟学妹推荐参加 MEGAversity 联合大学项目？",
+"vi": "Bạn có giới thiệu chương trình Đại học Liên kết MEGAversity cho bạn bè du học sinh hoặc các bạn khóa sau không?",
+"km": "តើអ្នកនឹងណែនាំមិត្តនិស្សិតបរទេស ឬប្អូនៗជំនាន់ក្រោយឱ្យចូលរួមកម្មវិធីសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ដែរឬទេ?"
+},
+"적극 추천": {
+"en": "Definitely recommend",
+"zh": "积极推荐",
+"vi": "Chắc chắn sẽ giới thiệu",
+"km": "ណែនាំយ៉ាងសកម្ម"
+},
+"추천하는 편": {
+"en": "Probably recommend",
+"zh": "倾向于推荐",
+"vi": "Có thể sẽ giới thiệu",
+"km": "ប្រហែលជាណែនាំ"
+},
+"별로 추천 안 함": {
+"en": "Probably not recommend",
+"zh": "不太会推荐",
+"vi": "Có lẽ không giới thiệu",
+"km": "មិនសូវណែនាំ"
+},
+"전혀 추천 안 함": {
+"en": "Definitely not recommend",
+"zh": "完全不推荐",
+"vi": "Chắc chắn không giới thiệu",
+"km": "មិនណែនាំសោះ"
+},
+"전반적 만족도": {
+"en": "Overall satisfaction",
+"zh": "总体满意度",
+"vi": "Mức độ hài lòng chung",
+"km": "ការពេញចិត្តជារួម"
+},
+"MEGAversity 연합대학 프로그램(공동교육과정 수업·비교과 프로그램 등) 참여 경험 전반에 대해 얼마나 만족하십니까?": {
+"en": "Overall, how satisfied are you with your experience in the MEGAversity Joint University programs (joint curriculum classes, extracurricular programs, etc.)?",
+"zh": "您对参加 MEGAversity 联合大学项目（联合课程、非学分项目等）的整体经历满意度如何？",
+"vi": "Nhìn chung, bạn hài lòng như thế nào với trải nghiệm tham gia các chương trình của Đại học Liên kết MEGAversity (môn học chương trình đào tạo chung, chương trình ngoại khóa…)?",
+"km": "ជារួម តើអ្នកពេញចិត្តកម្រិតណាចំពោះបទពិសោធន៍ចូលរួមកម្មវិធីរបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity (មុខវិជ្ជាកម្មវិធីសិក្សារួម កម្មវិធីក្រៅកម្មវិធីសិក្សា ។ល។)?"
+},
+"글로벌연합캠퍼스 등 관련 시설 이용이나 이동 과정에서 가장 우선적으로 개선되어야 할 점은 무엇입니까?": {
+"en": "When using the Global Joint Campus and related facilities or travelling between campuses, what should be improved first?",
+"zh": "在使用全球联合校区等相关设施或移动过程中，最需要优先改进的是什么？",
+"vi": "Trong việc sử dụng cơ sở vật chất như Khuôn viên Liên kết Toàn cầu hoặc khi di chuyển, điều gì cần được cải thiện ưu tiên nhất?",
+"km": "ក្នុងការប្រើប្រាស់សម្ភារៈបរិក្ខារដូចជាបរិវេណសិក្សាសម្ព័ន្ធសកល ឬក្នុងការធ្វើដំណើរ តើចំណុចណាដែលត្រូវកែលម្អជាអាទិភាពបំផុត?"
+},
+"대학 간 이동셔틀버스 운행 횟수 증편 및 배차시간 최적화": {
+"en": "More shuttle buses between universities and better timetables",
+"zh": "增加大学间班车运行班次并优化发车时间",
+"vi": "Tăng số chuyến xe buýt đưa đón giữa các trường và tối ưu hóa giờ chạy",
+"km": "បង្កើនចំនួនជើងឡានដឹកជញ្ជូនរវាងសាកលវិទ្យាល័យ និងកែសម្រួលម៉ោងចេញដំណើរ"
+},
+"글로벌연합캠퍼스 내 휴게·자습 공간(라운지 등) 확충": {
+"en": "More rest and self-study spaces (lounges, etc.) at the Global Joint Campus",
+"zh": "扩充全球联合校区内的休息·自习空间（休息室等）",
+"vi": "Mở rộng không gian nghỉ ngơi – tự học (phòng chờ…) tại Khuôn viên Liên kết Toàn cầu",
+"km": "ពង្រីកកន្លែងសម្រាក និងសិក្សាដោយខ្លួនឯង (បន្ទប់សម្រាក ។ល។) នៅបរិវេណសិក្សាសម្ព័ន្ធសកល"
+},
+"강의실 내 Wi-Fi 및 IT/학습 기자재 환경 개선": {
+"en": "Better Wi-Fi and IT/learning equipment in classrooms",
+"zh": "改善教室 Wi-Fi 及 IT/学习设备环境",
+"vi": "Cải thiện Wi-Fi và trang thiết bị IT/học tập trong phòng học",
+"km": "កែលម្អ Wi-Fi និងឧបករណ៍ IT/សិក្សាក្នុងថ្នាក់រៀន"
+},
+"시설 위치 및 이용수칙에 대한 사전 다국어 안내": {
+"en": "Multilingual information in advance about facility locations and rules",
+"zh": "提前以多种语言说明设施位置及使用规则",
+"vi": "Hướng dẫn trước bằng nhiều ngôn ngữ về vị trí và quy định sử dụng cơ sở vật chất",
+"km": "ការណែនាំជាមុនជាពហុភាសាអំពីទីតាំង និងបទបញ្ជាប្រើប្រាស់សម្ភារៈបរិក្ខារ"
+},
+"특별히 불편한 점 없음": {
+"en": "Nothing particularly inconvenient",
+"zh": "没有特别不便之处",
+"vi": "Không có điều gì đặc biệt bất tiện",
+"km": "គ្មានចំណុចមិនងាយស្រួលពិសេស"
+},
+"향후 MEGAversity 연합대학에서 가장 우선적으로 확대·강화되길 희망하는 프로그램은 무엇입니까?": {
+"en": "Which program would you most like MEGAversity Joint University to expand or strengthen?",
+"zh": "您最希望 MEGAversity 联合大学今后优先扩大·加强的项目是什么？",
+"vi": "Bạn mong muốn Đại học Liên kết MEGAversity ưu tiên mở rộng, tăng cường chương trình nào nhất trong thời gian tới?",
+"km": "តើកម្មវិធីណាដែលអ្នកចង់ឱ្យសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ពង្រីក និងពង្រឹងជាអាទិភាពបំផុតនាពេលខាងមុខ?"
+},
+"경북지역 기업 인턴십 및 현장실습 프로그램": {
+"en": "Internships and field training at companies in Gyeongbuk",
+"zh": "庆北地区企业实习及现场实践项目",
+"vi": "Chương trình thực tập và thực tế tại doanh nghiệp vùng Gyeongbuk",
+"km": "កម្មវិធីកម្មសិក្សា និងការអនុវត្តជាក់ស្តែងនៅក្រុមហ៊ុនក្នុងតំបន់ Gyeongbuk"
+},
+"TOPIK(한국어능력시험) 급수별 집중 대비반": {
+"en": "Intensive TOPIK (Test of Proficiency in Korean) classes by level",
+"zh": "TOPIK（韩国语能力考试）分级集中备考班",
+"vi": "Lớp luyện thi TOPIK chuyên sâu theo từng cấp độ",
+"km": "ថ្នាក់ត្រៀមប្រឡង TOPIK យ៉ាងស៊ីជម្រៅតាមកម្រិត"
+},
+"K-Culture 심화체험 및 지역문화탐방": {
+"en": "In-depth K-Culture experiences and local culture tours",
+"zh": "K-Culture 深度体验及地区文化探访",
+"vi": "Trải nghiệm K-Culture chuyên sâu và khám phá văn hóa địa phương",
+"km": "បទពិសោធន៍ K-Culture ស៊ីជម្រៅ និងការស្វែងយល់វប្បធម៌តំបន់"
+},
+"3개 대학 유학생-한국인학생 1:1 멘토링": {
+"en": "1:1 mentoring between international and Korean students of the three universities",
+"zh": "3 所大学留学生与韩国学生 1:1 导师结对",
+"vi": "Cố vấn 1:1 giữa du học sinh và sinh viên Hàn Quốc của 3 trường",
+"km": "ការណែនាំ ១:១ រវាងនិស្សិតបរទេស និងនិស្សិតកូរ៉េនៃសាកលវិទ្យាល័យទាំង ៣"
+},
+"외국인 유학생 전용 취업박람회 및 비자상담회": {
+"en": "Job fairs and visa counseling only for international students",
+"zh": "外国留学生专场招聘会及签证咨询会",
+"vi": "Hội chợ việc làm và tư vấn visa dành riêng cho du học sinh nước ngoài",
+"km": "ពិព័រណ៍ការងារ និងការប្រឹក្សាទិដ្ឋាការសម្រាប់និស្សិតបរទេស"
+},
+"한국어 합창 등 동아리 활동을 통한 한국어 능력 향상 및 지역 문화교류": {
+"en": "Club activities such as a Korean choir to improve Korean and for local cultural exchange",
+"zh": "通过韩国语合唱等社团活动提高韩国语能力并进行地区文化交流",
+"vi": "Hoạt động câu lạc bộ như hợp xướng tiếng Hàn để nâng cao tiếng Hàn và giao lưu văn hóa địa phương",
+"km": "សកម្មភាពក្លឹប ដូចជាចម្រៀងក្រុមភាសាកូរ៉េ ដើម្បីលើកកម្ពស់ភាសាកូរ៉េ និងការផ្លាស់ប្តូរវប្បធម៌ក្នុងតំបន់"
+},
+"III. 지역 정주 및 미래 계획": {
+"en": "III. Regional Settlement and Future Plans",
+"zh": "III. 地区定居及未来规划",
+"vi": "III. Định cư tại địa phương và kế hoạch tương lai",
+"km": "III. ការតាំងទីលំនៅក្នុងតំបន់ និងផែនការអនាគត"
+},
+"Regional Settlement & Future Plan": {
+"en": "Regional Settlement & Future Plan",
+"zh": "Regional Settlement & Future Plan",
+"vi": "Regional Settlement & Future Plan",
+"km": "Regional Settlement & Future Plan"
+},
+"졸업 후 한국(특히 경북 지역)에 취업하고 정주(거주)할 의향이 어느 정도 있으십니까?": {
+"en": "After graduation, how willing are you to work and settle (live) in Korea, especially in the Gyeongbuk region?",
+"zh": "毕业后，您有多大意愿在韩国（尤其是庆北地区）就业并定居（居住）？",
+"vi": "Sau khi tốt nghiệp, bạn có ý định làm việc và định cư (sinh sống) tại Hàn Quốc (đặc biệt là vùng Gyeongbuk) ở mức độ nào?",
+"km": "ក្រោយបញ្ចប់ការសិក្សា តើអ្នកមានបំណងធ្វើការ និងតាំងទីលំនៅ (រស់នៅ) នៅប្រទេសកូរ៉េ (ជាពិសេសតំបន់ Gyeongbuk) កម្រិតណា?"
+},
+"적극적으로 희망한다 (의향 매우 높음)": {
+"en": "I strongly want to (very willing)",
+"zh": "积极希望（意愿非常强烈）",
+"vi": "Rất mong muốn (ý định rất cao)",
+"km": "ចង់បានយ៉ាងខ្លាំង (បំណងខ្ពស់ណាស់)"
+},
+"긍정적으로 고려 중이다": {
+"en": "I am considering it positively",
+"zh": "正在积极考虑",
+"vi": "Đang cân nhắc tích cực",
+"km": "កំពុងពិចារណាជាវិជ្ជមាន"
+},
+"잘 모르겠다 (고민 중)": {
+"en": "I am not sure (still thinking)",
+"zh": "不太清楚（还在考虑中）",
+"vi": "Chưa rõ (đang suy nghĩ)",
+"km": "មិនទាន់ដឹង (កំពុងគិត)"
+},
+"희망하지 않는다 (본국 또는 타 지역 이동 계획)": {
+"en": "I do not want to (plan to return home or move elsewhere)",
+"zh": "不希望（计划回国或去其他地区）",
+"vi": "Không mong muốn (dự định về nước hoặc chuyển đến vùng khác)",
+"km": "មិនចង់ (គ្រោងត្រឡប់ទៅប្រទេសកំណើត ឬទៅតំបន់ផ្សេង)"
+},
+"전혀 희망하지 않는다 (의향 없음)": {
+"en": "I do not want to at all (not willing)",
+"zh": "完全不希望（没有意愿）",
+"vi": "Hoàn toàn không mong muốn (không có ý định)",
+"km": "មិនចង់សោះ (គ្មានបំណង)"
+},
+"희망 이유·직종": {
+"en": "Reason and desired job",
+"zh": "希望的理由·职业",
+"vi": "Lý do và ngành nghề mong muốn",
+"km": "មូលហេតុ និងមុខរបរដែលចង់បាន"
+},
+"희망하시는 경우, 그 이유나 희망 직종을 작성해 주십시오.": {
+"en": "If you want to, please write your reason or the kind of job you hope for.",
+"zh": "如果您希望定居，请写下理由或希望从事的职业。",
+"vi": "Nếu bạn mong muốn, hãy viết lý do hoặc ngành nghề bạn muốn làm.",
+"km": "ប្រសិនបើអ្នកចង់ សូមសរសេរមូលហេតុ ឬមុខរបរដែលអ្នកចង់ធ្វើ។"
+},
+"경북 지역 거주를 망설이는 가장 큰 이유는 무엇입니까?": {
+"en": "What is the biggest reason you hesitate to live in the Gyeongbuk region?",
+"zh": "您对在庆北地区居住犹豫不决的最大原因是什么？",
+"vi": "Lý do lớn nhất khiến bạn còn do dự khi sinh sống tại vùng Gyeongbuk là gì?",
+"km": "តើអ្វីជាមូលហេតុធំបំផុតដែលធ្វើឱ្យអ្នកស្ទាក់ស្ទើរក្នុងការរស់នៅតំបន់ Gyeongbuk?"
+},
+"일자리 정보 부족": {
+"en": "Not enough job information",
+"zh": "工作信息不足",
+"vi": "Thiếu thông tin việc làm",
+"km": "ខ្វះព័ត៌មានការងារ"
+},
+"비자 문제 해결의 어려움": {
+"en": "Difficulty solving visa issues",
+"zh": "难以解决签证问题",
+"vi": "Khó giải quyết vấn đề visa",
+"km": "ពិបាកដោះស្រាយបញ្ហាទិដ្ឋាការ"
+},
+"한국어 소통의 어려움": {
+"en": "Difficulty communicating in Korean",
+"zh": "韩语沟通困难",
+"vi": "Khó khăn trong giao tiếp bằng tiếng Hàn",
+"km": "ពិបាកប្រាស្រ័យទាក់ទងជាភាសាកូរ៉េ"
+},
+"문화적 차이의 어려움": {
+"en": "Difficulties from cultural differences",
+"zh": "文化差异带来的困难",
+"vi": "Khó khăn do khác biệt văn hóa",
+"km": "ការលំបាកដោយសារភាពខុសគ្នាផ្នែកវប្បធម៌"
+},
+"대도시(서울 등) 선호": {
+"en": "Preference for big cities (Seoul, etc.)",
+"zh": "更喜欢大城市（首尔等）",
+"vi": "Thích thành phố lớn (Seoul…)",
+"km": "ចូលចិត្តទីក្រុងធំ (សេអ៊ូល ។ល។)"
+},
+"귀하가 우리나라(한국)에서 궁극적으로 이루고 싶은 목표는 무엇입니까?": {
+"en": "What is the ultimate goal you want to achieve in Korea?",
+"zh": "您在韩国最终想实现的目标是什么？",
+"vi": "Mục tiêu cuối cùng mà bạn muốn đạt được tại Hàn Quốc là gì?",
+"km": "តើគោលដៅចុងក្រោយដែលអ្នកចង់សម្រេចបាននៅប្រទេសកូរ៉េគឺអ្វី?"
+},
+"예: 특정 분야 전문가 되기, 취업 후 영주권 취득, 창업, 한국 문화 체험 등 구체적인 목표를 작성해 주십시오.": {
+"en": "For example: becoming an expert in a field, getting permanent residency after finding a job, starting a business, experiencing Korean culture. Please describe your goal in detail.",
+"zh": "例如：成为某一领域的专家、就业后取得永久居留权、创业、体验韩国文化等，请具体写出您的目标。",
+"vi": "Ví dụ: trở thành chuyên gia trong một lĩnh vực, có việc làm rồi nhận thẻ thường trú, khởi nghiệp, trải nghiệm văn hóa Hàn Quốc… Hãy viết mục tiêu cụ thể.",
+"km": "ឧទាហរណ៍៖ ក្លាយជាអ្នកជំនាញក្នុងវិស័យណាមួយ ទទួលបានការងារ ហើយទទួលបានសិទ្ធិស្នាក់នៅអចិន្ត្រៃយ៍ បង្កើតអាជីវកម្ម បទពិសោធន៍វប្បធម៌កូរ៉េ ។ល។ សូមសរសេរគោលដៅឱ្យបានជាក់លាក់។"
+},
+"IV. 응답자 정보": {
+"en": "IV. About You",
+"zh": "IV. 答卷人信息",
+"vi": "IV. Thông tin người trả lời",
+"km": "IV. ព័ត៌មានអំពីអ្នកឆ្លើយ"
+},
+"Demographic Information": {
+"en": "Demographic Information",
+"zh": "Demographic Information",
+"vi": "Demographic Information",
+"km": "Demographic Information"
+},
+"대학": {
+"en": "University",
+"zh": "大学",
+"vi": "Trường",
+"km": "សាកលវិទ្យាល័យ"
+},
+"대학을 선택해 주십시오.": {
+"en": "Please choose your university.",
+"zh": "请选择您的大学。",
+"vi": "Vui lòng chọn trường của bạn.",
+"km": "សូមជ្រើសរើសសាកលវិទ្យាល័យរបស់អ្នក។"
+},
+"University": {
+"en": "University",
+"zh": "University",
+"vi": "University",
+"km": "University"
+},
+"경운대학교": {
+"en": "Kyungwoon University",
+"zh": "庆云大学",
+"vi": "Đại học Kyungwoon",
+"km": "សាកលវិទ្យាល័យ Kyungwoon"
+},
+"국립금오공과대학교": {
+"en": "Kumoh National Institute of Technology",
+"zh": "国立金乌工科大学",
+"vi": "Học viện Công nghệ Quốc gia Kumoh",
+"km": "វិទ្យាស្ថានបច្ចេកវិទ្យាជាតិ Kumoh"
+},
+"구미대학교": {
+"en": "Gumi University",
+"zh": "龟尾大学",
+"vi": "Đại học Gumi",
+"km": "សាកលវិទ្យាល័យ Gumi"
+},
+"학년": {
+"en": "Year",
+"zh": "年级",
+"vi": "Năm học",
+"km": "ឆ្នាំសិក្សា"
+},
+"학년을 선택해 주십시오.": {
+"en": "Please choose your year of study.",
+"zh": "请选择您的年级。",
+"vi": "Vui lòng chọn năm học của bạn.",
+"km": "សូមជ្រើសរើសឆ្នាំសិក្សារបស់អ្នក។"
+},
+"Grade": {
+"en": "Grade",
+"zh": "Grade",
+"vi": "Grade",
+"km": "Grade"
+},
+"1학년": {
+"en": "1st year",
+"zh": "大一",
+"vi": "Năm 1",
+"km": "ឆ្នាំទី ១"
+},
+"2학년": {
+"en": "2nd year",
+"zh": "大二",
+"vi": "Năm 2",
+"km": "ឆ្នាំទី ២"
+},
+"3학년": {
+"en": "3rd year",
+"zh": "大三",
+"vi": "Năm 3",
+"km": "ឆ្នាំទី ៣"
+},
+"4학년": {
+"en": "4th year",
+"zh": "大四",
+"vi": "Năm 4",
+"km": "ឆ្នាំទី ៤"
+},
+"대학원(석사·박사)": {
+"en": "Graduate school (master's or doctoral)",
+"zh": "研究生（硕士·博士）",
+"vi": "Sau đại học (thạc sĩ – tiến sĩ)",
+"km": "ថ្នាក់ក្រោយឧត្តម (អនុបណ្ឌិត និងបណ្ឌិត)"
+},
+"전공": {
+"en": "Major",
+"zh": "专业",
+"vi": "Chuyên ngành",
+"km": "ជំនាញ"
+},
+"학과·전공을 선택해 주십시오.": {
+"en": "Please choose your department or major.",
+"zh": "请选择您的院系·专业。",
+"vi": "Vui lòng chọn khoa/chuyên ngành của bạn.",
+"km": "សូមជ្រើសរើសមហាវិទ្យាល័យ ឬជំនាញរបស់អ្នក។"
+},
+"Major": {
+"en": "Major",
+"zh": "Major",
+"vi": "Major",
+"km": "Major"
+},
+"글로벌경영학과": {
+"en": "Global Business (글로벌경영학과)",
+"zh": "全球经营学科 (글로벌경영학과)",
+"vi": "Quản trị kinh doanh toàn cầu (글로벌경영학과)",
+"km": "មហាវិទ្យាល័យគ្រប់គ្រងសកល (글로벌경영학과)"
+},
+"글로벌한국학과": {
+"en": "Global Korean Studies (글로벌한국학과)",
+"zh": "全球韩国学科 (글로벌한국학과)",
+"vi": "Hàn Quốc học toàn cầu (글로벌한국학과)",
+"km": "មហាវិទ្យាល័យកូរ៉េសិក្សាសកល (글로벌한국학과)"
+},
+"디지털콘텐츠학과": {
+"en": "Digital Content (디지털콘텐츠학과)",
+"zh": "数字内容学科 (디지털콘텐츠학과)",
+"vi": "Nội dung số (디지털콘텐츠학과)",
+"km": "មហាវិទ្យាល័យមាតិកាឌីជីថល (디지털콘텐츠학과)"
+},
+"바이오헬스케어학과": {
+"en": "Bio Healthcare (바이오헬스케어학과)",
+"zh": "生物健康护理学科 (바이오헬스케어학과)",
+"vi": "Chăm sóc sức khỏe sinh học (바이오헬스케어학과)",
+"km": "មហាវិទ្យាល័យថែទាំសុខភាពជីវសាស្ត្រ (바이오헬스케어학과)"
+},
+"케어서비스전공": {
+"en": "Care Services (케어서비스전공)",
+"zh": "护理服务专业 (케어서비스전공)",
+"vi": "Dịch vụ chăm sóc (케어서비스전공)",
+"km": "ជំនាញសេវាថែទាំ (케어서비스전공)"
+},
+"위 목록에 없는 학과·전공": {
+"en": "Department or major not listed above",
+"zh": "以上列表中没有的院系·专业",
+"vi": "Khoa/chuyên ngành không có trong danh sách",
+"km": "មហាវិទ្យាល័យ ឬជំនាញដែលមិនមានក្នុងបញ្ជីខាងលើ"
+},
+"나노소재에너지융합전공": {
+"en": "Nano Materials and Energy Convergence (나노소재에너지융합전공)",
+"zh": "纳米材料能源融合专业 (나노소재에너지융합전공)",
+"vi": "Hội tụ vật liệu nano và năng lượng (나노소재에너지융합전공)",
+"km": "ជំនាញសមាហរណកម្មសម្ភារៈណាណូ និងថាមពល (나노소재에너지융합전공)"
+},
+"메디컬IT융합전공": {
+"en": "Medical IT Convergence (메디컬IT융합전공)",
+"zh": "医疗 IT 融合专业 (메디컬IT융합전공)",
+"vi": "Hội tụ IT y tế (메디컬IT융합전공)",
+"km": "ជំនាញសមាហរណកម្ម IT វេជ្ជសាស្ត្រ (메디컬IT융합전공)"
+},
+"스마트제조시스템전공": {
+"en": "Smart Manufacturing Systems (스마트제조시스템전공)",
+"zh": "智能制造系统专业 (스마트제조시스템전공)",
+"vi": "Hệ thống sản xuất thông minh (스마트제조시스템전공)",
+"km": "ជំនាញប្រព័ន្ធផលិតកម្មឆ្លាតវៃ (스마트제조시스템전공)"
+},
+"글로벌경영전공": {
+"en": "Global Business (글로벌경영전공)",
+"zh": "全球经营专业 (글로벌경영전공)",
+"vi": "Quản trị kinh doanh toàn cầu (글로벌경영전공)",
+"km": "ជំនាញគ្រប់គ្រងសកល (글로벌경영전공)"
+},
+"반도체전자통신공학전공": {
+"en": "Semiconductor, Electronics and Communication Engineering (반도체전자통신공학전공)",
+"zh": "半导体电子通信工程专业 (반도체전자통신공학전공)",
+"vi": "Kỹ thuật bán dẫn – điện tử – viễn thông (반도체전자통신공학전공)",
+"km": "ជំនាញវិស្វកម្មសេមីកុងដុកទ័រ អេឡិចត្រូនិក និងទូរគមនាគមន៍ (반도체전자통신공학전공)"
+},
+"스마트건설기계전공": {
+"en": "Smart Construction Machinery (스마트건설기계전공)",
+"zh": "智能建筑机械专业 (스마트건설기계전공)",
+"vi": "Máy xây dựng thông minh (스마트건설기계전공)",
+"km": "ជំនាញគ្រឿងចក្រសំណង់ឆ្លាតវៃ (스마트건설기계전공)"
+},
+"기계자동차공학전공": {
+"en": "Mechanical and Automotive Engineering (기계자동차공학전공)",
+"zh": "机械汽车工程专业 (기계자동차공학전공)",
+"vi": "Kỹ thuật cơ khí – ô tô (기계자동차공학전공)",
+"km": "ជំនាញវិស្វកម្មមេកានិក និងរថយន្ត (기계자동차공학전공)"
+},
+"수강 트랙": {
+"en": "Study track",
+"zh": "授课方向",
+"vi": "Hệ học",
+"km": "ផ្លូវសិក្សា"
+},
+"수강 트랙을 선택해 주십시오.": {
+"en": "Please choose your study track.",
+"zh": "请选择您的授课方向。",
+"vi": "Vui lòng chọn hệ học của bạn.",
+"km": "សូមជ្រើសរើសផ្លូវសិក្សារបស់អ្នក។"
+},
+"Track": {
+"en": "Track",
+"zh": "Track",
+"vi": "Track",
+"km": "Track"
+},
+"한국어 트랙": {
+"en": "Korean track",
+"zh": "韩国语授课",
+"vi": "Hệ tiếng Hàn",
+"km": "ផ្លូវសិក្សាភាសាកូរ៉េ"
+},
+"영어 트랙": {
+"en": "English track",
+"zh": "英语授课",
+"vi": "Hệ tiếng Anh",
+"km": "ផ្លូវសិក្សាភាសាអង់គ្លេស"
+},
+"한국어 구사능력": {
+"en": "Korean proficiency",
+"zh": "韩语能力",
+"vi": "Năng lực tiếng Hàn",
+"km": "សមត្ថភាពភាសាកូរ៉េ"
+},
+"본인의 한국어 구사능력은 어느 수준입니까?": {
+"en": "How well do you speak Korean?",
+"zh": "您的韩语水平如何？",
+"vi": "Trình độ tiếng Hàn của bạn ở mức nào?",
+"km": "តើសមត្ថភាពនិយាយភាសាកូរ៉េរបស់អ្នកស្ថិតក្នុងកម្រិតណា?"
+},
+"매우 능숙하게 구사함 / 최고 수준": {
+"en": "Very fluent / highest level",
+"zh": "非常熟练 / 最高水平",
+"vi": "Sử dụng rất thành thạo / Trình độ cao nhất",
+"km": "ស្ទាត់ជំនាញខ្លាំង / កម្រិតខ្ពស់បំផុត"
+},
+"능숙하게 구사함 / 상급 수준": {
+"en": "Fluent / advanced",
+"zh": "熟练 / 高级水平",
+"vi": "Sử dụng thành thạo / Trình độ cao cấp",
+"km": "ស្ទាត់ជំនាញ / កម្រិតខ្ពស់"
+},
+"보통 수준으로 구사함 / 중급 수준": {
+"en": "Fair / intermediate",
+"zh": "一般 / 中级水平",
+"vi": "Sử dụng ở mức bình thường / Trình độ trung cấp",
+"km": "និយាយបានធម្មតា / កម្រិតមធ្យម"
+},
+"능숙하지 못하게 구사함 / 초급 수준": {
+"en": "Not fluent / beginner",
+"zh": "不太熟练 / 初级水平",
+"vi": "Sử dụng chưa thành thạo / Trình độ sơ cấp",
+"km": "មិនសូវស្ទាត់ / កម្រិតដំបូង"
+},
+"전혀 구사하지 못함 / 기초 수준": {
+"en": "Cannot speak at all / basic",
+"zh": "完全不会 / 基础水平",
+"vi": "Hoàn toàn không sử dụng được / Trình độ cơ bản",
+"km": "មិនចេះសោះ / កម្រិតមូលដ្ឋាន"
+},
+"국적": {
+"en": "Nationality",
+"zh": "国籍",
+"vi": "Quốc tịch",
+"km": "សញ្ជាតិ"
+},
+"국적을 선택해 주십시오.": {
+"en": "Please choose your nationality.",
+"zh": "请选择您的国籍。",
+"vi": "Vui lòng chọn quốc tịch của bạn.",
+"km": "សូមជ្រើសរើសសញ្ជាតិរបស់អ្នក។"
+},
+"Nationality": {
+"en": "Nationality",
+"zh": "Nationality",
+"vi": "Nationality",
+"km": "Nationality"
+},
+"네팔": {
+"en": "Nepal",
+"zh": "尼泊尔",
+"vi": "Nepal",
+"km": "នេប៉ាល់"
+},
+"우즈베키스탄": {
+"en": "Uzbekistan",
+"zh": "乌兹别克斯坦",
+"vi": "Uzbekistan",
+"km": "អ៊ូសបេគីស្ថាន"
+},
+"몽골": {
+"en": "Mongolia",
+"zh": "蒙古",
+"vi": "Mông Cổ",
+"km": "ម៉ុងហ្គោលី"
+},
+"베트남": {
+"en": "Vietnam",
+"zh": "越南",
+"vi": "Việt Nam",
+"km": "វៀតណាម"
+},
+"캄보디아": {
+"en": "Cambodia",
+"zh": "柬埔寨",
+"vi": "Campuchia",
+"km": "កម្ពុជា"
+},
+"미얀마": {
+"en": "Myanmar",
+"zh": "缅甸",
+"vi": "Myanmar",
+"km": "មីយ៉ាន់ម៉ា"
+},
+"중국": {
+"en": "China",
+"zh": "中国",
+"vi": "Trung Quốc",
+"km": "ចិន"
+},
+"키르기스스탄": {
+"en": "Kyrgyzstan",
+"zh": "吉尔吉斯斯坦",
+"vi": "Kyrgyzstan",
+"km": "កៀហ្ស៊ីស៊ីស្ថាន"
+},
+"아제르바이잔": {
+"en": "Azerbaijan",
+"zh": "阿塞拜疆",
+"vi": "Azerbaijan",
+"km": "អាស៊ែបៃហ្សង់"
+},
+"러시아": {
+"en": "Russia",
+"zh": "俄罗斯",
+"vi": "Nga",
+"km": "រុស្ស៊ី"
+},
+"필리핀": {
+"en": "Philippines",
+"zh": "菲律宾",
+"vi": "Philippines",
+"km": "ហ្វីលីពីន"
+},
+"성별": {
+"en": "Gender",
+"zh": "性别",
+"vi": "Giới tính",
+"km": "ភេទ"
+},
+"성별을 선택해 주십시오.": {
+"en": "Please choose your gender.",
+"zh": "请选择您的性别。",
+"vi": "Vui lòng chọn giới tính của bạn.",
+"km": "សូមជ្រើសរើសភេទរបស់អ្នក។"
+},
+"Gender": {
+"en": "Gender",
+"zh": "Gender",
+"vi": "Gender",
+"km": "Gender"
+},
+"남": {
+"en": "Male",
+"zh": "男",
+"vi": "Nam",
+"km": "ប្រុស"
+},
+"여": {
+"en": "Female",
+"zh": "女",
+"vi": "Nữ",
+"km": "ស្រី"
+},
+"한국 연락처 (선택)": {
+"en": "Phone number in Korea (optional)",
+"zh": "韩国联系方式（选填）",
+"vi": "Số điện thoại tại Hàn Quốc (không bắt buộc)",
+"km": "លេខទូរស័ព្ទនៅកូរ៉េ (ស្រេចចិត្ត)"
+},
+"추첨을 통해 기프티콘을 보내 드립니다. 적지 않아도 설문 참여에는 영향이 없습니다.": {
+"en": "Winners of a random draw will receive a mobile gift card (gifticon). Leaving this blank does not affect your survey participation.",
+"zh": "我们将通过抽奖赠送手机礼品券（gifticon）。不填写也不影响参与问卷调查。",
+"vi": "Chúng tôi sẽ gửi phiếu quà tặng di động (gifticon) qua bốc thăm. Không điền cũng không ảnh hưởng đến việc tham gia khảo sát.",
+"km": "យើងនឹងផ្ញើកាតអំណោយតាមទូរស័ព្ទ (gifticon) តាមរយៈការចាប់ឆ្នោត។ ប្រសិនបើមិនបំពេញ ក៏មិនប៉ះពាល់ដល់ការចូលរួមស្ទង់មតិដែរ។"
+},
+"※ 연락처는 추첨을 통한 기프티콘 발송에만 사용되며, 발송 후 즉시 파기합니다. 수집 항목: 휴대전화 번호 · 수집 목적: 기프티콘 추첨 및 발송 · 동의를 거부할 수 있으며, 거부 시 추첨 대상에서만 제외됩니다.": {
+"en": "※ Your phone number is used only to send the gift card through the draw and is deleted right after the gifts are sent. Information collected: mobile phone number · Purpose: gift card draw and delivery · You may refuse to agree; if you do, you will only be excluded from the draw.",
+"zh": "※ 联系方式仅用于抽奖发送礼品券，发送后立即销毁。收集项目：手机号码 · 收集目的：礼品券抽奖及发送 · 您可以拒绝同意，拒绝时仅不参与抽奖。",
+"vi": "※ Số điện thoại chỉ được dùng để gửi phiếu quà tặng qua bốc thăm và sẽ bị hủy ngay sau khi gửi. Thông tin thu thập: số điện thoại di động · Mục đích: bốc thăm và gửi phiếu quà tặng · Bạn có thể từ chối đồng ý; khi từ chối, bạn chỉ không được tham gia bốc thăm.",
+"km": "※ លេខទូរស័ព្ទប្រើតែសម្រាប់ផ្ញើកាតអំណោយតាមរយៈការចាប់ឆ្នោត ហើយនឹងត្រូវលុបចោលភ្លាមៗបន្ទាប់ពីផ្ញើ។ ព័ត៌មានដែលប្រមូល៖ លេខទូរស័ព្ទដៃ · គោលបំណង៖ ចាប់ឆ្នោត និងផ្ញើកាតអំណោយ · អ្នកអាចបដិសេធមិនយល់ព្រម ហើយប្រសិនបើបដិសេធ អ្នកគ្រាន់តែមិនត្រូវបានរាប់បញ្ចូលក្នុងការចាប់ឆ្នោតប៉ុណ្ណោះ។"
+}
+};
 (() => {
-  const META = {
-    vi: {
-      kicker: 'Dự án RISE của Bộ Giáo dục Hàn Quốc',
-      title: 'Khảo sát mức độ hài lòng của du học sinh tham gia Đại học Liên kết MEGAversity',
-      org: 'Cơ quan khảo sát: Đại học Kyungwoon · Đơn vị thực hiện: Viện Nghiên cứu Công nghệ Giáo dục Hàn Quốc',
-      notice: 'Luật Thống kê, Điều 33 (Bảo vệ bí mật) — Những thông tin thuộc bí mật của cá nhân, pháp nhân hoặc tổ chức được biết trong quá trình thống kê phải được bảo vệ.',
-      intro: [
-        'Xin chào các bạn!',
-        "Khảo sát này được thực hiện trong khuôn khổ dự án RISE (Hệ thống hỗ trợ đại học lấy đổi mới vùng làm trung tâm) của Bộ Giáo dục Hàn Quốc, nhằm đánh giá mức độ hài lòng về giáo dục của các bạn du học sinh đã tham gia chương trình 'Đại học Liên kết MEGAversity', từ đó nâng cao chương trình đào tạo phù hợp với du học sinh và xây dựng chính sách hỗ trợ định cư tại địa phương.",
-        '## Giới thiệu dự án Đại học Liên kết MEGAversity',
-        '### 1. Dự án Đại học Liên kết MEGAversity là gì?',
-        "'Đại học Liên kết MEGAversity' là hệ thống giáo dục liên kết dựa trên vùng Gyeongbuk, do 3 trường Đại học Kyungwoon (trường chủ trì), Học viện Công nghệ Quốc gia Kumoh và Đại học Gumi cùng vận hành bằng cách xóa bỏ ranh giới giữa các trường, chia sẻ và kết hợp nguồn lực giáo dục cũng như cơ sở hạ tầng khuôn viên. Mục tiêu cốt lõi không chỉ là tăng số lượng du học sinh mà còn là nâng cao chất lượng giáo dục và đào tạo nhân tài toàn cầu gắn bó lâu dài với địa phương.",
-        '### 2. Hệ thống giáo dục chính (3 trụ cột)',
-        '- Chương trình đào tạo chung (môn học chính khóa): các môn học liên kết của 3 trường (học trực tiếp kết hợp trực tuyến và học luân chuyển tại Khuôn viên Liên kết Toàn cầu)',
-        '- Chương trình ngoại khóa: trải nghiệm văn hóa K-Culture, tham quan doanh nghiệp địa phương, chuyên đề về việc làm và visa, giao lưu sinh viên 3 trường',
-        '- Giáo dục tiếng Hàn và Địa phương học (Gyeongbuk học): nâng cao từ vựng và năng lực tiếng Hàn thực tế, hiểu văn hóa và công nghiệp vùng Gyeongbuk để tạo nền tảng định cư',
-        '### 3. Mục tiêu cuối cùng',
-        'Xây dựng vòng tuần hoàn Giáo dục (Teaching) → Giao lưu (Networking) → Hỗ trợ (Support) → Định cư (Settlement), giúp các bạn thành công trong học tập và hỗ trợ toàn diện để các bạn tìm được việc làm tại các doanh nghiệp tốt ở Gyeongbuk và ổn định cuộc sống tại địa phương sau khi tốt nghiệp.',
-        '## Hướng dẫn khảo sát',
-        '- Đối tượng: du học sinh tham gia MEGAversity tại Đại học Kyungwoon, Học viện Công nghệ Quốc gia Kumoh và Đại học Gumi',
-        '- Thời gian: khoảng 10 phút',
-        '※ RISE: viết tắt của Regional Innovation System & Education (Hệ thống hỗ trợ đại học lấy đổi mới vùng làm trung tâm) — dự án phát triển cân bằng vùng của Bộ Giáo dục Hàn Quốc, trong đó trường đại học trở thành chủ thể đổi mới của địa phương, hợp tác với chính quyền địa phương và doanh nghiệp để đào tạo nhân lực gắn với ngành công nghiệp đặc thù của vùng và dẫn dắt sự phát triển của địa phương.'
-      ].join('\n'),
-      date: 'Tháng 12 năm 2026 · Đại học Kyungwoon',
-      thanks: 'Xin chân thành cảm ơn ý kiến quý báu của bạn.'
-    },
-    zh: {
-      kicker: '韩国教育部 RISE 项目',
-      title: 'MEGAversity 联合大学参与留学生满意度调查',
-      org: '调查机构：庆云大学 · 执行机构：韩国教育工学研究所',
-      notice: '《统计法》第33条（保密）——在统计过程中获知的属于个人、法人或团体秘密的事项应受到保护。',
-      intro: [
-        '您好！',
-        '本问卷调查是韩国教育部 RISE（以地区创新为中心的大学支援体系）项目的一部分，旨在诊断参加“MEGAversity 联合大学”项目的外国留学生的教育满意度，为今后完善面向留学生的定制化课程以及制定地区定居支援政策提供依据。',
-        '## MEGAversity 联合大学项目介绍',
-        '### 1. 什么是 MEGAversity 联合大学项目？',
-        '“MEGAversity 联合大学”是由庆云大学（主管大学）、国立金乌工科大学、龟尾大学 3 所大学打破校际界限，共享并整合教育资源与校园基础设施而运营的、立足庆北地区的联合教育体系。其核心目标不仅在于扩大留学生规模，更在于提升教育质量，培养扎根地区的全球化人才。',
-        '### 2. 主要教育体系（三大核心支柱）',
-        '- 联合课程（学分课程）：3 所大学联合开设课程（以全球联合校区为基础，线上线下并行及移动授课）',
-        '- 非学分项目：K-Culture 文化体验、地区企业现场参观、就业·签证专题讲座、3 所大学学生联合交流',
-        '- 韩国语及地区学（庆北学）教育：强化韩国语词汇与实务能力，了解庆北地区文化与产业，为定居打下基础',
-        '### 3. 项目最终目标',
-        '构建 教育（Teaching）→ 交流（Networking）→ 支援（Support）→ 定居（Settlement）的良性循环体系，助力各位留学生学业成功，并为毕业后在庆北地区优秀企业就业及稳定定居提供全方位支援。',
-        '## 调查说明',
-        '- 调查对象：庆云大学、国立金乌工科大学、龟尾大学参与 MEGAversity 的留学生',
-        '- 所需时间：约 10 分钟',
-        '※ RISE：Regional Innovation System & Education（以地区创新为中心的大学支援体系）的缩写，是韩国教育部的地区均衡发展项目，旨在使大学成为地区创新的核心主体，与地方政府和产业界合作，培养与地区特色产业相衔接的人才，引领地区发展。'
-      ].join('\n'),
-      date: '2026年12月 · 庆云大学',
-      thanks: '衷心感谢您的宝贵意见。'
-    },
-    km: {
-      kicker: 'គម្រោង RISE របស់ក្រសួងអប់រំកូរ៉េ',
-      title: 'ការស្ទង់មតិអំពីកម្រិតពេញចិត្តរបស់និស្សិតបរទេសដែលចូលរួមក្នុងសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity',
-      org: 'ស្ថាប័នស្ទង់មតិ៖ សាកលវិទ្យាល័យ Kyungwoon · ស្ថាប័នអនុវត្ត៖ វិទ្យាស្ថានស្រាវជ្រាវបច្ចេកវិទ្យាអប់រំកូរ៉េ',
-      notice: 'ច្បាប់ស្ថិតិ មាត្រា ៣៣ (ការការពារការសម្ងាត់) — ព័ត៌មានដែលបានដឹងក្នុងដំណើរការធ្វើស្ថិតិ ហើយជាការសម្ងាត់របស់បុគ្គល នីតិបុគ្គល ឬអង្គភាព ត្រូវតែត្រូវបានការពារ។',
-      intro: [
-        'សួស្តី!',
-        "ការស្ទង់មតិនេះត្រូវបានធ្វើឡើងជាផ្នែកមួយនៃគម្រោង RISE (ប្រព័ន្ធគាំទ្រសាកលវិទ្យាល័យផ្តោតលើការច្នៃប្រឌិតក្នុងតំបន់) របស់ក្រសួងអប់រំកូរ៉េ ដើម្បីវាយតម្លៃកម្រិតពេញចិត្តលើការអប់រំរបស់និស្សិតបរទេសដែលបានចូលរួមក្នុងកម្មវិធី 'សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity' និងដើម្បីកែលម្អកម្មវិធីសិក្សាឱ្យស័ក្តិសមនឹងនិស្សិតបរទេស ព្រមទាំងរៀបចំគោលនយោបាយគាំទ្រការតាំងទីលំនៅក្នុងតំបន់នាពេលអនាគត។",
-        '## សេចក្តីណែនាំអំពីគម្រោងសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity',
-        '### ១. តើគម្រោងសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ជាអ្វី?',
-        "'សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity' គឺជាប្រព័ន្ធអប់រំសម្ព័ន្ធដែលផ្អែកលើតំបន់ Gyeongbuk ដែលស្ថាប័នចំនួន ៣ គឺ សាកលវិទ្យាល័យ Kyungwoon (សាកលវិទ្យាល័យដឹកនាំ) វិទ្យាស្ថានបច្ចេកវិទ្យាជាតិ Kumoh និងសាកលវិទ្យាល័យ Gumi រួមគ្នាដំណើរការ ដោយលុបបំបាត់ព្រំដែនរវាងសាកលវិទ្យាល័យ និងចែករំលែក និងរួមបញ្ចូលធនធានអប់រំ និងហេដ្ឋារចនាសម្ព័ន្ធបរិវេណសិក្សា។ គោលបំណងស្នូលមិនត្រឹមតែបង្កើនចំនួននិស្សិតបរទេសប៉ុណ្ណោះទេ ប៉ុន្តែក៏ដើម្បីលើកកម្ពស់គុណភាពអប់រំ និងបណ្តុះបណ្តាលធនធានមនុស្សសកលដែលតាំងទីលំនៅក្នុងតំបន់ផងដែរ។",
-        '### ២. ប្រព័ន្ធអប់រំសំខាន់ៗ (សសរស្តម្ភស្នូល ៣)',
-        '- កម្មវិធីសិក្សារួម (មុខវិជ្ជាក្នុងកម្មវិធីសិក្សា)៖ មុខវិជ្ជារួមរបស់សាកលវិទ្យាល័យទាំង ៣ (សិក្សាដោយផ្ទាល់ និងតាមអនឡាញ និងការសិក្សាផ្លាស់ទីលើមូលដ្ឋានបរិវេណសិក្សាសម្ព័ន្ធសកល)',
-        '- កម្មវិធីក្រៅកម្មវិធីសិក្សា៖ បទពិសោធន៍វប្បធម៌ K-Culture ទស្សនកិច្ចសិក្សានៅក្រុមហ៊ុនក្នុងតំបន់ បាឋកថាពិសេសអំពីការងារ និងទិដ្ឋាការ និងការផ្លាស់ប្តូររវាងនិស្សិតនៃសាកលវិទ្យាល័យទាំង ៣',
-        '- ការអប់រំភាសាកូរ៉េ និងតំបន់សិក្សា (Gyeongbuk សិក្សា)៖ ពង្រឹងវាក្យសព្ទ និងសមត្ថភាពភាសាកូរ៉េជាក់ស្តែង និងស្វែងយល់ពីវប្បធម៌ និងឧស្សាហកម្មនៃតំបន់ Gyeongbuk ដើម្បីកសាងមូលដ្ឋានសម្រាប់ការតាំងទីលំនៅ',
-        '### ៣. គោលដៅចុងក្រោយនៃគម្រោង',
-        'កសាងវដ្តវិជ្ជមាន ការអប់រំ (Teaching) → ការផ្លាស់ប្តូរ (Networking) → ការគាំទ្រ (Support) → ការតាំងទីលំនៅ (Settlement) ដើម្បីជួយឱ្យនិស្សិតទទួលបានជោគជ័យក្នុងការសិក្សា និងគាំទ្រយ៉ាងទូលំទូលាយឱ្យទទួលបានការងារនៅក្រុមហ៊ុនល្អៗក្នុងតំបន់ Gyeongbuk និងតាំងទីលំនៅប្រកបដោយស្ថិរភាពក្រោយបញ្ចប់ការសិក្សា។',
-        '## ការណែនាំអំពីការស្ទង់មតិ',
-        '- អ្នកចូលរួម៖ និស្សិតបរទេសដែលចូលរួមក្នុង MEGAversity នៃសាកលវិទ្យាល័យ Kyungwoon វិទ្យាស្ថានបច្ចេកវិទ្យាជាតិ Kumoh និងសាកលវិទ្យាល័យ Gumi',
-        '- រយៈពេល៖ ប្រហែល ១០ នាទី',
-        '※ RISE៖ ជាអក្សរកាត់នៃ Regional Innovation System & Education (ប្រព័ន្ធគាំទ្រសាកលវិទ្យាល័យផ្តោតលើការច្នៃប្រឌិតក្នុងតំបន់) ជាគម្រោងអភិវឌ្ឍន៍តំបន់ប្រកបដោយតុល្យភាពរបស់ក្រសួងអប់រំកូរ៉េ ដែលសាកលវិទ្យាល័យក្លាយជាតួអង្គស្នូលនៃការច្នៃប្រឌិតក្នុងតំបន់ សហការជាមួយអាជ្ញាធរមូលដ្ឋាន និងវិស័យឧស្សាហកម្ម ដើម្បីបណ្តុះបណ្តាលធនធានមនុស្សដែលភ្ជាប់នឹងឧស្សាហកម្មពិសេសរបស់តំបន់ និងដឹកនាំការអភិវឌ្ឍតំបន់។'
-      ].join('\n'),
-      date: 'ខែធ្នូ ឆ្នាំ២០២៦ · សាកលវិទ្យាល័យ Kyungwoon',
-      thanks: 'សូមអរគុណយ៉ាងជ្រាលជ្រៅចំពោះមតិដ៏មានតម្លៃរបស់អ្នក។'
+  const LS = ['en', 'zh', 'vi', 'km'];
+  const fill = (o) => {
+    if (!o || !o.ko) return;
+    const lines = o.ko.split('\n');
+    for (const l of LS) {
+      if (o[l]) continue;
+      const t = lines.map((x) => { const k = x.trim(); return k ? ((SURVEY_TR[k] || {})[l] || null) : ''; });
+      if (t.every((x) => x !== null)) o[l] = t.join('\n');
     }
   };
-
-  /* 안내(note) 공통 번역 */
-  const NOTE = {
-    '1개 선택': { vi: 'Chọn 1', zh: '单选', km: 'ជ្រើសរើស ១' },
-    '최대 2개 선택': { vi: 'Chọn tối đa 2', zh: '最多选 2 项', km: 'ជ្រើសរើសបានច្រើនបំផុត ២' },
-    '복수 응답 가능': { vi: 'Có thể chọn nhiều', zh: '可多选', km: 'អាចជ្រើសរើសបានច្រើន' }
-  };
-  const SAT = {
-    vi: ['Rất hài lòng', 'Hài lòng', 'Bình thường', 'Không hài lòng', 'Rất không hài lòng'],
-    zh: ['非常满意', '满意', '一般', '不满意', '非常不满意'],
-    km: ['ពេញចិត្តខ្លាំង', 'ពេញចិត្ត', 'មធ្យម', 'មិនពេញចិត្ត', 'មិនពេញចិត្តខ្លាំង']
-  };
-  const SEC = {
-    S1: { vi: 'I. Mức độ nhận biết và mức độ hài lòng chi tiết về chương trình', zh: 'I. 项目认知度及项目细节满意度', km: 'I. កម្រិតនៃការស្គាល់ និងកម្រិតពេញចិត្តលម្អិតលើកម្មវិធី' },
-    S2: { vi: 'II. Mức độ hài lòng về vận hành chương trình và hướng cải thiện', zh: 'II. 项目运营满意度及改进方向', km: 'II. កម្រិតពេញចិត្តលើការដំណើរការកម្មវិធី និងទិសដៅកែលម្អ' },
-    S3: { vi: 'III. Định cư tại địa phương và kế hoạch tương lai', zh: 'III. 地区定居及未来规划', km: 'III. ការតាំងទីលំនៅក្នុងតំបន់ និងផែនការអនាគត' },
-    S4: { vi: 'IV. Thông tin người trả lời', zh: 'IV. 答卷人信息', km: 'IV. ព័ត៌មានអំពីអ្នកឆ្លើយ' }
-  };
-
-  /* 문항: [소제목, 질문, 안내(없으면 한국어 안내를 NOTE로 변환), 보기] */
-  const Q = {
-    Q1: {
-      vi: ['', "Trước đây, bạn biết về dự án 'Đại học Liên kết MEGAversity' ở mức độ nào?", '', ['Biết rất rõ', 'Biết khá rõ', 'Đã nghe tên (bình thường)', 'Không biết rõ', 'Hoàn toàn không biết (lần đầu biết đến)']],
-      zh: ['', '您事先对“MEGAversity 联合大学”项目了解多少？', '', ['非常了解', '比较了解', '听说过名字（一般）', '不太了解', '完全不了解（这次才第一次知道）']],
-      km: ['', "មុននេះ តើអ្នកដឹងអំពីគម្រោង 'សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity' កម្រិតណា?", '', ['ដឹងច្បាស់ណាស់', 'ដឹងបានខ្លះ', 'ធ្លាប់ឮឈ្មោះ (មធ្យម)', 'មិនសូវដឹង', 'មិនដឹងសោះ (ទើបដឹងលើកនេះ)']]
-    },
-    'Q1-1': {
-      vi: ['Kênh tiếp nhận thông tin', 'Bạn biết đến thông tin về dự án này lần đầu tiên chủ yếu qua kênh nào?', '', ['Trang web khoa/trường và thông báo chính thức', 'Mạng xã hội chính thức của trường (Instagram, YouTube…)', 'Hướng dẫn từ Trung tâm hỗ trợ du học sinh/Phòng Hợp tác quốc tế (email, nhóm chat…)', 'Giới thiệu từ giáo sư hướng dẫn, bạn bè hoặc anh chị khóa trên', 'Áp phích, băng rôn, tờ rơi trong khuôn viên trường', 'Khác']],
-      zh: ['信息获取渠道', '您最初主要是通过什么渠道了解到本项目信息的？', '', ['所属院系/大学官网及官方公告', '大学官方社交媒体（Instagram、YouTube 等）', '留学生支援中心/国际交流处通知（邮件、群聊等）', '指导教授或朋友·学长学姐推荐', '校园内海报、横幅、宣传单', '其他']],
-      km: ['ប្រភពព័ត៌មាន', 'តើអ្នកបានទទួលព័ត៌មានអំពីគម្រោងនេះជាលើកដំបូងតាមរយៈប្រភពណាជាចម្បង?', '', ['គេហទំព័រមហាវិទ្យាល័យ/សាកលវិទ្យាល័យ និងសេចក្តីជូនដំណឹងផ្លូវការ', 'បណ្តាញសង្គមផ្លូវការរបស់សាកលវិទ្យាល័យ (Instagram, YouTube ។ល។)', 'ការណែនាំពីមជ្ឈមណ្ឌលគាំទ្រនិស្សិតបរទេស/ការិយាល័យទំនាក់ទំនងអន្តរជាតិ (អ៊ីមែល ក្រុមជជែក ។ល។)', 'ការណែនាំពីសាស្ត្រាចារ្យណែនាំ ឬមិត្តភក្តិ បងប្អូនរួមសាលា', 'ផ្ទាំងរូបភាព បដា ខិត្តប័ណ្ណក្នុងបរិវេណសាលា', 'ផ្សេងៗ']]
-    },
-    'Q1-2': {
-      vi: ['Động lực tham gia', 'Lý do quyết định nhất khiến bạn tham gia chương trình này là gì?', '', ['Giao lưu và xây dựng mạng lưới với sinh viên các trường khác', 'Trải nghiệm học tập mới (chính khóa/ngoại khóa) và tích lũy tín chỉ', 'Nâng cao năng lực tiếng Hàn và hiểu biết văn hóa địa phương (Gyeongbuk học)', 'Học bổng và các quyền lợi khi tham gia chương trình', 'Được giáo sư hướng dẫn/Trung tâm hỗ trợ du học sinh tích cực khuyến khích']],
-      zh: ['参加动机', '您参加本项目最决定性的原因是什么？', '', ['与其他大学学生交流并建立人际网络', '新的学分/非学分学习体验及修读学分', '提高韩国语能力及了解地区文化（庆北学）', '奖学金及参与项目的优惠支持', '指导教授/留学生支援中心的积极推荐']],
-      km: ['មូលហេតុចូលរួម', 'តើអ្វីជាមូលហេតុសំខាន់បំផុតដែលធ្វើឱ្យអ្នកសម្រេចចិត្តចូលរួមកម្មវិធីនេះ?', '', ['ការផ្លាស់ប្តូរ និងបង្កើតបណ្តាញទំនាក់ទំនងជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេង', 'បទពិសោធន៍សិក្សាថ្មី (ក្នុង/ក្រៅកម្មវិធីសិក្សា) និងការទទួលបានក្រេឌីត', 'ការលើកកម្ពស់សមត្ថភាពភាសាកូរ៉េ និងការស្វែងយល់វប្បធម៌តំបន់ (Gyeongbuk សិក្សា)', 'អាហារូបករណ៍ និងអត្ថប្រយោជន៍នៃការចូលរួមកម្មវិធី', 'ការលើកទឹកចិត្តយ៉ាងសកម្មពីសាស្ត្រាចារ្យណែនាំ/មជ្ឈមណ្ឌលគាំទ្រនិស្សិតបរទេស']]
-    },
-    Q2: {
-      vi: ['', "Nhìn chung, bạn hài lòng với 'Chương trình đào tạo chung (môn học)' của MEGAversity ở mức độ nào?", '', SAT.vi],
-      zh: ['', '您对 MEGAversity“联合课程（授课）”整体的满意程度如何？', '', SAT.zh],
-      km: ['', "ជាទូទៅ តើអ្នកពេញចិត្តនឹង 'កម្មវិធីសិក្សារួម (ការបង្រៀន)' របស់ MEGAversity កម្រិតណា?", '', SAT.km]
-    },
-    'Q2-1': {
-      vi: ['Sự quan tâm và hỗ trợ trong giờ học', 'Trong giờ học, sự quan tâm dành cho du học sinh nước ngoài (giải thích bằng tiếng Hàn dễ hiểu, giải đáp thắc mắc…) có được cung cấp đầy đủ không?', '', ['Rất đầy đủ', 'Đầy đủ', 'Bình thường', 'Thiếu', 'Rất thiếu']],
-      zh: ['课堂关照与支持', '授课时是否为外国留学生提供了充分的关照（简单易懂的韩语讲解、答疑等）？', '', ['非常充分', '充分', '一般', '不足', '非常不足']],
-      km: ['ការយកចិត្តទុកដាក់ និងការគាំទ្រក្នុងថ្នាក់', 'ក្នុងពេលបង្រៀន តើមានការយកចិត្តទុកដាក់គ្រប់គ្រាន់ចំពោះនិស្សិតបរទេសដែរឬទេ (ការពន្យល់ជាភាសាកូរ៉េងាយៗ ការឆ្លើយសំណួរ ។ល។)?', '', ['គ្រប់គ្រាន់ខ្លាំង', 'គ្រប់គ្រាន់', 'មធ្យម', 'មិនគ្រប់គ្រាន់', 'មិនគ្រប់គ្រាន់ខ្លាំង']]
-    },
-    'Q2-2': {
-      vi: ['Yếu tố cần cải thiện ưu tiên', 'Trong các môn học của chương trình đào tạo chung, điều gì cần được cải thiện ưu tiên nhất trong thời gian tới?', '', ['Điều chỉnh nội dung và độ khó bài giảng (phù hợp trình độ tiếng Hàn của du học sinh)', 'Chất lượng giáo trình và tài liệu hỗ trợ (cung cấp bản dịch đa ngôn ngữ và bản tóm tắt)', 'Khả năng truyền đạt của giảng viên và giao tiếp với sinh viên nước ngoài', 'Tính công bằng của phương thức đánh giá và hướng dẫn tiêu chí rõ ràng', 'Sắp xếp thời khóa biểu (tránh trùng với lịch học chính của trường mình)', 'Khác']],
-      zh: ['优先改进因素', '联合课程授课中，今后最需要优先改进的部分是什么？', '', ['讲课内容及难度调整（考虑留学生的韩语水平）', '教材及课堂辅助资料的质量（提供多语种翻译及摘要）', '教师的授课表达能力及与外国学生的沟通', '成绩评价方式的公平性及明确标准的说明', '课程时间表安排（避免与所属大学正规课程冲突）', '其他']],
-      km: ['កត្តាដែលត្រូវកែលម្អជាអាទិភាព', 'ក្នុងការបង្រៀននៃកម្មវិធីសិក្សារួម តើផ្នែកណាដែលត្រូវកែលម្អជាអាទិភាពបំផុតនាពេលខាងមុខ?', '', ['ការកែសម្រួលខ្លឹមសារ និងកម្រិតលំបាកនៃមេរៀន (គិតគូរពីកម្រិតភាសាកូរ៉េរបស់និស្សិតបរទេស)', 'គុណភាពសៀវភៅសិក្សា និងឯកសារជំនួយ (ផ្តល់ការបកប្រែពហុភាសា និងសេចក្តីសង្ខេប)', 'សមត្ថភាពបង្រៀនរបស់សាស្ត្រាចារ្យ និងការប្រាស្រ័យទាក់ទងជាមួយនិស្សិតបរទេស', 'ភាពយុត្តិធម៌នៃវិធីវាយតម្លៃពិន្ទុ និងការណែនាំលក្ខណៈវិនិច្ឆ័យឱ្យច្បាស់លាស់', 'ការរៀបចំកាលវិភាគ (ជៀសវាងការជាន់ម៉ោងជាមួយថ្នាក់ធម្មតានៃសាកលវិទ្យាល័យខ្លួន)', 'ផ្សេងៗ']]
-    },
-    Q3: {
-      vi: ['', "Mức độ hài lòng chung của bạn đối với chương trình 'môn học chính khóa' mà sinh viên 3 trường cùng tham gia là như thế nào?", '', SAT.vi],
-      zh: ['', '您对 3 所大学学生共同参与的“学分课程（授课）”项目的整体满意度如何？', '', SAT.zh],
-      km: ['', "តើកម្រិតពេញចិត្តទូទៅរបស់អ្នកចំពោះកម្មវិធី 'មុខវិជ្ជាក្នុងកម្មវិធីសិក្សា (ការបង្រៀន)' ដែលនិស្សិតនៃសាកលវិទ្យាល័យទាំង ៣ ចូលរួមជាមួយគ្នា ស្ថិតក្នុងកម្រិតណា?", '', SAT.km]
-    },
-    'Q3-1': {
-      vi: ['Hiệu quả của phương thức vận hành liên kết', 'Phương thức học cùng sinh viên các trường khác (học luân chuyển, kết hợp trực tiếp và trực tuyến…) có hiệu quả đối với việc học của bạn ở mức độ nào?', '', ['Rất hiệu quả', 'Hiệu quả', 'Bình thường', 'Không mấy hiệu quả', 'Hoàn toàn không hiệu quả']],
-      zh: ['联合运营方式的有效性', '与其他大学学生一起上课的运营方式（移动授课、线上线下并行等）对学习的效果如何？', '', ['非常有效', '有效', '一般', '不太有效', '非常无效']],
-      km: ['ប្រសិទ្ធភាពនៃវិធីដំណើរការសម្ព័ន្ធ', 'តើវិធីសិក្សារួមជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេង (ការសិក្សាផ្លាស់ទី ការសិក្សាដោយផ្ទាល់ និងអនឡាញ ។ល។) មានប្រសិទ្ធភាពចំពោះការសិក្សារបស់អ្នកកម្រិតណា?', '', ['មានប្រសិទ្ធភាពខ្លាំង', 'មានប្រសិទ្ធភាព', 'មធ្យម', 'មិនសូវមានប្រសិទ្ធភាព', 'គ្មានប្រសិទ្ធភាពសោះ']]
-    },
-    'Q3-2': {
-      vi: ['Khó khăn khi tham gia lớp học', 'Khó khăn lớn nhất bạn gặp phải khi tham gia các môn học liên kết là gì?', '', ['Khoảng cách di chuyển giữa các trường và giờ xe đưa đón không thuận tiện', 'Trùng lịch với giờ học chính/lịch trình của trường mình', 'Áp lực làm dự án nhóm/giao tiếp với sinh viên Hàn Quốc và sinh viên trường khác', 'Độ khó môn học cao hơn dự kiến và khó hiểu thuật ngữ chuyên ngành', 'Không có khó khăn đặc biệt', 'Khác']],
-      zh: ['上课困难', '参加联合课程时感到的最大困难是什么？', '', ['大学间移动距离远及班车发车时间不便', '与所属大学正规课程/日程时间冲突', '与韩国学生及其他大学学生进行小组项目/沟通的压力', '课程难度高于预期，专业术语理解困难', '没有特别的困难', '其他']],
-      km: ['ការលំបាកក្នុងការចូលរៀន', 'តើការលំបាកធំបំផុតដែលអ្នកបានជួបក្នុងការចូលរៀនមុខវិជ្ជាសម្ព័ន្ធគឺអ្វី?', '', ['ចម្ងាយធ្វើដំណើររវាងសាកលវិទ្យាល័យ និងម៉ោងឡានដឹកជញ្ជូនមិនងាយស្រួល', 'ជាន់ម៉ោងជាមួយថ្នាក់ធម្មតា/កាលវិភាគនៃសាកលវិទ្យាល័យខ្លួន', 'សម្ពាធក្នុងការធ្វើគម្រោងជាក្រុម/ការប្រាស្រ័យទាក់ទងជាមួយនិស្សិតកូរ៉េ និងនិស្សិតសាកលវិទ្យាល័យផ្សេង', 'មុខវិជ្ជាលំបាកជាងការរំពឹងទុក និងពិបាកយល់ពាក្យបច្ចេកទេស', 'គ្មានការលំបាកពិសេស', 'ផ្សេងៗ']]
-    },
-    Q4: {
-      vi: ['', "Mức độ hài lòng chung của bạn đối với chương trình 'ngoại khóa (chuyên đề, trải nghiệm…)' mà sinh viên 3 trường cùng tham gia là như thế nào?", '', SAT.vi],
-      zh: ['', '您对 3 所大学学生共同参与的“非学分（专题讲座、体验等）”项目的整体满意度如何？', '', SAT.zh],
-      km: ['', "តើកម្រិតពេញចិត្តទូទៅរបស់អ្នកចំពោះកម្មវិធី 'ក្រៅកម្មវិធីសិក្សា (បាឋកថាពិសេស បទពិសោធន៍ ។ល។)' ដែលនិស្សិតនៃសាកលវិទ្យាល័យទាំង ៣ ចូលរួមជាមួយគ្នា ស្ថិតក្នុងកម្រិតណា?", '', SAT.km]
-    },
-    'Q4-1': {
-      vi: ['Loại chương trình hữu ích', 'Trong các hoạt động ngoại khóa đã tham gia, loại chương trình nào hữu ích nhất?', '', ['Khám phá và trải nghiệm K-Culture, văn hóa địa phương', 'Tham quan thực tế doanh nghiệp và khu công nghiệp địa phương', 'Chuyên đề việc làm, visa và nâng cao năng lực chuyên ngành', 'Sự kiện giao lưu, kết nối sinh viên 3 trường', 'Lớp luyện thi chứng chỉ tiếng Hàn (TOPIK) chuyên sâu']],
-      zh: ['有益的项目类型', '在参加过的非学分活动中，最有益的项目类型是什么？', '', ['K-Culture 及地区文化探访·体验', '地区企业现场参观及产业考察', '就业·签证专题讲座及专业能力提升讲座', '3 所大学学生联合交流及联谊活动', '韩国语（TOPIK）集中备考班']],
-      km: ['ប្រភេទកម្មវិធីដែលមានប្រយោជន៍', 'ក្នុងចំណោមសកម្មភាពក្រៅកម្មវិធីសិក្សាដែលបានចូលរួម តើប្រភេទកម្មវិធីណាដែលមានប្រយោជន៍បំផុត?', '', ['ការស្វែងយល់ និងបទពិសោធន៍ K-Culture និងវប្បធម៌តំបន់', 'ទស្សនកិច្ចសិក្សានៅក្រុមហ៊ុន និងឧស្សាហកម្មក្នុងតំបន់', 'បាឋកថាពិសេសអំពីការងារ ទិដ្ឋាការ និងការពង្រឹងសមត្ថភាពជំនាញ', 'កម្មវិធីផ្លាស់ប្តូរ និងជួបជុំនិស្សិតនៃសាកលវិទ្យាល័យទាំង ៣', 'ថ្នាក់ត្រៀមប្រឡងវិញ្ញាបនបត្រភាសាកូរ៉េ (TOPIK) យ៉ាងស៊ីជម្រៅ']]
-    },
-    'Q4-2': {
-      vi: ['Điểm cần cải thiện trong vận hành', 'Để nâng cao mức độ hài lòng với chương trình ngoại khóa, điều gì cần được cải thiện nhất?', '', ['Cải thiện khả năng tiếp cận địa điểm tổ chức', 'Đa dạng hóa khung giờ có thể tham gia (cuối tuần, kỳ nghỉ…)', 'Thông báo tuyển chọn và đăng ký sớm, đủ thời gian', 'Mở rộng số lượng tham gia và đảm bảo cơ hội được chọn công bằng', 'Hệ thống hóa và nâng cao chất lượng nội dung chương trình', 'Khác']],
-      zh: ['运营改进点', '为了提高非学分项目的满意度，最需要改进的是什么？', '', ['提高聚会/活动举办场所的交通便利性', '增加可参与的时间段（周末/假期等）', '提前留出充足的招募及报名通知时间', '扩大招募人数并提供均等的选拔机会', '使项目内容系统化并提升质量', '其他']],
-      km: ['ចំណុចដែលត្រូវកែលម្អក្នុងការដំណើរការ', 'ដើម្បីបង្កើនកម្រិតពេញចិត្តលើកម្មវិធីក្រៅកម្មវិធីសិក្សា តើចំណុចណាដែលត្រូវកែលម្អបំផុត?', '', ['ធ្វើឱ្យទីកន្លែងរៀបចំកម្មវិធីងាយស្រួលធ្វើដំណើរទៅដល់', 'បង្កើនភាពចម្រុះនៃពេលវេលាដែលអាចចូលរួមបាន (ចុងសប្តាហ៍ វិស្សមកាល ។ល។)', 'ផ្សព្វផ្សាយការជ្រើសរើស និងការចុះឈ្មោះឱ្យបានមុន និងមានពេលគ្រប់គ្រាន់', 'បង្កើនចំនួនអ្នកចូលរួម និងផ្តល់ឱកាសជ្រើសរើសស្មើភាព', 'រៀបចំខ្លឹមសារកម្មវិធីឱ្យមានប្រព័ន្ធ និងលើកកម្ពស់គុណភាព', 'ផ្សេងៗ']]
-    },
-    Q5: {
-      vi: ['', 'Độ khó và nội dung của chương trình đào tạo chung (môn học) có phù hợp với trình độ tiếng Hàn hoặc trình độ chuyên ngành của bạn không?', '', ['Rất phù hợp', 'Phù hợp', 'Bình thường', 'Không phù hợp', 'Rất không phù hợp']],
-      zh: ['', '联合课程（授课）的难度和内容是否适合您的韩语水平或专业水平？', '', ['非常适合', '适合', '一般', '不适合', '非常不适合']],
-      km: ['', 'តើកម្រិតលំបាក និងខ្លឹមសារនៃកម្មវិធីសិក្សារួម (ការបង្រៀន) សមស្របនឹងកម្រិតភាសាកូរ៉េ ឬកម្រិតជំនាញរបស់អ្នកដែរឬទេ?', '', ['សមស្របខ្លាំង', 'សមស្រប', 'មធ្យម', 'មិនសមស្រប', 'មិនសមស្របខ្លាំង']]
-    },
-    'Q5-1': {
-      vi: ['Mức độ khó khăn khi hiểu tiếng Hàn', 'Trong giờ học, bạn gặp khó khăn ở mức độ nào khi hiểu từ vựng tiếng Hàn hoặc thuật ngữ chuyên ngành?', '', ['Hoàn toàn không khó', 'Không mấy khó', 'Bình thường', 'Hơi khó', 'Rất khó']],
-      zh: ['韩语理解负担', '上课时，您在理解韩语词汇或专业术语方面遇到了多大的困难？', '', ['完全不难', '不太难', '一般', '有点难', '非常难']],
-      km: ['កម្រិតលំបាកក្នុងការយល់ភាសាកូរ៉េ', 'ក្នុងពេលរៀន តើអ្នកជួបការលំបាកកម្រិតណាក្នុងការយល់វាក្យសព្ទភាសាកូរ៉េ ឬពាក្យបច្ចេកទេស?', '', ['មិនពិបាកសោះ', 'មិនសូវពិបាក', 'មធ្យម', 'ពិបាកបន្តិច', 'ពិបាកខ្លាំង']]
-    },
-    'Q5-2': {
-      vi: ['Nhu cầu hỗ trợ học tập', 'Để giúp bạn hiểu bài tốt hơn, bạn mong nhà trường ưu tiên cung cấp hình thức hỗ trợ nào?', '', ['Bản tóm tắt nội dung chính và phụ đề/tài liệu dịch đa ngôn ngữ', 'Hỗ trợ kết nối mentoring/tutoring 1:1 với sinh viên Hàn Quốc', 'Dịch vụ xem lại video bài giảng (VOD) để ôn tập', 'Sổ tay thuật ngữ chuyên ngành/từ điển tiếng Hàn thương mại', 'Tăng cường giờ hỏi đáp 1:1 với giáo sư (office hour)', 'Khác']],
-      zh: ['学习支援需求', '为了提高对课程的理解，您希望学校优先提供哪种支援？', '', ['课程核心摘要及多语种字幕/翻译资料', '与韩国学生 1:1 结对辅导（mentoring/tutoring）支援', '用于复习的课程录像（VOD）回看服务', '主要专业术语集/商务韩语词典', '与教授 1:1 答疑（office hour）常态化', '其他']],
-      km: ['តម្រូវការជំនួយការសិក្សា', 'ដើម្បីជួយឱ្យយល់មេរៀនកាន់តែច្បាស់ តើអ្នកចង់ឱ្យសាកលវិទ្យាល័យផ្តល់ជំនួយប្រភេទណាជាអាទិភាព?', '', ['សេចក្តីសង្ខេបខ្លឹមសារសំខាន់ៗ និងចំណងជើងរង/ឯកសារបកប្រែពហុភាសា', 'ការភ្ជាប់អ្នកណែនាំ/គ្រូជំនួយ ១:១ ជាមួយនិស្សិតកូរ៉េ', 'សេវាមើលវីដេអូមេរៀនឡើងវិញ (VOD) សម្រាប់រំលឹកមេរៀន', 'សៀវភៅពាក្យបច្ចេកទេសជំនាញ/វចនានុក្រមភាសាកូរ៉េពាណិជ្ជកម្ម', 'ពង្រឹងម៉ោងសួរ-ឆ្លើយ ១:១ ជាមួយសាស្ត្រាចារ្យ (office hour)', 'ផ្សេងៗ']]
-    },
-    Q6: {
-      vi: ['', 'Bạn nghĩ chương trình giáo dục tiếng Hàn và Địa phương học (Gyeongbuk học) giúp ích ở mức độ nào cho việc làm và định cư tại địa phương (Gyeongbuk) sau này?', '', ['Rất có ích', 'Khá có ích', 'Bình thường', 'Không mấy có ích', 'Hoàn toàn không có ích']],
-      zh: ['', '您认为韩国语教育及地区学（庆北学）项目对今后在地区（庆北）就业及定居有多大帮助？', '', ['非常有帮助', '比较有帮助', '一般', '不太有帮助', '完全没有帮助']],
-      km: ['', 'តើអ្នកគិតថាកម្មវិធីអប់រំភាសាកូរ៉េ និងតំបន់សិក្សា (Gyeongbuk សិក្សា) មានប្រយោជន៍កម្រិតណាសម្រាប់ការងារ និងការតាំងទីលំនៅក្នុងតំបន់ (Gyeongbuk) នាពេលអនាគត?', '', ['មានប្រយោជន៍ខ្លាំង', 'មានប្រយោជន៍', 'មធ្យម', 'មិនសូវមានប្រយោជន៍', 'គ្មានប្រយោជន៍សោះ']]
-    },
-    'Q6-1': {
-      vi: ['Tính hữu ích thực tế của nội dung', 'Trong nội dung chương trình giáo dục tiếng Hàn và Địa phương học (Gyeongbuk học), phần nào hữu ích thiết thực nhất cho việc hiểu xã hội địa phương và chuẩn bị cho cuộc sống, việc làm của bạn?', '', ['Học tiếng Hàn thương mại thực tế và từ vựng chuyên môn liên quan đến công việc', 'Hiểu biết về lịch sử, văn hóa, môi trường sống và thông tin cư trú tại Gyeongbuk', 'Giới thiệu các ngành công nghiệp chính (IT, kỹ thuật, y tế…) và thông tin tuyển dụng tại Gyeongbuk', 'Hỗ trợ luyện thi TOPIK và lấy chứng chỉ ngôn ngữ', 'Thích nghi với văn hóa xã hội Hàn Quốc và nâng cao năng lực giao tiếp với sinh viên trường khác', 'Khác']],
-      zh: ['教育内容的实际益处', '在韩国语教育及地区学（庆北学）项目内容中，对您了解地区社会以及准备生活·就业最实际有益的部分是什么？', '', ['实用商务韩语及与职务相关的专业词汇学习', '了解庆北地区历史·文化·生活环境及居住信息', '庆北地区主要产业（IT、工程、保健等）及企业招聘信息介绍', 'TOPIK（韩国语能力考试）备考及语言资格证取得支援', '适应韩国社会文化及增强与其他大学学生的沟通能力', '其他']],
-      km: ['ប្រយោជន៍ជាក់ស្តែងនៃខ្លឹមសារអប់រំ', 'ក្នុងខ្លឹមសារនៃកម្មវិធីអប់រំភាសាកូរ៉េ និងតំបន់សិក្សា (Gyeongbuk សិក្សា) តើផ្នែកណាដែលមានប្រយោជន៍ជាក់ស្តែងបំផុតសម្រាប់ការយល់ដឹងពីសង្គមក្នុងតំបន់ និងការត្រៀមខ្លួនសម្រាប់ការរស់នៅ និងការងាររបស់អ្នក?', '', ['ការរៀនភាសាកូរ៉េពាណិជ្ជកម្មជាក់ស្តែង និងវាក្យសព្ទជំនាញពាក់ព័ន្ធនឹងការងារ', 'ការយល់ដឹងពីប្រវត្តិសាស្ត្រ វប្បធម៌ បរិយាកាសរស់នៅ និងព័ត៌មានស្នាក់នៅក្នុងតំបន់ Gyeongbuk', 'ការណែនាំអំពីឧស្សាហកម្មសំខាន់ៗ (IT វិស្វកម្ម សុខាភិបាល ។ល។) និងព័ត៌មានជ្រើសរើសបុគ្គលិកក្នុងតំបន់ Gyeongbuk', 'ការគាំទ្រការត្រៀមប្រឡង TOPIK និងការទទួលបានវិញ្ញាបនបត្រភាសា', 'ការសម្របខ្លួនទៅនឹងវប្បធម៌សង្គមកូរ៉េ និងការពង្រឹងសមត្ថភាពប្រាស្រ័យទាក់ទងជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេង', 'ផ្សេងៗ']]
-    },
-    'Q6-2': {
-      vi: ['Rào cản định cư tại địa phương', 'Khi quyết định định cư tại địa phương sau khi tốt nghiệp, điều bạn lo ngại nhất hoặc cần được bổ sung là gì?', '', ['Thiếu doanh nghiệp tuyển dụng du học sinh và thông tin tuyển dụng tại địa phương', 'Vấn đề cấp visa (visa lao động E-7, visa đặc thù vùng F-2-R…) và tư cách lưu trú', 'Thiếu tiếng Hàn thương mại thực tế và năng lực chuyên môn', 'Điều kiện sống tại địa phương (nhà ở, giao thông công cộng, tiện ích…)', 'Ưu tiên thành phố lớn (vùng thủ đô) và chênh lệch lương/phúc lợi', 'Khác']],
-      zh: ['地区定居障碍因素', '毕业后决定在本地区定居时，您最担心或最需要补充的是什么？', '', ['地区内招聘留学生的企业及招聘信息不足', '签证（E-7 就业签证、F-2-R 地区特色签证等）办理及滞留资格问题', '实用商务韩语及职务能力不足', '地区居住条件（居住环境、公共交通、便利设施等）', '偏好大城市（首都圈）及工资/福利差距', '其他']],
-      km: ['ឧបសគ្គក្នុងការតាំងទីលំនៅក្នុងតំបន់', 'នៅពេលសម្រេចចិត្តតាំងទីលំនៅក្នុងតំបន់ក្រោយបញ្ចប់ការសិក្សា តើអ្វីដែលអ្នកព្រួយបារម្ភបំផុត ឬត្រូវការការគាំទ្របន្ថែម?', '', ['ខ្វះក្រុមហ៊ុនដែលជ្រើសរើសនិស្សិតបរទេស និងព័ត៌មានការងារក្នុងតំបន់', 'បញ្ហាការចេញទិដ្ឋាការ (ទិដ្ឋាការការងារ E-7 ទិដ្ឋាការពិសេសតំបន់ F-2-R ។ល។) និងសិទ្ធិស្នាក់នៅ', 'ខ្វះភាសាកូរ៉េពាណិជ្ជកម្មជាក់ស្តែង និងសមត្ថភាពការងារ', 'លក្ខខណ្ឌរស់នៅក្នុងតំបន់ (លំនៅដ្ឋាន ការដឹកជញ្ជូនសាធារណៈ សេវាកម្មងាយស្រួល ។ល។)', 'ចូលចិត្តទីក្រុងធំ (តំបន់រាជធានី) និងគម្លាតប្រាក់ខែ/អត្ថប្រយោជន៍', 'ផ្សេងៗ']]
-    },
-    Q7: {
-      vi: ['', 'Bạn có nghĩ rằng cơ hội giao lưu với sinh viên các trường khác đã được cung cấp đầy đủ không?', '', ['Rất đầy đủ', 'Đầy đủ', 'Bình thường', 'Thiếu', 'Rất thiếu']],
-      zh: ['', '您认为与其他大学学生交流的机会是否充分？', '', ['非常充分', '充分', '一般', '不足', '非常不足']],
-      km: ['', 'តើអ្នកគិតថាឱកាសផ្លាស់ប្តូរជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេងត្រូវបានផ្តល់ឱ្យគ្រប់គ្រាន់ដែរឬទេ?', '', ['គ្រប់គ្រាន់ខ្លាំង', 'គ្រប់គ្រាន់', 'មធ្យម', 'មិនគ្រប់គ្រាន់', 'មិនគ្រប់គ្រាន់ខ្លាំង']]
-    },
-    'Q7-1': {
-      vi: ['Đối tượng giao lưu chính', 'Trong quá trình giao lưu, bạn xây dựng mối quan hệ tích cực nhất với nhóm sinh viên nào?', '', ['Du học sinh nước ngoài của trường khác', 'Sinh viên Hàn Quốc của trường khác', 'Du học sinh và bạn bè người Hàn cùng trường', 'Giao lưu đều với tất cả sinh viên', 'Ít cơ hội giao lưu nên chưa thân thiết với ai']],
-      zh: ['主要交流对象', '在交流过程中，您主要与哪些学生建立了最活跃的关系？', '', ['其他大学的外国留学生', '其他大学的韩国学生', '本校的留学生及韩国同学', '与所有学生均衡交流', '交流机会少，未能建立亲密关系']],
-      km: ['អ្នកផ្លាស់ប្តូរសំខាន់', 'ក្នុងដំណើរការផ្លាស់ប្តូរ តើអ្នកបានបង្កើតទំនាក់ទំនងសកម្មបំផុតជាមួយនិស្សិតក្រុមណា?', '', ['និស្សិតបរទេសនៃសាកលវិទ្យាល័យផ្សេង', 'និស្សិតកូរ៉េនៃសាកលវិទ្យាល័យផ្សេង', 'និស្សិតបរទេស និងមិត្តរួមថ្នាក់កូរ៉េនៃសាកលវិទ្យាល័យខ្លួន', 'ផ្លាស់ប្តូរស្មើៗគ្នាជាមួយនិស្សិតទាំងអស់', 'ឱកាសផ្លាស់ប្តូរតិច មិនទាន់បានស្និទ្ធស្នាល']]
-    },
-    'Q7-2': {
-      vi: ['Lý do gặp khó khăn khi giao lưu', 'Khó khăn lớn nhất bạn cảm thấy khi tham gia hoạt động giao lưu với sinh viên các trường khác là gì?', '', ['Rào cản ngôn ngữ và giao tiếp', 'Thiếu không gian và thời gian gặp gỡ để giao lưu thường xuyên', 'Áp lực về khoảng cách di chuyển và sắp xếp thời gian giữa các trường', 'Khác biệt văn hóa và sự ngượng ngùng ban đầu', 'Không có khó khăn đặc biệt', 'Khác']],
-      zh: ['交流困难原因', '在与其他大学学生开展交流活动时，您感到的最大困难是什么？', '', ['语言及沟通障碍', '缺乏可持续交流的聚会空间和时间', '大学间移动距离及时间协调的负担', '文化差异及初期的生疏感', '没有特别的困难', '其他']],
-      km: ['មូលហេតុនៃការលំបាកក្នុងការផ្លាស់ប្តូរ', 'តើការលំបាកធំបំផុតដែលអ្នកមានអារម្មណ៍នៅពេលធ្វើសកម្មភាពផ្លាស់ប្តូរជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេងគឺអ្វី?', '', ['របាំងភាសា និងការប្រាស្រ័យទាក់ទង', 'ខ្វះទីកន្លែង និងពេលវេលាជួបជុំដើម្បីទំនាក់ទំនងជាប្រចាំ', 'បន្ទុកនៃចម្ងាយធ្វើដំណើរ និងការសម្របសម្រួលពេលវេលារវាងសាកលវិទ្យាល័យ', 'ភាពខុសគ្នាផ្នែកវប្បធម៌ និងភាពមិនទាន់ស្និទ្ធស្នាលនៅដំណាក់កាលដំបូង', 'គ្មានការលំបាកពិសេស', 'ផ្សេងៗ']]
-    },
-    Q8: {
-      vi: ['', 'Trong quá trình tham gia chương trình, các hỗ trợ hành chính (hướng dẫn, sử dụng cơ sở vật chất…) được thực hiện thuận lợi ở mức độ nào?', '', ['Rất thuận lợi', 'Thuận lợi', 'Bình thường', 'Không thuận lợi', 'Rất không thuận lợi']],
-      zh: ['', '参与项目期间，行政支援（指导、设施使用等）的顺畅程度如何？', '', ['非常顺畅', '顺畅', '一般', '不顺畅', '非常不顺畅']],
-      km: ['', 'ក្នុងអំឡុងពេលចូលរួមកម្មវិធី តើការគាំទ្រផ្នែករដ្ឋបាល (ការណែនាំ ការប្រើប្រាស់សម្ភារៈបរិក្ខារ ។ល។) ដំណើរការរលូនកម្រិតណា?', '', ['រលូនខ្លាំង', 'រលូន', 'មធ្យម', 'មិនរលូន', 'មិនរលូនខ្លាំង']]
-    },
-    'Q8-1': {
-      vi: ['Tính kịp thời và chính xác của thông tin', 'Các thông báo về lịch trình chương trình, phương tiện di chuyển (xe đưa đón…) và những điều cần chuẩn bị có được truyền đạt kịp thời và rõ ràng không?', '', ['Rất rõ ràng', 'Rõ ràng', 'Bình thường', 'Chưa tốt', 'Rất chưa tốt']],
-      zh: ['信息传达的及时性与准确性', '有关项目日程、交通工具（班车等）、准备事项的通知是否及时、明确地传达？', '', ['非常明确', '明确', '一般', '欠佳', '非常欠佳']],
-      km: ['ភាពទាន់ពេល និងភាពត្រឹមត្រូវនៃការផ្តល់ព័ត៌មាន', 'តើការជូនដំណឹងអំពីកាលវិភាគកម្មវិធី មធ្យោបាយធ្វើដំណើរ (ឡានដឹកជញ្ជូន ។ល។) និងរបស់ដែលត្រូវត្រៀម ត្រូវបានផ្តល់ទាន់ពេល និងច្បាស់លាស់ដែរឬទេ?', '', ['ច្បាស់លាស់ខ្លាំង', 'ច្បាស់លាស់', 'មធ្យម', 'មិនសូវល្អ', 'មិនល្អខ្លាំង']]
-    },
-    Q9: {
-      vi: ['', 'Hãy chọn 1~2 điều bạn hài lòng nhất khi tham gia dự án Đại học Liên kết MEGAversity.', '', ['Được giao lưu với sinh viên nhiều trường khác nhau', 'Được sử dụng cơ sở vật chất của khuôn viên mới (Khuôn viên Liên kết Toàn cầu)', 'Có trải nghiệm học tập mới qua chương trình đào tạo chung', 'Chương trình giáo dục tiếng Hàn và Địa phương học (Gyeongbuk học) hữu ích', 'Các chương trình ngoại khóa cùng tham gia (trải nghiệm văn hóa, chuyên đề…) bổ ích', 'Khác']],
-      zh: ['', '请选择您在参与 MEGAversity 联合大学项目期间最满意的 1~2 项。', '', ['能够与多所大学的学生交流', '能够使用新校区（全球联合校区）的设施', '通过联合课程获得了新的学习体验', '韩国语教育及地区学（庆北学）项目有帮助', '共同参与的非学分项目（文化体验、专题讲座等）很有益', '其他']],
-      km: ['', 'សូមជ្រើសរើស ១~២ ចំណុចដែលអ្នកពេញចិត្តបំផុតក្នុងអំឡុងពេលចូលរួមគម្រោងសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity។', '', ['បានផ្លាស់ប្តូរជាមួយនិស្សិតពីសាកលវិទ្យាល័យជាច្រើន', 'បានប្រើប្រាស់សម្ភារៈបរិក្ខារនៃបរិវេណសិក្សាថ្មី (បរិវេណសិក្សាសម្ព័ន្ធសកល)', 'ទទួលបានបទពិសោធន៍សិក្សាថ្មីតាមរយៈកម្មវិធីសិក្សារួម', 'កម្មវិធីអប់រំភាសាកូរ៉េ និងតំបន់សិក្សា (Gyeongbuk សិក្សា) មានប្រយោជន៍', 'កម្មវិធីក្រៅកម្មវិធីសិក្សាដែលចូលរួមជាមួយគ្នា (បទពិសោធន៍វប្បធម៌ បាឋកថាពិសេស ។ល។) មានប្រយោជន៍', 'ផ្សេងៗ']]
-    },
-    'Q9-1': {
-      vi: ['Ý định giới thiệu', 'Bạn có giới thiệu chương trình Đại học Liên kết MEGAversity cho bạn bè du học sinh hoặc các bạn khóa sau không?', '', ['Chắc chắn sẽ giới thiệu', 'Có thể sẽ giới thiệu', 'Bình thường', 'Có lẽ không giới thiệu', 'Chắc chắn không giới thiệu']],
-      zh: ['推荐意向', '您是否会向其他留学生或学弟学妹推荐参加 MEGAversity 联合大学项目？', '', ['积极推荐', '倾向于推荐', '一般', '不太会推荐', '完全不推荐']],
-      km: ['បំណងណែនាំ', 'តើអ្នកនឹងណែនាំមិត្តនិស្សិតបរទេស ឬប្អូនៗជំនាន់ក្រោយឱ្យចូលរួមកម្មវិធីសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ដែរឬទេ?', '', ['ណែនាំយ៉ាងសកម្ម', 'ប្រហែលជាណែនាំ', 'មធ្យម', 'មិនសូវណែនាំ', 'មិនណែនាំសោះ']]
-    },
-    Q10: {
-      vi: ['', 'Trong việc sử dụng cơ sở vật chất như Khuôn viên Liên kết Toàn cầu hoặc khi di chuyển, điều gì cần được cải thiện ưu tiên nhất?', '', ['Tăng số chuyến xe buýt đưa đón giữa các trường và tối ưu hóa giờ chạy', 'Khả năng tiếp cận tiện ích (căng tin, quán cà phê, khu nghỉ) trong khuôn viên trường khác', 'Cải thiện Wi-Fi và trang thiết bị IT/học tập trong phòng học', 'Hướng dẫn trước bằng nhiều ngôn ngữ về vị trí và quy định sử dụng cơ sở vật chất', 'Không có điều gì đặc biệt bất tiện', 'Khác']],
-      zh: ['', '在使用全球联合校区等相关设施或移动过程中，最需要优先改进的是什么？', '', ['增加大学间班车运行班次并优化发车时间', '其他大学校园内便利设施（食堂、咖啡厅、休息空间）的使用便利性', '改善教室 Wi-Fi 及 IT/学习设备环境', '提前以多种语言说明设施位置及使用规则', '没有特别不便之处', '其他']],
-      km: ['', 'ក្នុងការប្រើប្រាស់សម្ភារៈបរិក្ខារដូចជាបរិវេណសិក្សាសម្ព័ន្ធសកល ឬក្នុងការធ្វើដំណើរ តើចំណុចណាដែលត្រូវកែលម្អជាអាទិភាពបំផុត?', '', ['បង្កើនចំនួនជើងឡានដឹកជញ្ជូនរវាងសាកលវិទ្យាល័យ និងកែសម្រួលម៉ោងចេញដំណើរ', 'លទ្ធភាពប្រើប្រាស់សេវាកម្ម (អាហារដ្ឋាន ហាងកាហ្វេ កន្លែងសម្រាក) នៅបរិវេណសាកលវិទ្យាល័យផ្សេង', 'កែលម្អ Wi-Fi និងឧបករណ៍ IT/សិក្សាក្នុងថ្នាក់រៀន', 'ការណែនាំជាមុនជាពហុភាសាអំពីទីតាំង និងបទបញ្ជាប្រើប្រាស់សម្ភារៈបរិក្ខារ', 'គ្មានចំណុចមិនងាយស្រួលពិសេស', 'ផ្សេងៗ']]
-    },
-    Q11: {
-      vi: ['', 'Bạn mong muốn MEGAversity ưu tiên mở mới chương trình nào nhất trong thời gian tới?', '', ['Chương trình thực tập và thực tế tại doanh nghiệp vùng Gyeongbuk', 'Lớp luyện thi TOPIK chuyên sâu theo từng cấp độ', 'Trải nghiệm K-Culture chuyên sâu và khám phá văn hóa địa phương', 'Mentoring 1:1/câu lạc bộ giữa du học sinh và sinh viên Hàn Quốc của 3 trường', 'Hội chợ việc làm và tư vấn visa dành riêng cho du học sinh nước ngoài', 'Khác']],
-      zh: ['', '您最希望 MEGAversity 联合大学今后优先开设什么项目？', '', ['庆北地区企业实习及现场实践项目', 'TOPIK（韩国语能力考试）分级集中备考班', 'K-Culture 深度体验及地区文化探访', '3 所大学留学生与韩国学生 1:1 结对辅导/社团', '外国留学生专场招聘会及签证咨询会', '其他']],
-      km: ['', 'តើអ្នកចង់ឱ្យ MEGAversity បង្កើតកម្មវិធីថ្មីណាមួយជាអាទិភាពបំផុតនាពេលខាងមុខ?', '', ['កម្មវិធីកម្មសិក្សា និងការអនុវត្តជាក់ស្តែងនៅក្រុមហ៊ុនក្នុងតំបន់ Gyeongbuk', 'ថ្នាក់ត្រៀមប្រឡង TOPIK យ៉ាងស៊ីជម្រៅតាមកម្រិត', 'បទពិសោធន៍ K-Culture ស៊ីជម្រៅ និងការស្វែងយល់វប្បធម៌តំបន់', 'ការណែនាំ ១:១/ក្លឹបរវាងនិស្សិតបរទេស និងនិស្សិតកូរ៉េនៃសាកលវិទ្យាល័យទាំង ៣', 'ពិព័រណ៍ការងារ និងការប្រឹក្សាទិដ្ឋាការសម្រាប់និស្សិតបរទេស', 'ផ្សេងៗ']]
-    },
-    Q12: {
-      vi: ['', 'Sau khi tốt nghiệp, bạn có ý định làm việc và định cư (sinh sống) tại Hàn Quốc (đặc biệt là vùng Gyeongbuk) ở mức độ nào?', '', ['Rất mong muốn (ý định rất cao)', 'Đang cân nhắc tích cực', 'Chưa rõ (đang suy nghĩ)', 'Không mong muốn (dự định về nước hoặc chuyển đến vùng khác)', 'Hoàn toàn không mong muốn (không có ý định)']],
-      zh: ['', '毕业后，您有多大意愿在韩国（尤其是庆北地区）就业并定居（居住）？', '', ['积极希望（意愿非常强烈）', '正在积极考虑', '不太清楚（还在考虑中）', '不希望（计划回国或去其他地区）', '完全不希望（没有意愿）']],
-      km: ['', 'ក្រោយបញ្ចប់ការសិក្សា តើអ្នកមានបំណងធ្វើការ និងតាំងទីលំនៅ (រស់នៅ) នៅប្រទេសកូរ៉េ (ជាពិសេសតំបន់ Gyeongbuk) កម្រិតណា?', '', ['ចង់បានយ៉ាងខ្លាំង (បំណងខ្ពស់ណាស់)', 'កំពុងពិចារណាជាវិជ្ជមាន', 'មិនទាន់ដឹង (កំពុងគិត)', 'មិនចង់ (គ្រោងត្រឡប់ទៅប្រទេសកំណើត ឬទៅតំបន់ផ្សេង)', 'មិនចង់សោះ (គ្មានបំណង)']]
-    },
-    'Q12-1': {
-      vi: ['Lý do và ngành nghề mong muốn', 'Nếu bạn mong muốn, hãy viết lý do hoặc ngành nghề bạn muốn làm.', '', null],
-      zh: ['希望的理由·职业', '如果您希望定居，请写下理由或希望从事的职业。', '', null],
-      km: ['មូលហេតុ និងមុខរបរដែលចង់បាន', 'ប្រសិនបើអ្នកចង់ សូមសរសេរមូលហេតុ ឬមុខរបរដែលអ្នកចង់ធ្វើ។', '', null]
-    },
-    Q13: {
-      vi: ['', 'Lý do lớn nhất khiến bạn còn do dự khi sinh sống tại vùng Gyeongbuk là gì?', '', ['Thiếu thông tin việc làm', 'Khó giải quyết vấn đề visa', 'Khó khăn trong giao tiếp bằng tiếng Hàn', 'Khó khăn do khác biệt văn hóa', 'Thích thành phố lớn (Seoul…)', 'Khác']],
-      zh: ['', '您对在庆北地区居住犹豫不决的最大原因是什么？', '', ['工作信息不足', '难以解决签证问题', '韩语沟通困难', '文化差异带来的困难', '更喜欢大城市（首尔等）', '其他']],
-      km: ['', 'តើអ្វីជាមូលហេតុធំបំផុតដែលធ្វើឱ្យអ្នកស្ទាក់ស្ទើរក្នុងការរស់នៅតំបន់ Gyeongbuk?', '', ['ខ្វះព័ត៌មានការងារ', 'ពិបាកដោះស្រាយបញ្ហាទិដ្ឋាការ', 'ពិបាកប្រាស្រ័យទាក់ទងជាភាសាកូរ៉េ', 'ការលំបាកដោយសារភាពខុសគ្នាផ្នែកវប្បធម៌', 'ចូលចិត្តទីក្រុងធំ (សេអ៊ូល ។ល។)', 'ផ្សេងៗ']]
-    },
-    Q14: {
-      vi: ['', 'Mục tiêu cuối cùng mà bạn muốn đạt được tại Hàn Quốc là gì?', 'Ví dụ: trở thành chuyên gia trong một lĩnh vực, có việc làm rồi nhận thẻ thường trú, khởi nghiệp, trải nghiệm văn hóa Hàn Quốc… Hãy viết mục tiêu cụ thể.', null],
-      zh: ['', '您在韩国最终想实现的目标是什么？', '例如：成为某一领域的专家、就业后取得永久居留权、创业、体验韩国文化等，请具体写出您的目标。', null],
-      km: ['', 'តើគោលដៅចុងក្រោយដែលអ្នកចង់សម្រេចបាននៅប្រទេសកូរ៉េគឺអ្វី?', 'ឧទាហរណ៍៖ ក្លាយជាអ្នកជំនាញក្នុងវិស័យណាមួយ ទទួលបានការងារ ហើយទទួលបានសិទ្ធិស្នាក់នៅអចិន្ត្រៃយ៍ បង្កើតអាជីវកម្ម បទពិសោធន៍វប្បធម៌កូរ៉េ ។ល។ សូមសរសេរគោលដៅឱ្យបានជាក់លាក់។', null]
-    },
-    D1: {
-      vi: ['Trường', 'Vui lòng chọn trường của bạn.', 'School', ['Đại học Kyungwoon', 'Học viện Công nghệ Quốc gia Kumoh', 'Đại học Gumi']],
-      zh: ['所属大学', '请选择您所属的大学。', 'School', ['庆云大学', '国立金乌工科大学', '龟尾大学']],
-      km: ['សាកលវិទ្យាល័យ', 'សូមជ្រើសរើសសាកលវិទ្យាល័យរបស់អ្នក។', 'School', ['សាកលវិទ្យាល័យ Kyungwoon', 'វិទ្យាស្ថានបច្ចេកវិទ្យាជាតិ Kumoh', 'សាកលវិទ្យាល័យ Gumi']]
-    },
-    D0: {
-      vi: ['Quốc tịch', 'Vui lòng chọn quốc tịch của bạn.', 'Nationality', ['Việt Nam', 'Campuchia', 'Trung Quốc', 'Khác']],
-      zh: ['国籍', '请选择您的国籍。', 'Nationality', ['越南', '柬埔寨', '中国', '其他']],
-      km: ['សញ្ជាតិ', 'សូមជ្រើសរើសសញ្ជាតិរបស់អ្នក។', 'Nationality', ['វៀតណាម', 'កម្ពុជា', 'ចិន', 'ផ្សេងៗ']]
-    },
-    D2: {
-      vi: ['Năm học', 'Vui lòng chọn năm học của bạn.', 'Grade', ['Năm 1', 'Năm 2', 'Năm 3', 'Năm 4']],
-      zh: ['年级', '请选择您的年级。', 'Grade', ['大一', '大二', '大三', '大四']],
-      km: ['ឆ្នាំសិក្សា', 'សូមជ្រើសរើសឆ្នាំសិក្សារបស់អ្នក។', 'Grade', ['ឆ្នាំទី ១', 'ឆ្នាំទី ២', 'ឆ្នាំទី ៣', 'ឆ្នាំទី ៤']]
-    },
-    D3: {
-      vi: ['Chuyên ngành', 'Vui lòng nhập chuyên ngành của bạn.', 'Major', null],
-      zh: ['专业', '请输入您的专业。', 'Major', null],
-      km: ['ជំនាញ', 'សូមបញ្ចូលជំនាញសិក្សារបស់អ្នក។', 'Major', null]
-    },
-    D4: {
-      vi: ['Năng lực tiếng Hàn', 'Trình độ tiếng Hàn của bạn ở mức nào?', '', ['Sử dụng rất thành thạo / Trình độ cao nhất', 'Sử dụng thành thạo / Trình độ cao cấp', 'Sử dụng ở mức bình thường / Trình độ trung cấp', 'Sử dụng chưa thành thạo / Trình độ sơ cấp', 'Hoàn toàn không sử dụng được / Trình độ cơ bản']],
-      zh: ['韩语能力', '您的韩语水平如何？', '', ['非常熟练 / 最高水平', '熟练 / 高级水平', '一般 / 中级水平', '不太熟练 / 初级水平', '完全不会 / 基础水平']],
-      km: ['សមត្ថភាពភាសាកូរ៉េ', 'តើសមត្ថភាពនិយាយភាសាកូរ៉េរបស់អ្នកស្ថិតក្នុងកម្រិតណា?', '', ['ស្ទាត់ជំនាញខ្លាំង / កម្រិតខ្ពស់បំផុត', 'ស្ទាត់ជំនាញ / កម្រិតខ្ពស់', 'និយាយបានធម្មតា / កម្រិតមធ្យម', 'មិនសូវស្ទាត់ / កម្រិតដំបូង', 'មិនចេះសោះ / កម្រិតមូលដ្ឋាន']]
-    },
-    CONTACT: {
-      vi: ['Số điện thoại tại Hàn Quốc (để bốc thăm quà tặng gifticon)', 'Chúng tôi sẽ gửi phiếu quà tặng (gifticon) cho người trúng thưởng qua hình thức bốc thăm. Nếu không muốn, bạn có thể để trống.', 'Thông tin thu thập: số điện thoại di động · Mục đích: bốc thăm và gửi quà tặng · Thời gian lưu giữ: hủy ngay sau khi gửi quà xong · Bạn có quyền từ chối đồng ý; nếu từ chối, bạn chỉ không được tham gia bốc thăm.', null],
-      zh: ['韩国联系电话（礼品券抽奖用）', '我们将通过抽奖向中奖者发送礼品券（gifticon）。如不需要，可留空。', '收集项目：手机号码 · 收集目的：礼品券抽奖及发放 · 保存期限：礼品发放完毕后立即销毁 · 您可以拒绝同意，拒绝时仅不参加抽奖。', null],
-      km: ['លេខទូរស័ព្ទនៅកូរ៉េ (សម្រាប់ការចាប់ឆ្នោតកាតអំណោយ)', 'យើងនឹងផ្ញើកាតអំណោយ (gifticon) ដល់អ្នកឈ្នះតាមរយៈការចាប់ឆ្នោត។ ប្រសិនបើមិនចង់ អ្នកអាចទុកចន្លោះទទេបាន។', 'ព័ត៌មានដែលប្រមូល៖ លេខទូរស័ព្ទដៃ · គោលបំណង៖ ការចាប់ឆ្នោត និងការផ្ញើកាតអំណោយ · រយៈពេលរក្សាទុក៖ លុបចោលភ្លាមៗក្រោយផ្ញើអំណោយរួច · អ្នកមានសិទ្ធិបដិសេធមិនយល់ព្រម ហើយប្រសិនបើបដិសេធ អ្នកគ្រាន់តែមិនត្រូវបានរាប់បញ្ចូលក្នុងការចាប់ឆ្នោតប៉ុណ្ណោះ។', null]
-    }
-  };
-
-  /* DEFAULT_SURVEY 에 병합 */
   const S = DEFAULT_SURVEY;
-  for (const l of ['vi', 'zh', 'km']) {
-    for (const k in META[l]) { S.meta[k] = S.meta[k] || {}; S.meta[k][l] = META[l][k]; }
-  }
+  for (const k in S.meta) fill(S.meta[k]);
   for (const it of S.items) {
-    if (it.type === 'section') { for (const l of ['vi', 'zh', 'km']) { if (SEC[it.id]) it.title[l] = SEC[it.id][l]; it.text[l] = it.text.ko; } continue; }
-    const q = Q[it.id]; if (!q) continue;
-    for (const l of ['vi', 'zh', 'km']) {
-      const [title, text, note, opts] = q[l];
-      it.title = it.title || {}; it.text = it.text || {}; it.note = it.note || {};
-      if (title) it.title[l] = title;
-      if (text) it.text[l] = text;
-      const n = note || (NOTE[(it.note || {}).ko] || {})[l];
-      if (n) it.note[l] = n;
-      if (opts && it.options) opts.forEach((t, i) => { if (it.options[i]) it.options[i].t[l] = t; });
-    }
+    ['title', 'text', 'note', 'who', 'na'].forEach((f) => fill(it[f]));
+    (it.options || []).forEach((o) => fill(o.t));
+    (it.cols || []).forEach((o) => fill(o.t));
   }
-  S.version = '2026-11-26-i18n';
-})();
-
-/* =========================================================================
-   MEGAversity 유학생 만족도 조사 — 영어(en) 번역
-   - 초벌 번역(2026-11-26). 형식은 i18n.js와 같음: [소제목, 질문, 안내, [보기…]]
-   ========================================================================= */
-(() => {
-  const L = 'en';
-
-  const META = {
-    kicker: 'Ministry of Education RISE Project',
-    title: 'MEGAversity Joint University International Student Satisfaction Survey',
-    org: 'Survey by Kyungwoon University · Conducted by the Korea Institute of Educational Technology',
-    notice: 'Statistics Act, Article 33 (Protection of Confidentiality) — Any confidential information about individuals, corporations or organizations learned while compiling statistics must be protected.',
-    intro: [
-      'Hello!',
-      "This survey is part of the Ministry of Education's RISE (Regional Innovation System & Education) project. It aims to assess how satisfied international students are with the 'MEGAversity Joint University' program, so that we can improve courses tailored to international students and build policies that support settling in the region.",
-      '## About the MEGAversity Joint University Project',
-      '### 1. What is MEGAversity Joint University?',
-      "'MEGAversity Joint University' is a joint education system based in the Gyeongbuk region, run by three universities: Kyungwoon University (lead university), Kumoh National Institute of Technology and Gumi University. The three universities break down the walls between campuses and share their educational resources and facilities. Beyond attracting more international students, its core goals are to raise the quality of education and to develop global talent who will settle in the region.",
-      '### 2. Main Education Areas (3 Pillars)',
-      '- Joint Curriculum (credit courses): courses run jointly by the three universities (online and offline classes and on-the-move classes based on the Global Joint Campus)',
-      '- Extracurricular Programs: K-Culture experiences, field trips to local companies, special lectures on jobs and visas, exchanges among students of the three universities',
-      '- Korean Language and Regional Studies (Gyeongbuk Studies): building Korean vocabulary and practical skills, and understanding the culture and industries of Gyeongbuk as a foundation for settling in the region',
-      '### 3. Final Goal',
-      'We are building a positive cycle of Teaching → Networking → Support → Settlement. It helps you succeed in your studies and supports you in getting a job at a good company in Gyeongbuk and settling in the region after graduation.',
-      '## Survey Guidelines',
-      '- Participants: international students taking part in MEGAversity at Kyungwoon University, Kumoh National Institute of Technology and Gumi University',
-      '- Time required: about 10 minutes',
-      '※ RISE stands for Regional Innovation System & Education. It is a balanced regional development project of the Ministry of Education. Universities become key players in regional innovation, work with local governments and industries, train talent for the region\'s specialized industries and lead regional development.'
-    ].join('\n'),
-    date: 'December 2026 · Kyungwoon University',
-    thanks: 'Thank you for your valuable opinion.'
-  };
-
-  const NOTE = { '1개 선택': 'Choose one', '최대 2개 선택': 'Choose up to 2', '복수 응답 가능': 'Choose all that apply' };
-  const SAT = ['Very satisfied', 'Satisfied', 'Neutral', 'Dissatisfied', 'Very dissatisfied'];
-  const SEC = {
-    S1: 'I. Program Awareness and Satisfaction with Program Details',
-    S2: 'II. Program Operation Satisfaction and Improvements',
-    S3: 'III. Regional Settlement and Future Plans',
-    S4: 'IV. About You'
-  };
-  const OTHER = 'Other';
-
-  const Q = {
-    Q1: ['', "How much did you know about the 'MEGAversity Joint University' project before taking part?", '', ['I knew it very well', 'I knew it fairly well', 'I had heard the name (neutral)', 'I did not know much', 'I did not know it at all (first time hearing about it)']],
-    'Q1-1': ['How you heard about it', 'Through which channel did you first hear about this project?', '', ['Department/university website and official notices', 'Official university social media (Instagram, YouTube, etc.)', 'International Student Support Center / Office of International Affairs (email, group chat, etc.)', 'Recommendation from an advisor, friends or senior/junior students', 'Posters, banners or leaflets on campus', OTHER]],
-    'Q1-2': ['Reason for joining', 'What was the main reason you decided to join this program?', '', ['Meeting and networking with students from other universities', 'New learning experiences (credit/extracurricular) and earning credits', 'Improving my Korean and understanding regional culture (Gyeongbuk Studies)', 'Scholarships and other benefits for participants', 'Strong encouragement from my advisor or the International Student Support Center']],
-    Q2: ['', "Overall, how satisfied are you with MEGAversity's 'Joint Curriculum (classes)'?", '', SAT],
-    'Q2-1': ['Support in class', 'In class, was enough support given to international students (easy Korean explanations, answering questions, etc.)?', '', ['More than enough', 'Enough', 'Neutral', 'Not enough', 'Far from enough']],
-    'Q2-2': ['What to improve first', 'In the joint curriculum classes, what should be improved first?', '', ['Adjusting lecture content and difficulty (considering students\' Korean level)', 'Quality of textbooks and class materials (multilingual translations and summaries)', "Instructors' delivery and communication with international students", 'Fair grading and clear explanation of grading criteria', 'Class timetable (avoiding clashes with regular classes at my university)', OTHER]],
-    Q3: ['', "How satisfied are you overall with the 'credit course (class)' program that students from the three universities take together?", '', SAT],
-    'Q3-1': ['Effectiveness of joint classes', 'How effective for your learning was taking classes with students from other universities (on-the-move classes, online and offline classes, etc.)?', '', ['Very effective', 'Effective', 'Neutral', 'Not very effective', 'Not effective at all']],
-    'Q3-2': ['Difficulties in joint classes', 'What was your biggest difficulty when taking the joint courses?', '', ['Travel distance between universities and inconvenient shuttle bus times', 'Timetable clashes with regular classes or schedules at my university', 'Pressure of team projects / communicating with Korean students and students from other universities', 'Classes were harder than expected and technical terms were hard to understand', 'No particular difficulty', OTHER]],
-    Q4: ['', "How satisfied are you overall with the 'extracurricular (special lectures, experiences, etc.)' programs that students from the three universities join together?", '', SAT],
-    'Q4-1': ['Most useful program type', 'Among the extracurricular activities you joined, which type of program was the most useful?', '', ['K-Culture and local culture tours and experiences', 'Field trips to local companies and industrial sites', 'Special lectures on jobs, visas and major-related skills', 'Networking and social events for students of the three universities', 'Intensive Korean (TOPIK) preparation class']],
-    'Q4-2': ['What to improve', 'What most needs to improve to make the extracurricular programs more satisfying?', '', ['Easier access to meeting and event venues', 'More time options to take part (weekends, vacations, etc.)', 'Announcing recruitment and applications well in advance', 'More places and equal chances of being selected', 'Better organized, higher-quality program content', OTHER]],
-    Q5: ['', 'Were the difficulty and content of the joint curriculum (classes) right for your Korean level or major level?', '', ['Very appropriate', 'Appropriate', 'Neutral', 'Not appropriate', 'Not appropriate at all']],
-    'Q5-1': ['Difficulty understanding Korean', 'In class, how difficult was it to understand Korean words or technical terms?', '', ['Not difficult at all', 'Not very difficult', 'Neutral', 'A little difficult', 'Very difficult']],
-    'Q5-2': ['Learning support needed', 'What support would you most like the university to provide to help you understand classes better?', '', ['Lecture summaries and multilingual subtitles/translations', '1:1 mentoring/tutoring with Korean students', 'Recorded lectures (VOD) to watch again for review', 'Glossary of key major terms / business Korean dictionary', 'More 1:1 Q&A time with professors (office hours)', OTHER]],
-    Q6: ['', 'How helpful do you think the Korean language and Regional Studies (Gyeongbuk Studies) programs will be for finding a job and settling in the region (Gyeongbuk)?', '', ['Very helpful', 'Somewhat helpful', 'Neutral', 'Not very helpful', 'Not helpful at all']],
-    'Q6-1': ['Most practical content', 'In the Korean language and Regional Studies (Gyeongbuk Studies) programs, which part was the most practically useful for understanding the local community and preparing for life and work?', '', ['Practical business Korean and job-related vocabulary', 'History, culture, living environment and housing information of Gyeongbuk', 'Information on major industries (IT, engineering, health, etc.) and job openings in Gyeongbuk', 'TOPIK (Test of Proficiency in Korean) preparation and language certificates', 'Adapting to Korean society and culture, and communicating with students from other universities', OTHER]],
-    'Q6-2': ['Barriers to settling in the region', 'When deciding whether to settle in the region after graduation, what worries you most or needs more support?', '', ['Few companies hiring international students and little job information in the region', 'Visa issuance (E-7 work visa, F-2-R regional visa, etc.) and residence status', 'Lack of practical business Korean and job skills', 'Living conditions in the region (housing, public transport, amenities, etc.)', 'Preference for big cities (Seoul area) and gaps in pay/benefits', OTHER]],
-    Q7: ['', 'Do you think you had enough chances to interact with students from other universities?', '', ['More than enough', 'Enough', 'Neutral', 'Not enough', 'Far from enough']],
-    'Q7-1': ['Who you mainly interacted with', 'During the exchanges, with which students did you build the closest relationships?', '', ['International students from other universities', 'Korean students from other universities', 'International and Korean students from my own university', 'I interacted evenly with all students', 'There were too few chances to get close to anyone']],
-    'Q7-2': ['Difficulties in exchanges', 'What was your biggest difficulty in exchange activities with students from other universities?', '', ['Language and communication barriers', 'Not enough space or time to keep meeting', 'Travel distance between universities and coordinating schedules', 'Cultural differences and awkwardness at first', 'No particular difficulty', OTHER]],
-    Q8: ['', 'How smooth was the administrative support (guidance, use of facilities, etc.) during the program?', '', ['Very smooth', 'Smooth', 'Neutral', 'Not smooth', 'Not smooth at all']],
-    'Q8-1': ['Timely and clear information', 'Was information about the schedule, transport (shuttle bus, etc.) and things to prepare given on time and clearly?', '', ['Very clear', 'Clear', 'Neutral', 'Unclear', 'Very unclear']],
-    Q9: ['', 'Choose 1–2 things you were most satisfied with while taking part in MEGAversity Joint University.', '', ['Meeting students from different universities', 'Using the facilities of a new campus (Global Joint Campus)', 'New learning experiences through the joint curriculum', 'The Korean language and Regional Studies (Gyeongbuk Studies) programs were helpful', 'The joint extracurricular programs (cultural experiences, special lectures, etc.) were useful', OTHER]],
-    'Q9-1': ['Would you recommend it?', 'Would you recommend the MEGAversity Joint University program to other international students or juniors?', '', ['Definitely recommend', 'Probably recommend', 'Neutral', 'Probably not recommend', 'Definitely not recommend']],
-    Q10: ['', 'When using the Global Joint Campus and related facilities or travelling between campuses, what should be improved first?', '', ['More shuttle buses between universities and better timetables', 'Access to amenities (cafeterias, cafés, lounges) on other campuses', 'Better Wi-Fi and IT/learning equipment in classrooms', 'Multilingual information in advance about facility locations and rules', 'Nothing particularly inconvenient', OTHER]],
-    Q11: ['', 'Which new program would you most like MEGAversity Joint University to offer?', '', ['Internships and field training at companies in Gyeongbuk', 'Intensive TOPIK (Test of Proficiency in Korean) classes by level', 'In-depth K-Culture experiences and local culture tours', '1:1 mentoring/clubs between international and Korean students of the three universities', 'Job fairs and visa counseling only for international students', OTHER]],
-    Q12: ['', 'After graduation, how willing are you to work and settle (live) in Korea, especially in the Gyeongbuk region?', '', ['I strongly want to (very willing)', 'I am considering it positively', 'I am not sure (still thinking)', 'I do not want to (plan to return home or move elsewhere)', 'I do not want to at all (not willing)']],
-    'Q12-1': ['Reason and desired job', 'If you want to, please write your reason or the kind of job you hope for.', '', null],
-    Q13: ['', 'What is the biggest reason you hesitate to live in the Gyeongbuk region?', '', ['Not enough job information', 'Difficulty solving visa issues', 'Difficulty communicating in Korean', 'Difficulties from cultural differences', 'Preference for big cities (Seoul, etc.)', OTHER]],
-    Q14: ['', 'What is the ultimate goal you want to achieve in Korea?', 'For example: becoming an expert in a field, getting permanent residency after finding a job, starting a business, experiencing Korean culture. Please describe your goal in detail.', null],
-    D1: ['University', 'Please choose your university.', 'School', ['Kyungwoon University', 'Kumoh National Institute of Technology', 'Gumi University']],
-    D0: ['Nationality', 'Please choose your nationality.', 'Nationality', ['Vietnam', 'Cambodia', 'China', OTHER]],
-    D2: ['Year', 'Please choose your year of study.', 'Grade', ['1st year', '2nd year', '3rd year', '4th year']],
-    D3: ['Major', 'Please enter your major.', 'Major', null],
-    D4: ['Korean proficiency', 'How well do you speak Korean?', '', ['Very fluent / highest level', 'Fluent / advanced', 'Fair / intermediate', 'Not fluent / beginner', 'Cannot speak at all / basic']],
-    CONTACT: ['Phone number in Korea (for the gift card draw)', 'Winners of a random draw will receive a mobile gift card (gifticon). You may leave this blank if you do not want to take part.', 'Information collected: mobile phone number · Purpose: gift card draw and delivery · Retention: deleted right after the gifts are sent · You may refuse to agree; if you do, you will only be excluded from the draw.', null]
-  };
-
-  const S = DEFAULT_SURVEY;
-  for (const k in META) { S.meta[k] = S.meta[k] || {}; S.meta[k][L] = META[k]; }
-  for (const it of S.items) {
-    if (it.type === 'section') { if (SEC[it.id]) it.title[L] = SEC[it.id]; it.text[L] = it.text.ko; continue; }
-    const q = Q[it.id]; if (!q) continue;
-    const [title, text, note, opts] = q;
-    it.title = it.title || {}; it.text = it.text || {}; it.note = it.note || {};
-    if (title) it.title[L] = title;
-    if (text) it.text[L] = text;
-    const n = note || NOTE[(it.note || {}).ko];
-    if (n) it.note[L] = n;
-    if (opts && it.options) opts.forEach((t, i) => { if (it.options[i]) it.options[i].t[L] = t; });
-  }
-  S.version = '2026-11-26-i18n-en';
+  S.version = '2026-12-06-i18n';
 })();
 
 </script>
@@ -1100,7 +2682,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const D = { survey: null, settings: {}, responses: [], contacts: [] };
 let PW = '', R = [], E = null, sel = -1, eLang = 'ko', dirty = false, showPhone = false;
-const TYPES = { section: '구분(섹션)', scale: '5점 척도', single: '단일 선택', multi: '복수 선택', text: '단답형', longtext: '서술형', contact: '연락처·동의' };
+const TYPES = { section: '구분(섹션)', scale: '5점 척도', grid: '표 형식 척도', single: '단일 선택', multi: '복수 선택', text: '단답형', longtext: '서술형', contact: '연락처·동의' };
 const SCALE_COLORS = ['var(--s5)', 'var(--s4)', 'var(--s3)', 'var(--s2)', 'var(--s1)'];
 const today = () => nowStr().slice(0, 10);
 const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
@@ -1156,8 +2738,18 @@ const item = (id) => D.survey.items.find((i) => i.id === id);
 function stat(it, rows) {
   const vals = rows.map((r) => r.ans[it.id]).filter((v) => v != null && v !== '');
   const s = { n: vals.length, it };
+  if (it.type === 'grid') {
+    s.rows = it.options.map((o, r) => {
+      const all = rows.map((x) => (x.ans[it.id] || {})[r + 1]).filter((v) => v != null);
+      const sub = stat({ id: '_', type: 'scale', options: it.cols || [] }, all.map((v) => ({ ans: { _: v } })));
+      sub.label = tr(o.t, 'ko'); sub.r = r + 1; sub.other = !!o.other; return sub;
+    });
+    s.etc = rows.map((r) => r.ans[it.id + '_기타']).filter(Boolean);
+    return s;
+  }
   if (it.type === 'scale') {
-    const nums = vals.map(Number); s.mean = nums.reduce((a, b) => a + b, 0) / (nums.length || 1);
+    s.na = vals.filter((v) => Number(v) === NA).length;
+    const nums = vals.map(Number).filter((v) => v !== NA); s.n = nums.length; s.mean = nums.reduce((a, b) => a + b, 0) / (nums.length || 1);
     s.sd = Math.sqrt(nums.reduce((a, b) => a + (b - s.mean) ** 2, 0) / ((nums.length - 1) || 1));
     s.dist = [5, 4, 3, 2, 1].map((v) => nums.filter((x) => x === v).length);
     s.top2 = pct(s.dist[0] + s.dist[1], s.n); s.bot2 = pct(s.dist[3] + s.dist[4], s.n);
@@ -1185,9 +2777,14 @@ function dashView() {
   const avgDur = n ? R.reduce((a, r) => a + r.dur, 0) / n / 60 : 0;
   const days = {}; R.forEach((r) => { const d = r.ts.slice(0, 10); if (d) days[d] = (days[d] || 0) + 1; });
   const dk = Object.keys(days).sort().slice(-14), dmax = Math.max(1, ...dk.map((k) => days[k]));
-  const demo = ['D1', 'D0', 'D2', 'D4'].map(item).filter(Boolean);
+  const demo = ['D1', 'D0', 'D2', 'D5', 'D4', 'D6', 'SQ'].map(item).filter(Boolean);
   const langs = LANGS.map((l) => R.filter((r) => r.lang === l.code).length);
-  const scales = D.survey.items.filter((i) => i.type === 'scale' && !/^D/.test(i.id)).map((i) => stat(i, R));
+  const scales = [];
+  D.survey.items.filter((i) => (i.type === 'scale' || i.type === 'grid') && !/^D/.test(i.id)).forEach((i) => {
+    const s = stat(i, R);
+    if (i.type === 'grid') s.rows.forEach((x) => { x.it = i; x.rowLabel = x.label; scales.push(x); });
+    else scales.push(s);
+  });
   $('#main').innerHTML = `<h2>응답 현황</h2><p class="lede">${Api.demo ? '데모 데이터 기준입니다. 설정 탭에서 샘플 응답을 만들거나 지울 수 있습니다.' : '구글 시트에 저장된 응답 기준입니다.'}</p>
   ${D.settings.open ? '' : '<div class="warn">현재 설문이 <b>마감</b> 상태입니다. 설정 탭에서 다시 열 수 있습니다.</div>'}
   ${D.settings.reviewMode ? '<div class="warn"><b>검토 모드</b>가 켜져 있습니다. 학생 배포 전에 설정 탭에서 꺼 주세요.</div>' : ''}
@@ -1201,13 +2798,14 @@ function dashView() {
   </div>
   <div class="panel" style="margin-top:14px"><h3>척도 문항 평균 <span class="hint">(5점 만점, 5 = 가장 긍정)</span></h3>
    <div class="scroll"><table class="stack"><thead><tr><th>문항</th><th>내용</th><th class="n">응답</th><th class="n">평균</th><th style="width:38%">분포</th></tr></thead><tbody>
-   ${scales.map((s) => `<tr><td><b>${esc(s.it.id)}</b></td><td>${esc(shortLabel(s.it))}</td><td class="n">${s.n}</td><td class="n"><b>${f2(s.mean)}</b></td><td>${s.n ? stackBar(s) : ''}</td></tr>`).join('')}
+   ${scales.map((s) => `<tr${s.rowLabel ? ' class="grow"' : ''}><td><b>${esc(s.it.id)}${s.r ? '_' + s.r : ''}</b></td><td>${s.rowLabel ? `<span class="hint">${esc(shortLabel(s.it))} ·</span> ${esc(s.rowLabel)}` : esc(shortLabel(s.it))}${s.na ? ` <span class="hint">(${esc(s.it.type === 'grid' ? tr(s.it.na, 'ko') : '해당 없음')} ${s.na})</span>` : ''}</td><td class="n">${s.n}</td><td class="n"><b>${f2(s.mean)}</b></td><td>${s.n ? stackBar(s) : ''}</td></tr>`).join('')}
    </tbody></table></div><div class="legend"><span><i style="background:var(--s5)"></i>5 매우 긍정</span><span><i style="background:var(--s4)"></i>4</span><span><i style="background:var(--s3)"></i>3 보통</span><span><i style="background:var(--s2)"></i>2</span><span><i style="background:var(--s1)"></i>1 매우 부정</span></div></div>`;
 }
 
 /* ---------------- 문항 관리 ---------------- */
 const TYPE_INFO = {
   scale: { name: '5점 척도', desc: '매우 만족 ~ 매우 불만족처럼 5단계로 답해요', note: '' },
+  grid: { name: '표 형식 척도', desc: '과목·분야마다 5점 척도로 답해요 (해당 없음 칸 포함)', note: '' },
   single: { name: '하나만 고르기', desc: '보기 중 하나를 골라요', note: '1개 선택' },
   multi: { name: '여러 개 고르기', desc: '보기를 여러 개 골라요 (최대 개수 지정 가능)', note: '복수 응답 가능' },
   text: { name: '짧은 글', desc: '한 줄로 적어요 (예: 전공)', note: '' },
@@ -1215,6 +2813,7 @@ const TYPE_INFO = {
   section: { name: '파트 구분', desc: '새 파트를 시작해요 (I, II, III …)', note: '' }
 };
 const TYPE_ICON = {
+  grid: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16" stroke-width="1.5"/></svg>',
   scale: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M5 17h14" stroke-width="1.6"/></svg>',
   single: '<svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="7" r="1" fill="currentColor"/><circle cx="6" cy="17" r="2.6"/><path d="M11 7h9M11 17h9" stroke-width="1.8"/></svg>',
   multi: '<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="5" height="5" rx="1"/><path d="M4.6 7l1.3 1.3L8 5.8" stroke-width="1.5"/><rect x="3.5" y="14.5" width="5" height="5" rx="1"/><path d="M12 7h8M12 17h8" stroke-width="1.8"/></svg>',
@@ -1243,7 +2842,7 @@ function transRate(lang) {
 }
 function itemMissing(it, lang) {
   let miss = 0; const chk = (o) => { if (o && hasLang(o, 'ko') && !hasLang(o, lang)) miss++; };
-  chk(it.title); chk(it.text); chk(it.note); (it.options || []).forEach((o) => chk(o.t));
+  chk(it.title); chk(it.text); chk(it.note); chk(it.who); chk(it.na); (it.options || []).forEach((o) => chk(o.t)); (it.cols || []).forEach((o) => chk(o.t));
   return miss;
 }
 function confirmBox(title, msg, ok, okLabel = '진행') {
@@ -1287,6 +2886,8 @@ function drawList() {
       `<span class="ty">${TYPE_ICON[it.type] || ''}${esc((TYPE_INFO[it.type] || {}).name || (it.type === 'contact' ? '연락처·동의' : it.type))}</span>`,
       it.required ? '<span class="fl req">필수</span>' : '<span class="fl">선택</span>',
       it.type === 'multi' && it.max ? `<span class="fl">최대 ${it.max}개</span>` : '',
+      it.who && tr(it.who, 'ko') ? `<span class="fl cond">${esc(tr(it.who, 'ko').split('\n')[0])}</span>` : '',
+      it.na && tr(it.na, 'ko') ? `<span class="fl">${esc(tr(it.na, 'ko'))} 포함</span>` : '',
       it.cond ? `<span class="fl cond">${esc(it.cond.q)}에서 ${esc(it.cond.in.map((v) => { const q = L.find((x) => x.id === it.cond.q); return q && q.options ? optLabel(q, v) : v; }).join(' · '))} 고른 사람만</span>` : '',
       miss ? `<span class="fl miss">번역 ${miss}곳 비어 있음</span>` : '<span class="fl ok">번역 완료</span>'
     ].join('');
@@ -1340,6 +2941,7 @@ function blankItem(type) {
   const it = { id: type === 'section' ? 'S' + (E.items.filter((x) => x.type === 'section').length + 1) : newId(), type, title: { ko: '' }, text: { ko: '' }, note: { ko: TYPE_INFO[type].note } };
   while (E.items.some((x) => x.id === it.id)) it.id += '_2';
   if (type === 'scale') it.options = SCALE_PRESETS['만족도'].map((t) => ({ t: { ko: t } }));
+  if (type === 'grid') { it.options = [{ t: { ko: '' } }, { t: { ko: '' } }, { t: { ko: '' } }]; it.cols = SCALE_PRESETS['만족도'].map((t) => ({ t: { ko: t } })); it.na = { ko: '해당 없음' }; }
   if (type === 'single' || type === 'multi') it.options = [{ t: { ko: '' } }, { t: { ko: '' } }, { t: { ko: '' } }];
   if (type !== 'section') it.required = type !== 'longtext';
   return it;
@@ -1350,7 +2952,7 @@ let W = null, wIdx = null, wPos = null, wLang = 'ko';
 function openEditor(idx, opt = {}) {
   wIdx = idx; wPos = opt.pos != null ? opt.pos : null; wLang = 'ko';
   W = idx != null ? clone(E.items[idx]) : blankItem(opt.type);
-  ['title', 'text', 'note'].forEach((k) => { W[k] = W[k] || {}; });
+  ['title', 'text', 'note', 'who'].forEach((k) => { W[k] = W[k] || {}; });
   let dr = $('#drawer'); if (!dr) { dr = document.createElement('div'); dr.id = 'drawer'; dr.className = 'drawer'; document.body.appendChild(dr); }
   dr.hidden = false; document.body.style.overflow = 'hidden';
   drawEditor();
@@ -1358,7 +2960,7 @@ function openEditor(idx, opt = {}) {
 function closeEditor() { const dr = $('#drawer'); if (dr) dr.hidden = true; document.body.style.overflow = ''; W = null; }
 function drawEditor() {
   const dr = $('#drawer'), it = W, ko = wLang === 'ko', isNew = wIdx == null;
-  const choice = ['scale', 'single', 'multi'].includes(it.type), sec = it.type === 'section', contact = it.type === 'contact';
+  const choice = ['scale', 'single', 'multi', 'grid'].includes(it.type), sec = it.type === 'section', contact = it.type === 'contact';
   const ref = (o) => !ko && o && o.ko ? `<p class="koref">한국어: ${esc(o.ko)}</p>` : '';
   const qs = E.items.filter((x) => x !== E.items[wIdx] && ['scale', 'single', 'multi'].includes(x.type));
   const condQ = it.cond ? E.items.find((x) => x.id === it.cond.q) : null;
@@ -1368,13 +2970,16 @@ function drawEditor() {
    <div class="ltabs" id="elt">${LANGS.map((l) => { const miss = l.code === 'ko' ? 0 : itemMissing(it, l.code); return `<button type="button" data-l="${l.code}" aria-pressed="${wLang === l.code}">${mflag(l.code)}${esc(LN[l.code])}${l.code === 'ko' ? '' : `<span class="dot${miss ? '' : ' ok'}"></span>`}</button>`; }).join('')}
      ${ko ? '' : '<span class="hint">회색 글씨의 한국어를 보고 같은 뜻으로 입력하세요. 비워 두면 한국어가 보여요.</span>'}</div>
    <div class="dbody"><div class="dform">
-    ${ko && !sec && !contact ? `<div class="fg"><label class="fl2">문항 유형</label><div class="tchips">${['scale', 'single', 'multi', 'text', 'longtext'].map((t) => `<button type="button" class="tch" data-type="${t}" aria-pressed="${it.type === t}">${TYPE_ICON[t]}${TYPE_INFO[t].name}</button>`).join('')}</div></div>` : ''}
+    ${ko && !sec && !contact ? `<div class="fg"><label class="fl2">문항 유형</label><div class="tchips">${['scale', 'single', 'multi', 'grid', 'text', 'longtext'].map((t) => `<button type="button" class="tch" data-type="${t}" aria-pressed="${it.type === t}">${TYPE_ICON[t]}${TYPE_INFO[t].name}</button>`).join('')}</div></div>` : ''}
     <div class="fg"><label class="fl2" for="fText">${sec ? '파트 제목 (예: I. 프로그램 만족도)' : '질문'}</label>${ref(sec ? it.title : it.text)}
       ${sec ? `<input class="inp" id="fText" value="${esc(it.title[wLang] || '')}">` : `<textarea class="inp" id="fText" rows="3" placeholder="학생에게 보여 줄 질문을 입력하세요">${esc(it.text[wLang] || '')}</textarea>`}</div>
     ${sec ? `<div class="fg"><label class="fl2" for="fSub">부제 (영문 등, 선택)</label>${ref(it.text)}<input class="inp" id="fSub" value="${esc(it.text[wLang] || '')}"></div>` : `
     <div class="fg two"><div><label class="fl2" for="fTitle">소제목 <small>(선택 · 질문 앞에 [ ]로 표시)</small></label>${ref(it.title)}<input class="inp" id="fTitle" value="${esc(it.title[wLang] || '')}" placeholder="예: 정보 습득 경로"></div>
       <div><label class="fl2" for="fNote">안내 문구 <small>(선택)</small></label>${ref(it.note)}<input class="inp" id="fNote" value="${esc(it.note[wLang] || '')}" placeholder="예: 1개 선택"></div></div>`}
+    ${!sec && !contact ? `<div class="fg"><label class="fl2" for="fWho">응답 대상 안내 <small>(선택 · 질문 위 파란 상자로 표시, 둘째 줄부터는 설명)</small></label>${ref(it.who)}<textarea class="inp" id="fWho" rows="2" placeholder="예: 공동교육과정 수업 참여자만 응답">${esc((it.who || {})[wLang] || '')}</textarea></div>` : ''}
     ${choice ? optEditor(it, ko) : ''}
+    ${it.type === 'grid' ? colEditor(it, ko) : ''}
+    ${it.type === 'scale' ? `<div class="fg"><label class="fl2" for="fNa">'해당 없음' 보기 <small>(선택 · 적으면 척도 아래에 추가되고 평균 계산에서 빠져요)</small></label>${ref(it.na)}<input class="inp" id="fNa" value="${esc((it.na || {})[wLang] || '')}" placeholder="예: 해당 없음(영어 트랙 수강생)"></div>` : ''}
     ${ko && !sec ? `<div class="fg opts2">
       ${contact ? '' : `<label class="sw"><input type="checkbox" id="fReq" ${it.required ? 'checked' : ''}><span></span>반드시 답해야 하는 문항 (필수)</label>`}
       ${it.type === 'multi' ? `<label class="selrow">최대 선택 개수 <select class="inp sm" id="fMax"><option value="0">제한 없음</option>${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${it.max === n ? 'selected' : ''}>${n}개까지</option>`).join('')}</select></label>` : ''}
@@ -1393,9 +2998,15 @@ function drawEditor() {
   bindEditor();
   drawPreview();
 }
+function colEditor(it, ko) {
+  return `<div class="fg"><label class="fl2">척도 (표의 열) <small>왼쪽부터 5점(가장 긍정) → 1점, 마지막 칸은 '해당 없음'</small></label>
+    ${ko ? `<div class="presets">자주 쓰는 척도: ${Object.keys(SCALE_PRESETS).map((k) => `<button type="button" class="pre" data-cpre="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : ''}
+    <div class="olist">${(it.cols || []).map((o, k) => `<div class="orow"><span class="onum">${it.cols.length - k}</span><div class="oin">${!ko && o.t.ko ? `<p class="koref">${esc(o.t.ko)}</p>` : ''}<input class="inp" data-c="${k}" value="${esc(o.t[wLang] || '')}"></div></div>`).join('')}
+      <div class="orow"><span class="onum">–</span><div class="oin">${!ko && (it.na || {}).ko ? `<p class="koref">${esc(it.na.ko)}</p>` : ''}<input class="inp" id="fNa" value="${esc((it.na || {})[wLang] || '')}" placeholder="예: 수강 안 함"></div></div></div></div>`;
+}
 function optEditor(it, ko) {
-  const scale = it.type === 'scale', multi = it.type === 'multi';
-  return `<div class="fg"><label class="fl2">보기 ${scale ? '<small>위에서부터 5점(가장 긍정) → 1점</small>' : '<small>한 칸에 하나씩</small>'}</label>
+  const scale = it.type === 'scale', multi = it.type === 'multi', grid = it.type === 'grid';
+  return `<div class="fg"><label class="fl2">${grid ? '표의 행 <small>과목·분야 등, 한 칸에 하나씩 (직접 입력칸 행은 응답 선택)</small>' : `보기 ${scale ? '<small>위에서부터 5점(가장 긍정) → 1점</small>' : '<small>한 칸에 하나씩</small>'}`}</label>
     ${scale && ko ? `<div class="presets">자주 쓰는 척도: ${Object.keys(SCALE_PRESETS).map((k) => `<button type="button" class="pre" data-pre="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : ''}
     <div class="olist">${it.options.map((o, k) => `<div class="orow">
       <span class="onum">${scale ? it.options.length - k : k + 1}</span>
@@ -1418,8 +3029,14 @@ function bindEditor() {
   if ($('#fSub')) $('#fSub').oninput = (e) => { it.text[wLang] = e.target.value; };
   if ($('#fTitle')) $('#fTitle').oninput = (e) => { it.title[wLang] = e.target.value; drawPreview(); };
   if ($('#fNote')) $('#fNote').oninput = (e) => { it.note[wLang] = e.target.value; drawPreview(); };
+  if ($('#fWho')) $('#fWho').oninput = (e) => { it.who = it.who || {}; it.who[wLang] = e.target.value; drawPreview(); };
+  if ($('#fNa')) $('#fNa').oninput = (e) => { it.na = it.na || {}; it.na[wLang] = e.target.value; drawPreview(); };
+  d.querySelectorAll('[data-c]').forEach((inp) => inp.oninput = () => { it.cols[Number(inp.dataset.c)].t[wLang] = inp.value; drawPreview(); });
+  d.querySelectorAll('[data-cpre]').forEach((b) => b.onclick = () => { it.cols = SCALE_PRESETS[b.dataset.cpre].map((x) => ({ t: { ko: x } })); drawEditor(); });
   d.querySelectorAll('.tch').forEach((b) => b.onclick = () => {
     const nt = b.dataset.type; if (nt === it.type) return;
+    if (nt === 'grid') { if (!it.options || it.type === 'scale') it.options = [{ t: { ko: '' } }, { t: { ko: '' } }, { t: { ko: '' } }]; it.cols = SCALE_PRESETS['만족도'].map((x) => ({ t: { ko: x } })); it.na = it.na || { ko: '해당 없음' }; }
+    else { delete it.cols; if (nt !== 'scale') delete it.na; }
     if (nt === 'scale') it.options = SCALE_PRESETS['만족도'].map((x) => ({ t: { ko: x } }));
     else if (nt === 'single' || nt === 'multi') { if (!it.options || it.type === 'scale') it.options = [{ t: { ko: '' } }, { t: { ko: '' } }, { t: { ko: '' } }]; }
     else delete it.options;
@@ -1448,13 +3065,17 @@ function drawPreview() {
   const T2 = (o) => tr(o, wLang);
   if (it.type === 'section') { pv.innerHTML = `<div class="pvsec"><span>파트</span><h3>${esc(T2(it.title).replace(/^[IVX]+\.\s*/, '') || '파트 제목')}</h3><p>${esc(T2(it.text))}</p></div>`; return; }
   const faces = ['#2f54eb', '#5f86ff', '#a3aac0', '#ff9a76', '#ff5d5d'];
-  const opts = (it.options || []).map((o, k) => {
+  const opts = it.type === 'grid' ? '' : (it.options || []).map((o, k) => {
     const lead = it.type === 'scale' ? `<i class="pf" style="background:${faces[k] || '#a3aac0'}"></i>` : `<i class="pk${it.type === 'multi' ? ' m' : ''}">${it.type === 'multi' ? '' : 'ABCDEFGHIJ'[k] || ''}</i>`;
     return `<div class="po">${lead}<span>${esc(T2(o.t) || '(비어 있음)')}${o.other ? ' <em>✎ 직접 입력</em>' : ''}</span></div>`;
   }).join('');
+  const whoL = T2(it.who || {}).split('\n').filter((x) => x.trim());
+  const pwho = whoL.length ? `<div class="pwho"><b>${esc(whoL[0])}</b>${whoL.slice(1).map((x) => `<p>${esc(x)}</p>`).join('')}</div>` : '';
+  const pna = (it.type === 'scale' && T2(it.na || {})) ? `<div class="po na"><i class="pk">–</i><span>${esc(T2(it.na))}</span></div>` : '';
+  const pgrid = it.type === 'grid' ? `<div class="pgrid">${(it.options || []).map((o) => `<div class="pgr"><span>${esc(T2(o.t) || '(비어 있음)')}${o.other ? ' <em>✎ 직접 입력</em>' : ''}</span><div>${faces.map((c) => `<i style="background:${c}"></i>`).join('')}${o.other ? '' : `<u>${esc(T2(it.na || {}) || '해당 없음')}</u>`}</div></div>`).join('')}</div>` : '';
   const field = it.type === 'text' ? '<div class="pin">한 줄 입력칸</div>' : it.type === 'longtext' ? '<div class="pin tall">자유롭게 작성해 주세요</div>' : '';
   pv.innerHTML = `<div class="ptags"><span class="pt1">${esc($('#fId') ? $('#fId').value : it.id)}</span>${T2(it.title) ? `<span class="pt2">${esc(T2(it.title))}</span>` : ''}${T2(it.note) ? `<span class="pt3">${esc(T2(it.note))}</span>` : ''}</div>
-    <h4>${esc(T2(it.text) || '질문을 입력하세요')}${it.required ? ' <b>*</b>' : ''}</h4>${opts}${field}
+    ${pwho}<h4>${esc(T2(it.text) || '질문을 입력하세요')}${it.required ? ' <b>*</b>' : ''}</h4>${it.type === 'grid' ? pgrid : opts + pna}${field}
     ${it.type === 'multi' && it.max ? `<p class="pmax">최대 ${it.max}개까지 선택</p>` : ''}`;
 }
 function applyEditor() {
@@ -1472,6 +3093,7 @@ function applyEditor() {
   if (nid !== it.id && wIdx != null) E.items.forEach((x) => { if (x.cond && x.cond.q === E.items[wIdx].id) x.cond.q = nid; });
   it.id = nid;
   ['title', 'note'].forEach((k) => { if (it[k] && !Object.values(it[k]).some((v) => String(v).trim())) it[k] = { ko: '' }; });
+  ['who', 'na'].forEach((k) => { if (it[k] && !Object.values(it[k]).some((v) => String(v).trim())) delete it[k]; });
   if (wIdx != null) E.items[wIdx] = it; else E.items.splice(wPos, 0, it);
   closeEditor(); markDirty(); drawList();
   toast(wIdx != null ? '적용했어요. 저장하기를 눌러야 설문에 반영돼요.' : '추가했어요. 저장하기를 눌러야 설문에 반영돼요.');
@@ -1485,7 +3107,7 @@ function openMeta() {
 }
 function drawMeta() {
   const m = E.meta, ko = mLang === 'ko', dr = $('#drawer');
-  const F_ = [['kicker', '머리말 (예: 교육부 RISE 사업)'], ['title', '설문 제목'], ['org', '조사기관 표시'], ['notice', '통계법 안내'], ['intro', '조사 안내문 — 카드뉴스로 보여요'], ['date', '날짜·기관'], ['thanks', '제출 후 감사 문구']];
+  const F_ = [['kicker', '머리말 (예: 경상북도 앵커 사업)'], ['title', '설문 제목'], ['org', '조사기관 표시'], ['notice', '통계법 안내'], ['intro', '조사 안내문 — 카드뉴스로 보여요'], ['date', '날짜·기관'], ['thanks', '제출 후 감사 문구']];
   const logo = (k, name) => { const own = (m[k] || {}).ko, v = logoSrc(m, k); return `<div class="logo-up"><div class="lprev">${v ? `<img src="${esc(v)}" alt="${esc(name)} 로고">` : '<span>로고 없음</span>'}</div><div><b>${esc(name)}</b><p class="hint">기본 로고가 들어가 있어요 · 바꾸려면 PNG(배경 투명)를 올리세요</p>
     <label class="btn sm">이미지 선택<input type="file" accept="image/*" data-logo="${k}" hidden></label>${own ? ` <button type="button" class="btn sm" data-logodel="${k}">기본 로고로</button>` : ''}</div></div>`; };
   dr.innerHTML = `<div class="dpanel narrow" role="dialog" aria-label="표지와 안내문"><div class="dhead"><b>표지·안내문</b><span class="sp"></span><button class="btn pri" id="mDone">완료</button></div>
@@ -1561,7 +3183,7 @@ function respView() {
    <span class="sp"></span><span class="hint">${rows.length}건</span>
    <button class="btn" id="csv1">CSV (보기 문구)</button><button class="btn" id="csv2">CSV (코드)</button><button class="btn" id="cp">복사</button></div>
   <div class="panel scroll"><table class="stack"><thead><tr><th>응답ID</th><th>제출시각</th><th>언어</th><th>대학</th><th>국적</th><th>학년</th><th>전공</th><th class="n">Q2</th><th class="n">Q3</th><th class="n">Q4</th><th class="n">Q12</th></tr></thead>
-  <tbody>${rows.slice().reverse().map((r) => `<tr data-rid="${esc(r.rid)}" style="cursor:pointer"><td><b>${esc(r.rid)}</b></td><td class="n">${esc(r.ts.slice(0, 16))}</td><td>${esc(r.lang)}</td><td>${esc(lab('D1', r))}</td><td>${esc(lab('D0', r))}</td><td>${esc(lab('D2', r))}</td><td>${esc(r.ans.D3 || '')}</td>
+  <tbody>${rows.slice().reverse().map((r) => `<tr data-rid="${esc(r.rid)}" style="cursor:pointer"><td><b>${esc(r.rid)}</b></td><td class="n">${esc(r.ts.slice(0, 16))}</td><td>${esc(r.lang)}</td><td>${esc(lab('D1', r))}</td><td>${esc(lab('D0', r))}</td><td>${esc(lab('D2', r))}</td><td>${esc(['D3-1', 'D3-2', 'D3-3', 'D3'].map((k) => lab(k, r)).filter(Boolean).join(', '))}</td>
    <td class="n">${esc(r.ans.Q2 ?? '')}</td><td class="n">${esc(r.ans.Q3 ?? '')}</td><td class="n">${esc(r.ans.Q4 ?? '')}</td><td class="n">${esc(r.ans.Q12 ?? '')}</td></tr>`).join('') || '<tr><td colspan="11" class="hint">응답이 없습니다.</td></tr>'}</tbody></table></div>
   <div class="panel" style="margin-top:14px"><div class="bar" style="margin:0 0 10px"><h3 style="margin:0">기프티콘 추첨 <span class="hint">(동의자 ${D.contacts.length}명)</span></h3><span class="sp"></span>
    <button class="btn sm" id="tgl">${showPhone ? '번호 가리기' : '번호 보기'}</button><input type="number" id="dn" value="10" min="1" style="width:80px"><button class="btn dark" id="draw">추첨</button></div>
@@ -1582,10 +3204,19 @@ function respView() {
 }
 function csv(rows, labels) {
   const qs = D.survey.items.filter(isQuestion), cols = ['응답ID', '제출시각', '언어', '소요시간(초)'];
-  qs.forEach((it) => { cols.push(it.id); if ((it.options || []).some((o) => o.other)) cols.push(it.id + '_기타'); });
+  qs.forEach((it) => {
+    if (it.type === 'grid') it.options.forEach((o, k) => cols.push(it.id + '_' + (k + 1))); else cols.push(it.id);
+    if ((it.options || []).some((o) => o.other)) cols.push(it.id + '_기타');
+  });
   const cell = (v) => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  const head = labels ? cols.map((c) => { const it = item(c); return it ? `${c} ${shortLabel(it)}` : c; }) : cols;
+  const gridCol = (c) => { const m = c.match(/^(.+)_(\d+)$/), it = m && item(m[1]); return it && it.type === 'grid' ? { it, r: Number(m[2]) } : null; };
+  const head = labels ? cols.map((c) => { const it = item(c), g = gridCol(c); return it ? `${c} ${shortLabel(it)}` : g ? `${c} ${shortLabel(g.it)}: ${tr(g.it.options[g.r - 1].t, 'ko')}` : c; }) : cols;
   const body = rows.map((r) => [r.rid, r.ts, r.lang, r.dur, ...qs.flatMap((it) => {
+    if (it.type === 'grid') {
+      const g = r.ans[it.id] || {};
+      const cells = it.options.map((o, k) => { const v = g[k + 1]; return v == null ? '' : labels ? colLabel(it, v) : v; });
+      return (it.options || []).some((o) => o.other) ? [...cells, r.ans[it.id + '_기타'] || ''] : cells;
+    }
     const v = r.ans[it.id]; let out = v == null ? '' : labels && it.options ? (Array.isArray(v) ? v : [v]).map((x) => optLabel(it, x)).join(' | ') : Array.isArray(v) ? v.join(';') : v;
     return (it.options || []).some((o) => o.other) ? [out, r.ans[it.id + '_기타'] || ''] : [out];
   })].map(cell).join(','));
@@ -1595,6 +3226,7 @@ function detail(r) {
   if (!r) return;
   dialog(`${r.rid} · ${r.ts}`, D.survey.items.filter(isQuestion).map((it) => {
     const v = r.ans[it.id]; if (v == null) return '';
+    if (it.type === 'grid') return `<div class="qa"><b>${esc(it.id)} ${esc(shortLabel(it))}</b>${it.options.map((o, k) => v[k + 1] == null ? '' : `${esc(tr(o.t, 'ko'))}: ${esc(colLabel(it, v[k + 1]))}${v[k + 1] ? ` (${v[k + 1]})` : ''}`).filter(Boolean).join('<br>')}${r.ans[it.id + '_기타'] ? `<br>기타 과목: ${esc(r.ans[it.id + '_기타'])}` : ''}</div>`;
     const t = it.options ? (Array.isArray(v) ? v : [v]).map((x) => `${x}. ${optLabel(it, x)}`).join(' / ') : v;
     return `<div class="qa"><b>${esc(it.id)} ${esc(shortLabel(it))}</b>${esc(t)}${r.ans[it.id + '_기타'] ? ` — 기타: ${esc(r.ans[it.id + '_기타'])}` : ''}</div>`;
   }).join('') + `<p class="hint">언어 ${esc(r.lang)} · 소요 ${Math.round(r.dur / 60)}분</p>`);
@@ -1645,7 +3277,7 @@ function buildReport() {
     return `<div class="qbox">${head}${s.texts.slice(0, 30).map((t) => `<p class="txt">${esc(t)}</p>`).join('')}${s.texts.length > 30 ? `<p class="meta">외 ${s.texts.length - 30}건 — 응답 결과 탭 참조</p>` : ''}</div>`;
   }).join('');
   const demoTbl = ['D1', 'D0', 'D2', 'D4'].map(item).filter(Boolean).map((it) => { const s = stat(it, rows); const cnt = it.type === 'scale' ? s.dist : s.counts; return it.options.map((o, i) => `<tr>${i === 0 ? `<td rowspan="${it.options.length}"><b>${esc(shortLabel(it))}</b></td>` : ''}<td>${esc(tr(o.t, 'ko'))}</td><td class="n">${cnt[i]}</td><td class="n">${pct(cnt[i], s.n)}%</td></tr>`).join(''); }).join('');
-  return `${logoImgs(D.survey.meta) ? `<div class="rlogos">${logoImgs(D.survey.meta)}</div>` : ''}<p class="meta">교육부 RISE 사업 · MEGAversity 연합대학</p><h1>MEGAversity 연합대학 참여 유학생 만족도 조사 결과 (자동 집계)</h1>
+  return `${logoImgs(D.survey.meta) ? `<div class="rlogos">${logoImgs(D.survey.meta)}</div>` : ''}<p class="meta">경상북도 앵커 사업 · MEGAversity 연합대학</p><h1>MEGAversity 연합대학 참여 유학생 만족도 조사 결과 (자동 집계)</h1>
   <p class="meta">응답 ${n}명${fl ? ' · 대상: ' + esc(fl) : ''} · 조사 기간 ${esc(ts[0].slice(0, 10))} ~ ${esc(ts[ts.length - 1].slice(0, 10))} · 집계 ${esc(nowStr().slice(0, 16))}</p>
   <h2>핵심 결과 요약</h2><ul class="sum">
    ${!isNaN(coreAvg) ? `<li>교과·비교과 전반 만족도(Q2·Q3·Q4) 평균은 <b>${f2(coreAvg)}점</b>(5점 만점)입니다.</li>` : ''}
