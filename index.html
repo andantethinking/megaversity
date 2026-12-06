@@ -2962,10 +2962,10 @@ function qHtml(it) {
   let body = '';
   if (it.type === 'scale' || it.type === 'single' || it.type === 'multi') {
     const multi = it.type === 'multi', sel = multi ? (a || []) : [a];
-    const letters = 'ABCDEFGHIJ';
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     body = `<div class="opts" role="${multi ? 'group' : 'radiogroup'}">${it.options.map((o, i) => {
       const v = optValue(it, i), on = sel.includes(v);
-      const lead = it.type === 'scale' ? (/^D/.test(it.id) ? level(v) : face(v)) : `<span class="k">${multi ? ICON.check : letters[i]}</span>`;
+      const lead = it.type === 'scale' ? (/^D/.test(it.id) ? level(v) : face(v)) : `<span class="k">${multi ? ICON.check : (letters[i] || i + 1)}</span>`;
       return `<button class="opt${multi ? ' m' : ''}" data-v="${v}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${on}">${lead}<span class="tx">${fmt(T(o.t))}</span>${it.type === 'scale' ? `<span class="sc">${v}</span>` : ''}</button>`;
     }).join('')}</div>`;
     if (it.type === 'scale' && T(it.na)) body = body.replace(/<\/div>$/, `<button class="opt na" data-v="${NA}" role="radio" aria-checked="${a === NA}"><span class="k">–</span><span class="tx">${fmt(T(it.na))}</span></button></div>`);

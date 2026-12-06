@@ -3066,7 +3066,7 @@ function drawPreview() {
   if (it.type === 'section') { pv.innerHTML = `<div class="pvsec"><span>파트</span><h3>${esc(T2(it.title).replace(/^[IVX]+\.\s*/, '') || '파트 제목')}</h3><p>${esc(T2(it.text))}</p></div>`; return; }
   const faces = ['#2f54eb', '#5f86ff', '#a3aac0', '#ff9a76', '#ff5d5d'];
   const opts = it.type === 'grid' ? '' : (it.options || []).map((o, k) => {
-    const lead = it.type === 'scale' ? `<i class="pf" style="background:${faces[k] || '#a3aac0'}"></i>` : `<i class="pk${it.type === 'multi' ? ' m' : ''}">${it.type === 'multi' ? '' : 'ABCDEFGHIJ'[k] || ''}</i>`;
+    const lead = it.type === 'scale' ? `<i class="pf" style="background:${faces[k] || '#a3aac0'}"></i>` : `<i class="pk${it.type === 'multi' ? ' m' : ''}">${it.type === 'multi' ? '' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[k] || k + 1}</i>`;
     return `<div class="po">${lead}<span>${esc(T2(o.t) || '(비어 있음)')}${o.other ? ' <em>✎ 직접 입력</em>' : ''}</span></div>`;
   }).join('');
   const whoL = T2(it.who || {}).split('\n').filter((x) => x.trim());
