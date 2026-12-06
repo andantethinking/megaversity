@@ -3241,6 +3241,9 @@ new MutationObserver(() => { if (S.lang === 'zh') { if (BX) phraseify($('#app'))
   } else {
     const nl = (navigator.language || '').slice(0, 2).toLowerCase(); if (act.includes(nl)) S.lang = nl;
   }
+  /* 언어별 배포 링크: ?lang=vi 처럼 들어오면 그 언어로 시작 */
+  const ql = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  if (ql && LANGS.some((l) => l.code === ql) && (PREVIEW || act.includes(ql))) S.lang = ql;
   if (!PREVIEW && !act.includes(S.lang)) S.lang = act[0] || 'ko';
   render();
 })();
