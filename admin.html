@@ -710,9 +710,11 @@ const Demo = {
     }
     return { ok: true, rid };
   },
-  check(pw) { if (pw !== CONFIG.DEMO_PASSWORD) throw new Error('비밀번호가 올바르지 않습니다.'); },
+  codes() { return Object.assign({ admin: CONFIG.DEMO_PASSWORD, view: 'view' }, Store.get('mv_demo_codes', {})); },
+  changeCode({ pw, which, code }) { this.check(pw); code = String(code || '').trim(); if (code.length < 6 || /\s/.test(code)) throw new Error('6자 이상, 띄어쓰기 없이 정해 주세요.'); const c = this.codes(), k = which === 'view' ? 'view' : 'admin'; if (code === c[k === 'admin' ? 'view' : 'admin']) throw new Error('관리자 비밀번호와 결과 열람 코드는 서로 달라야 합니다.'); c[k] = code; Store.set('mv_demo_codes', c); return { ok: true }; },
+  check(pw) { if (pw !== this.codes().admin) throw new Error('비밀번호가 올바르지 않습니다.'); },
   login({ pw }) { return { ok: true, role: this.role(pw) }; },
-  role(pw) { if (pw === CONFIG.DEMO_PASSWORD) return 'admin'; if (pw === 'view') return 'viewer'; throw new Error('접속 코드가 올바르지 않습니다.'); },
+  role(pw) { const c = this.codes(); if (pw === c.admin) return 'admin'; if (pw === c.view) return 'viewer'; throw new Error('접속 코드가 올바르지 않습니다.'); },
   getAll({ pw }) {
     const role = this.role(pw), contacts = Store.get('mv_contacts', []);
     return { ok: true, role, survey: this.survey(), settings: this.settings(), responses: Store.get('mv_responses', []), contacts: role === 'admin' ? contacts : [], contactCount: contacts.length };
@@ -3468,7 +3470,7 @@ function buildReport() {
 /* ---------------- 설정 ---------------- */
 function settingsView() {
   const st = D.settings, base = window.APP_URL ? APP_URL : location.href.replace(/admin\.html.*$/, '').replace(/#.*$/, '');
-  $('#main').innerHTML = `<h2>설정</h2><p class="lede">설문 운영 상태와 공개 언어를 정합니다.</p>
+  $('#main').innerHTML = `<h2>설정</h2><p class="lede">설문 운영 상태, 공개 언어, 접속 코드를 정합니다.</p>
   <div class="grid g2"><div class="panel"><h3>설문 상태</h3>
     <label class="chk" style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><input type="radio" name="open" value="1" ${st.open ? 'checked' : ''}> 응답 받는 중</label>
     <label class="chk" style="display:flex;gap:10px;align-items:center"><input type="radio" name="open" value="0" ${st.open ? '' : 'checked'}> 마감 (안내 문구만 표시)</label>
@@ -3481,6 +3483,14 @@ function settingsView() {
     <h3 style="margin-top:20px">공개 언어</h3><p class="hint" style="margin-top:-6px">번역을 마친 언어만 켜세요. 미리보기에서는 모든 언어를 볼 수 있습니다.</p>
     ${LANGS.map((l) => `<label class="lgset"><input type="checkbox" data-lang="${l.code}" ${(st.activeLangs || []).includes(l.code) ? 'checked' : ''} ${l.code === 'ko' ? 'disabled' : ''}> ${mflag(l.code)} <b>${esc(l.name)}</b> <span class="hint">번역 ${l.code === 'ko' ? 100 : transRate(l.code)}%</span></label>`).join('')}
     <div class="bar" style="margin-top:14px"><button class="btn pri" id="ss">설정 저장</button></div></div>
+   <div class="panel" style="align-self:start"><h3>접속 코드 변경</h3><p class="hint" style="margin-top:-6px">바꾸면 바로 적용됩니다. 6자 이상, 띄어쓰기 없이 정해 주세요.</p>
+    <form id="cf" autocomplete="off">
+    <label class="chk" style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><input type="radio" name="which" value="admin" checked> <span><b>관리자 비밀번호</b> <span class="hint">모든 기능</span></span></label>
+    <label class="chk" style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><input type="radio" name="which" value="view"> <span><b>결과 열람 코드</b> <span class="hint">결과 한눈에·응답 결과만</span></span></label>
+    <input class="bin" type="password" id="nc1" placeholder="새 코드" autocomplete="new-password" style="width:100%;margin-bottom:8px">
+    <input class="bin" type="password" id="nc2" placeholder="새 코드 한 번 더" autocomplete="new-password" style="width:100%">
+    <div class="bar" style="margin-top:12px"><button class="btn pri" type="submit" id="cs">코드 변경</button></div></form>
+    <p class="hint">관리자 비밀번호를 바꾸면 이 화면은 새 비밀번호로 계속 로그인된 상태가 됩니다. 다른 관리자에게도 새 코드를 알려 주세요.</p></div>
    <div class="panel"><h3>연결 정보</h3><table><tbody>
     <tr><th>저장 방식</th><td>${Api.demo ? '데모 (이 브라우저 localStorage)' : '구글 시트 · Apps Script 웹앱'}</td></tr>
     <tr><th>API URL</th><td style="word-break:break-all">${esc(window.APP_URL || CONFIG.API_URL || '미설정 — common.js의 CONFIG.API_URL')}</td></tr>
@@ -3494,6 +3504,18 @@ function settingsView() {
     try { await Api.request('saveSettings', { pw: PW, settings: s }); D.settings = s; toast('설정을 저장했습니다.'); } catch (e) { toast('저장 실패: ' + e.message); }
   };
   $('#cu').onclick = () => copy('https://vvd.im/megaversity');
+  $('#cf').onsubmit = async (e) => {
+    e.preventDefault();
+    const which = $('input[name=which]:checked').value, c1 = $('#nc1').value.trim(), c2 = $('#nc2').value.trim();
+    if (c1 !== c2) return toast('두 번 입력한 코드가 서로 다릅니다.');
+    const b = $('#cs'); b.disabled = true;
+    try {
+      await Api.request('changeCode', { pw: PW, which, code: c1 });
+      if (which === 'admin') { PW = c1; try { sessionStorage.setItem('mv_pw', PW); } catch (x) {} }
+      $('#nc1').value = $('#nc2').value = '';
+      toast(which === 'admin' ? '관리자 비밀번호를 바꿨습니다.' : '결과 열람 코드를 바꿨습니다.');
+    } catch (x) { toast('변경 실패: ' + x.message); } finally { b.disabled = false; }
+  };
   $('#cuT').onclick = () => copy(base + 'test.html');
   if ($('#seed')) $('#seed').onclick = async () => { await Api.request('seedDemo', { pw: PW, n: 60 }); await load(); toast('샘플 응답 60건을 만들었습니다.'); location.hash = '#dash'; };
   if ($('#rst')) $('#rst').onclick = () => confirmBox('데모 데이터 지우기', '이 브라우저에 저장된 데모 응답·문항·설정을 모두 지웁니다.', async () => { await Api.request('resetDemo', { pw: PW }); dirty = false; await load(); toast('지웠습니다.'); });

@@ -638,9 +638,11 @@ const Demo = {
     }
     return { ok: true, rid };
   },
-  check(pw) { if (pw !== CONFIG.DEMO_PASSWORD) throw new Error('비밀번호가 올바르지 않습니다.'); },
+  codes() { return Object.assign({ admin: CONFIG.DEMO_PASSWORD, view: 'view' }, Store.get('mv_demo_codes', {})); },
+  changeCode({ pw, which, code }) { this.check(pw); code = String(code || '').trim(); if (code.length < 6 || /\s/.test(code)) throw new Error('6자 이상, 띄어쓰기 없이 정해 주세요.'); const c = this.codes(), k = which === 'view' ? 'view' : 'admin'; if (code === c[k === 'admin' ? 'view' : 'admin']) throw new Error('관리자 비밀번호와 결과 열람 코드는 서로 달라야 합니다.'); c[k] = code; Store.set('mv_demo_codes', c); return { ok: true }; },
+  check(pw) { if (pw !== this.codes().admin) throw new Error('비밀번호가 올바르지 않습니다.'); },
   login({ pw }) { return { ok: true, role: this.role(pw) }; },
-  role(pw) { if (pw === CONFIG.DEMO_PASSWORD) return 'admin'; if (pw === 'view') return 'viewer'; throw new Error('접속 코드가 올바르지 않습니다.'); },
+  role(pw) { const c = this.codes(); if (pw === c.admin) return 'admin'; if (pw === c.view) return 'viewer'; throw new Error('접속 코드가 올바르지 않습니다.'); },
   getAll({ pw }) {
     const role = this.role(pw), contacts = Store.get('mv_contacts', []);
     return { ok: true, role, survey: this.survey(), settings: this.settings(), responses: Store.get('mv_responses', []), contacts: role === 'admin' ? contacts : [], contactCount: contacts.length };
