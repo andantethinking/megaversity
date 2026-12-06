@@ -290,7 +290,7 @@ const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbznViu76RBQkllGVUk-A_4ajY1rnLgGShpj_VE-hxbH2F1upghjizTDMC4lQtwjh41Bkg/exec',              // 예: 'https://script.google.com/macros/s/AKfy.../exec'
   SHEET_URL: 'https://docs.google.com/spreadsheets/d/1q75kdDn9bFCr8eNOVbifpGbu83K36ZCJOWL2Sdl9yMI/edit', // 원본 응답 시트
   DEMO_PASSWORD: 'demo',    // 데모 모드 관리자 비밀번호 (실서비스는 Apps Script 쪽 ADMIN_PW 사용)
-  VERSION: '1.1.0'
+  VERSION: '1.2.0'
 };
 
 const LANGS = [
@@ -2681,11 +2681,14 @@ const S = { survey: null, settings: { open: true, reviewMode: false, activeLangs
 const T = (o) => tr(o, S.lang);
 const U = (k, v) => { let s = (X[S.lang] && X[S.lang][k]) || (X.ko[k]) || ui(S.lang, k); if (v) for (const n in v) s = s.replace('{' + n + '}', v[n]); return s; };
 const L = (k, v) => ui(S.lang, k, v);
-const RV = () => !!S.settings.reviewMode;
-const langs = () => PREVIEW ? LANGS.map((l) => l.code) : (S.settings.activeLangs || ['ko']);
+/* 검토 모드는 test.html에서만 켜짐 (index.html은 항상 실제 응답 모드) */
+const TEST = !!window.TEST_MODE;
+const RV = () => TEST;
+const DK = TEST ? 'mv_draft_test' : 'mv_draft';
+const langs = () => (PREVIEW || TEST) ? LANGS.map((l) => l.code) : (S.settings.activeLangs || ['ko']);
 
 function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 2600); }
-function saveDraft() { if (!PREVIEW) Store.set('mv_draft', { answers: S.answers, lang: S.lang, cur: S.cur, view: S.view, card: S.card, started: S.started, contact: S.contact, v: S.survey.version, at: Date.now() }); }
+function saveDraft() { if (!PREVIEW) Store.set(DK, { answers: S.answers, lang: S.lang, cur: S.cur, view: S.view, card: S.card, started: S.started, contact: S.contact, v: S.survey.version, at: Date.now() }); }
 
 /* ---------- 흐름: 파트 시작 화면 + 보이는 문항만 ---------- */
 function steps() {
@@ -2765,7 +2768,7 @@ function render() {
   document.body.classList.toggle('rvon', RV());
   document.documentElement.classList.toggle('bx', S.lang === 'zh' && !!BX);
   if (S.lang === 'zh' && !BX) loadBudoux().then(() => { if (BX) { document.documentElement.classList.add('bx'); phraseify($('#app')); } });
-  document.title = T(S.survey.meta.title);
+  document.title = (TEST ? '[검토] ' : '') + T(S.survey.meta.title);
   if (!S.settings.open && !PREVIEW) return closedView();
   if (S.view === 'done') return doneView();
   if (S.view === 'step') return stepView();
@@ -2823,7 +2826,7 @@ function navHtml(o) {
     <span class="fhint">${o.hint ? `${ICON.up}<span>${fmt(U(o.hintKey || 'up'))}</span>` : ''}</span>${right}</div></nav><div class="pull"><i id="pullI">${ICON.up}</i></div>`;
 }
 function rvBar() {
-  return RV() ? '<div class="rv"><b>검토 모드</b> 응답하지 않아도 넘어갈 수 있고 조건부 문항도 모두 보입니다 · Review mode</div>' : '';
+  return RV() ? '<div class="rv"><b>검토용 페이지</b> 응답하지 않아도 넘어갈 수 있고 조건부 문항도 모두 보입니다. 제출하면 ‘검토’로 저장되어 통계에서 빠집니다 · Review mode</div>' : '';
 }
 /* ---------- 조사 안내 카드뉴스 ---------- */
 function introCards() {
@@ -3102,11 +3105,11 @@ async function next() {
   if (i < st.length - 1) return go(st[i + 1].key, 1);
   const btn = $('#nx'); btn.disabled = true; btn.textContent = L('sending');
   try {
-    const gift = S.contact.consent === 'Y' && S.contact.phone;
+    const gift = !TEST && S.contact.consent === 'Y' && S.contact.phone; /* 검토 응답은 경품 추첨에 넣지 않음 */
     if (!PREVIEW) {
       const row = flattenAnswers(S.survey, S.answers); if (RV()) row['구분'] = '검토';
       await Api.request('submit', { row, lang: S.lang, durationSec: S.started ? Math.round((Date.now() - S.started) / 1000) : '', contact: gift ? { phone: S.contact.phone } : null });
-      Store.del('mv_draft');
+      Store.del(DK);
     }
     S.answers = {}; S.started = null; S.cur = null; S.contact = { consent: '', phone: '' }; S.view = 'done'; S.gift = !!gift;
     render();
@@ -3229,7 +3232,7 @@ new MutationObserver(() => { if (S.lang === 'zh') { if (BX) phraseify($('#app'))
     S.settings = Object.assign(S.settings, r.settings || {});
   } catch (e) { S.survey = clone(DEFAULT_SURVEY); }
   const act = S.settings.activeLangs || ['ko'];
-  const d = !PREVIEW && Store.get('mv_draft', null);
+  const d = !PREVIEW && Store.get(DK, null);
   const fresh = d && (!d.at || Date.now() - d.at < 1000 * 60 * 60 * 24 * 14); /* 2주 지난 임시저장은 무시 */
   if (fresh && ((d.answers && Object.keys(d.answers).length) || d.view === 'step' || d.view === 'intro')) {
     /* 새로고침해도 응답·위치 유지. 문항이 바뀌었으면 지금 있는 문항의 응답만 남김 */
@@ -3241,12 +3244,12 @@ new MutationObserver(() => { if (S.lang === 'zh') { if (BX) phraseify($('#app'))
     if (d.contact) S.contact = Object.assign(S.contact || {}, d.contact);
     if (Object.keys(ans).length || S.view === 'step') setTimeout(() => toast(ui(S.lang, 'restore')), 300);
   } else {
-    const nl = (navigator.language || '').slice(0, 2).toLowerCase(); if (act.includes(nl)) S.lang = nl;
+    const nl = (navigator.language || '').slice(0, 2).toLowerCase(); if (TEST || act.includes(nl)) S.lang = nl;
   }
   /* 언어별 배포 링크: ?lang=vi 처럼 들어오면 그 언어로 시작 */
   const ql = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
-  if (ql && LANGS.some((l) => l.code === ql) && (PREVIEW || act.includes(ql))) S.lang = ql;
-  if (!PREVIEW && !act.includes(S.lang)) S.lang = act[0] || 'ko';
+  if (ql && LANGS.some((l) => l.code === ql) && (PREVIEW || TEST || act.includes(ql))) S.lang = ql;
+  if (!PREVIEW && !TEST && !act.includes(S.lang)) S.lang = act[0] || 'ko';
   render();
 })();
 }

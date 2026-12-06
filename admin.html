@@ -362,7 +362,7 @@ const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbznViu76RBQkllGVUk-A_4ajY1rnLgGShpj_VE-hxbH2F1upghjizTDMC4lQtwjh41Bkg/exec',              // 예: 'https://script.google.com/macros/s/AKfy.../exec'
   SHEET_URL: 'https://docs.google.com/spreadsheets/d/1q75kdDn9bFCr8eNOVbifpGbu83K36ZCJOWL2Sdl9yMI/edit', // 원본 응답 시트
   DEMO_PASSWORD: 'demo',    // 데모 모드 관리자 비밀번호 (실서비스는 Apps Script 쪽 ADMIN_PW 사용)
-  VERSION: '1.1.0'
+  VERSION: '1.2.0'
 };
 
 const LANGS = [
@@ -2895,7 +2895,6 @@ function overviewView() {
   <div class="ovbar"><div><h2>결과 한눈에</h2><p class="lede">${Api.demo ? '데모 데이터 기준' : '구글 시트 응답 기준'} · ${esc(nowStr().slice(0, 16))} 불러옴${D.reviewCount ? ` · 검토용 응답 ${D.reviewCount}건 제외` : ''}</p></div><span class="sp"></span>
     ${filterSel('D1', 'd1', of)}${filterSel('D0', 'd0', of)}
     ${D.sheetUrl ? `<a class="btn" href="${esc(D.sheetUrl)}" target="_blank" rel="noopener">원본 시트 열기 ↗</a>` : ''}<button class="btn" id="ovPrint">인쇄 · PDF</button></div>
-  ${D.settings.reviewMode ? '<div class="warn"><b>검토 모드</b>가 켜져 있어 학생 응답이 아직 정식으로 집계되지 않을 수 있습니다.</div>' : ''}
 
   <section class="hero2">
     <div class="hl"><span class="kick">총 응답</span><b class="big">${n}<small>명</small></b>
@@ -2960,8 +2959,7 @@ function dashView() {
   });
   $('#main').innerHTML = `<h2>응답 현황</h2><p class="lede">${Api.demo ? '데모 데이터 기준입니다. 설정 탭에서 샘플 응답을 만들거나 지울 수 있습니다.' : '구글 시트에 저장된 응답 기준입니다.'}</p>
   ${D.settings.open ? '' : '<div class="warn">현재 설문이 <b>마감</b> 상태입니다. 설정 탭에서 다시 열 수 있습니다.</div>'}
-  ${D.settings.reviewMode ? '<div class="warn"><b>검토 모드</b>가 켜져 있습니다. 학생 배포 전에 설정 탭에서 꺼 주세요.</div>' : ''}
-  ${D.reviewCount ? `<p class="hint">검토 모드로 제출된 응답 ${D.reviewCount}건은 모든 집계에서 제외됩니다(시트에는 구분=검토로 남아 있음).</p>` : ''}
+  ${D.reviewCount ? `<p class="hint">검토용 페이지(test.html)에서 제출된 응답 ${D.reviewCount}건은 모든 집계에서 제외됩니다(시트에는 구분=검토로 남아 있음).</p>` : ''}
   <div class="grid g4"><div class="panel kpi hi"><b>${n}</b><span>총 응답</span></div><div class="panel kpi"><b>${td}</b><span>오늘 응답</span></div>
   <div class="panel kpi"><b>${avgDur ? avgDur.toFixed(1) : '-'}<small style="font-size:16px"> 분</small></b><span>평균 소요시간</span></div><div class="panel kpi"><b>${D.contactCount}</b><span>추첨 연락처 등록</span></div></div>
   <div class="grid g2" style="margin-top:14px">
@@ -3474,9 +3472,12 @@ function settingsView() {
   <div class="grid g2"><div class="panel"><h3>설문 상태</h3>
     <label class="chk" style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><input type="radio" name="open" value="1" ${st.open ? 'checked' : ''}> 응답 받는 중</label>
     <label class="chk" style="display:flex;gap:10px;align-items:center"><input type="radio" name="open" value="0" ${st.open ? '' : 'checked'}> 마감 (안내 문구만 표시)</label>
-    <h3 style="margin-top:20px">검토 모드</h3>
-    <label style="display:flex;gap:10px;align-items:flex-start;margin:0 0 6px"><input type="checkbox" id="rvm" ${st.reviewMode ? 'checked' : ''} style="margin-top:4px"> <span>켜기 — 응답하지 않아도 다음 문항으로 넘어가고, 조건부 문항(Q12-1·Q13 등)도 모두 표시합니다. 이때 제출된 응답은 <b>구분=검토</b>로 저장되어 통계에서 제외됩니다.</span></label>
-    <p class="hint">문항 검토·피드백 기간에만 켜고, 학생 배포 전에는 반드시 끄세요.</p>
+    <h3 style="margin-top:20px">설문 주소</h3>
+    <table><tbody>
+    <tr><th>학생 배포용</th><td><a href="https://vvd.im/megaversity" target="_blank" rel="noopener">vvd.im/megaversity</a><br><span class="hint">항상 실제 응답 모드 · 응답이 통계에 들어갑니다</span></td></tr>
+    <tr><th>검토용</th><td><a href="${esc(base)}test.html" target="_blank" rel="noopener">${esc(base.replace(/^https?:\/\//, ''))}test.html</a><br><span class="hint">응답 없이 넘기기 · 조건부 문항 모두 표시 · 5개 언어 모두 표시 · 제출하면 <b>구분=검토</b>로 저장되어 통계와 경품 추첨에서 빠집니다</span></td></tr>
+    </tbody></table>
+    <div class="bar" style="margin-top:10px"><button class="btn" id="cuT">검토용 주소 복사</button></div>
     <h3 style="margin-top:20px">공개 언어</h3><p class="hint" style="margin-top:-6px">번역을 마친 언어만 켜세요. 미리보기에서는 모든 언어를 볼 수 있습니다.</p>
     ${LANGS.map((l) => `<label class="lgset"><input type="checkbox" data-lang="${l.code}" ${(st.activeLangs || []).includes(l.code) ? 'checked' : ''} ${l.code === 'ko' ? 'disabled' : ''}> ${mflag(l.code)} <b>${esc(l.name)}</b> <span class="hint">번역 ${l.code === 'ko' ? 100 : transRate(l.code)}%</span></label>`).join('')}
     <div class="bar" style="margin-top:14px"><button class="btn pri" id="ss">설정 저장</button></div></div>
@@ -3485,14 +3486,15 @@ function settingsView() {
     <tr><th>API URL</th><td style="word-break:break-all">${esc(window.APP_URL || CONFIG.API_URL || '미설정 — common.js의 CONFIG.API_URL')}</td></tr>
     <tr><th>설문 주소</th><td style="word-break:break-all">${esc(base)}${window.APP_URL ? '' : 'index.html'}</td></tr>
     <tr><th>버전</th><td>${esc(CONFIG.VERSION)} · 문항 ${esc(D.survey.version || '')}</td></tr></tbody></table>
-    <div class="bar" style="margin-top:14px"><button class="btn" id="cu">설문 주소 복사</button></div>
+    <div class="bar" style="margin-top:14px"><button class="btn" id="cu">학생용 주소 복사</button></div>
     ${Api.demo ? `<h3 style="margin-top:20px">데모 도구</h3><div class="bar"><button class="btn dark" id="seed">샘플 응답 60건 만들기</button><button class="btn" id="rst">데모 데이터 모두 지우기</button></div><p class="hint">샘플 응답은 화면 확인용 가상 데이터입니다.</p>`
       : `<h3 style="margin-top:20px">시트 초기 등록</h3><div class="bar"><button class="btn dark" id="seedQ">기본 문항을 시트에 등록</button></div><p class="hint">시트 Questions 탭이 비어 있을 때 한 번 실행하세요.</p>`}</div></div>`;
   $('#ss').onclick = async () => {
-    const s = { open: $('input[name=open]:checked').value === '1', reviewMode: $('#rvm').checked, activeLangs: ['ko', ...$$('input[data-lang]:checked').map((x) => x.dataset.lang).filter((x) => x !== 'ko')] };
+    const s = { open: $('input[name=open]:checked').value === '1', activeLangs: ['ko', ...$$('input[data-lang]:checked').map((x) => x.dataset.lang).filter((x) => x !== 'ko')] };
     try { await Api.request('saveSettings', { pw: PW, settings: s }); D.settings = s; toast('설정을 저장했습니다.'); } catch (e) { toast('저장 실패: ' + e.message); }
   };
-  $('#cu').onclick = () => copy(base + (window.APP_URL ? '' : 'index.html'));
+  $('#cu').onclick = () => copy('https://vvd.im/megaversity');
+  $('#cuT').onclick = () => copy(base + 'test.html');
   if ($('#seed')) $('#seed').onclick = async () => { await Api.request('seedDemo', { pw: PW, n: 60 }); await load(); toast('샘플 응답 60건을 만들었습니다.'); location.hash = '#dash'; };
   if ($('#rst')) $('#rst').onclick = () => confirmBox('데모 데이터 지우기', '이 브라우저에 저장된 데모 응답·문항·설정을 모두 지웁니다.', async () => { await Api.request('resetDemo', { pw: PW }); dirty = false; await load(); toast('지웠습니다.'); });
   if ($('#seedQ')) $('#seedQ').onclick = () => confirmBox('기본 문항 등록', '시트 Questions 탭을 원본 HWP 기준 기본 문항으로 덮어씁니다.', async () => { try { const s = clone(DEFAULT_SURVEY); s.version = nowStr(); await Api.request('saveSurvey', { pw: PW, survey: s }); dirty = false; await load(); toast('등록했습니다.'); } catch (e) { toast(e.message); } });

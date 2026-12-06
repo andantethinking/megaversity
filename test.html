@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f54eb">
+<title>[검토] MEGAversity 유학생 만족도 조사</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap">
+<style>
+/* VOICE  친구가 건네는 짧은 질문지 — 밝고 가볍지만 공식 조사다운 단정함
+   IDEA   세 캠퍼스가 이어진 지도 위에서 여러 나라 말로 인사하는 카드 한 장씩 넘기기
+   PICTURE 표지: 세 대학 노드를 잇는 궤도 + 4개 언어 말풍선 / 문항: 큰 선택 카드, 표정 아이콘
+   COLOUR 일렉트릭 블루(주), 연한 라벤더 바탕(보조), 선샤인 옐로(강조), 척도는 블루↔코랄
+   TYPE   Pretendard 800 제목, 본문 17px · 크메르·중국어는 Noto, 줄바꿈 keep-all(한) / normal(中·크메르) */
+:root{color-scheme:light;
+ --blue:#2f54eb;--blue2:#1d3bc4;--sky:#eef1ff;--ink:#141a33;--mute:#5d6583;--line:#e2e6f3;--bg:#f5f6fb;--card:#fff;
+ --sun:#ffcc33;--mint:#1fbf9f;--coral:#ff6b6b;--f5:#2f54eb;--f4:#5f86ff;--f3:#a3aac0;--f2:#ff9a76;--f1:#ff5d5d;
+ --r:18px;--sh:0 1px 2px rgba(20,26,51,.06),0 8px 24px -12px rgba(20,26,51,.18)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Pretendard Variable","Noto Sans KR","Noto Sans Khmer","Noto Sans SC",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;min-height:100dvh}
+:lang(zh) body,:lang(zh) *{word-break:normal;line-break:strict}
+:lang(zh).bx body,:lang(zh).bx *{word-break:keep-all;overflow-wrap:anywhere}
+:lang(km) body,:lang(km) *{word-break:normal}
+:lang(km) body{line-height:1.85}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;font-size:max(16px,1em)}
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.pv{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--coral);color:#fff;text-align:center;font-size:13px;padding:6px}
+
+/* ---------- 표지 ---------- */
+.hero{position:relative;background:var(--blue);color:#fff;overflow:hidden;padding:max(22px,env(safe-area-inset-top)) 20px 0}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:36px;background:var(--bg);border-radius:28px 28px 0 0}
+.hin{max-width:640px;margin:0 auto;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.01em}
+.brand i{width:26px;height:26px;border-radius:8px;background:var(--sun);display:grid;place-items:center;color:var(--ink);font-style:normal;font-weight:800;font-size:15px}
+.brand span{opacity:.8;font-weight:500}
+.art{display:block;width:100%;height:auto;margin:10px 0 0}
+.hero h1{font-size:clamp(28px,7.4vw,40px);line-height:1.18;font-weight:800;margin:6px 0 10px;text-wrap:balance;letter-spacing:-.01em}
+:lang(km) .hero h1{font-size:clamp(23px,6vw,32px);line-height:1.5}
+.hero p.sub{margin:0 0 16px;opacity:.9;font-size:16px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:56px}
+.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.chips span.y{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.langbox{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin-top:-18px;position:relative;z-index:2}
+.langbox h2{font-size:15px;margin:0 0 12px;color:var(--mute);font-weight:600}
+.lgrid{display:flex;justify-content:space-between;gap:2px}
+.lg{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:6px 0 4px;border-radius:14px;transition:transform .15s}
+.lg:active{transform:scale(.94)}
+.lg .flag{width:48px;height:48px;border-radius:50%;overflow:hidden;display:block;box-shadow:0 0 0 1px rgba(20,26,51,.12),0 6px 14px -8px rgba(20,26,51,.45);transition:box-shadow .15s}
+.lg .flag svg{width:100%;height:100%;display:block}
+.lg b{font-size:11.5px;font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:-.2px;color:var(--mute);transition:color .15s}
+.lg[aria-pressed=true] .flag{box-shadow:0 0 0 3px var(--card),0 0 0 5.5px var(--blue),0 8px 16px -8px rgba(47,84,235,.8)}
+.lg[aria-pressed=true] b{color:var(--blue)}
+.lg:disabled{opacity:.35}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:14px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-size:18px;font-weight:800;box-shadow:0 10px 22px -10px rgba(47,84,235,.8);transition:transform .12s,background .15s}
+.cta:active{transform:scale(.98)}
+.cta:disabled{background:#b7c1e8;box-shadow:none;cursor:not-allowed}
+.cta svg{width:20px;height:20px}
+.nw{white-space:nowrap}
+p,li,.tx,.qt,.hint{text-wrap:pretty}
+/* 카드뉴스 */
+.deckwrap{padding:12px 16px 120px}
+.deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:4px 16px 8px;scroll-padding:0 16px}
+.deck::-webkit-scrollbar{display:none}
+.cn{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;border-radius:24px;background:var(--card);box-shadow:var(--sh);padding:26px 22px;min-height:calc(100dvh - 230px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cn .kk{font-size:13px;font-weight:800;color:var(--blue);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.cn .kk i{font-style:normal;background:var(--sky);border-radius:99px;padding:3px 10px;white-space:nowrap;flex:none}
+.cn h2{font-size:clamp(23px,6.4vw,30px);line-height:1.3;font-weight:800;margin:0 0 16px;text-wrap:balance;letter-spacing:-.01em}
+:lang(km) .cn h2{font-size:clamp(20px,5.6vw,25px);line-height:1.6}
+.cn p{margin:0 0 12px;font-size:16.5px;line-height:1.7;color:#2b3150}
+.cn .num{position:absolute;right:18px;top:10px;font-size:84px;font-weight:800;line-height:1;color:var(--sky);z-index:0}
+.cn>*{position:relative;z-index:1}
+.cn.blue{background:var(--blue);color:#fff}.cn.blue p{color:#eef1ff}.cn.blue .kk{color:var(--sun)}.cn.blue .kk i{background:rgba(255,255,255,.16)}
+.cn.sun{background:#fff7d6}
+.cn .art{margin:auto 0 0;padding-top:10px}
+.tiles{display:grid;gap:10px;margin:4px 0 12px}
+.tile{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:16px;padding:14px}
+.tile b.n{flex:none;width:30px;height:30px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}
+.tile div{font-size:15.5px;line-height:1.6}
+.tile strong{display:block;font-size:16px;margin-bottom:2px}
+.flow{display:grid;gap:6px;margin:6px 0 16px}
+.fc{display:flex;align-items:center;gap:10px;background:var(--sky);border-radius:14px;padding:12px 14px;font-weight:700;font-size:16px}
+.fc b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
+.fa{font-style:normal;color:var(--blue);text-align:center;font-weight:800;line-height:1}
+.rem2{font-size:13px;color:var(--mute);line-height:1.6;margin-top:auto!important;padding-top:10px}
+.notice2{font-size:13.5px;color:#5a4a00;background:#ffefb0;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.sig{margin-top:auto;font-size:14px;color:var(--mute);line-height:1.7}
+.sig b{color:var(--ink)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:99px;background:#cfd5ea;transition:width .2s,background .2s}
+.dots i.on{width:22px;background:var(--blue)}
+.swipe{font-size:12.5px;color:var(--mute);text-align:center;margin:6px 0 0}
+.ttl{flex:1;font-weight:800;font-size:15px;text-align:center}
+.wmain{padding-bottom:110px}
+.anon{font-size:13px;color:var(--mute);text-align:center;margin:14px 0 6px}
+.foot{text-align:center;color:var(--mute);font-size:12.5px;padding:18px 0 calc(28px + env(safe-area-inset-bottom))}
+.foot a{color:inherit}
+
+/* ---------- 상단 바 ---------- */
+.top{position:sticky;top:0;z-index:10;background:rgba(245,246,251,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:max(10px,env(safe-area-inset-top)) 0 10px}
+.tin{max-width:640px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:10px}
+.ib{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--card);box-shadow:var(--sh);display:grid;place-items:center}
+.ib svg{width:20px;height:20px}
+.pg{flex:1;display:flex;flex-direction:column;gap:5px}
+.pg .bar{height:8px;background:#dfe3f2;border-radius:99px;overflow:hidden}
+.pg .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#5f86ff);border-radius:99px;transition:width .35s ease}
+.pg .meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);font-weight:600}
+.lbtn{flex:none;height:40px;padding:0 12px;border-radius:12px;border:0;background:var(--card);box-shadow:var(--sh);font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px}
+.lbtn{padding:0 8px 0 6px;gap:5px}
+.lbtn .lflag{width:26px;height:26px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(20,26,51,.12)}
+.lbtn .lflag svg{width:100%;height:100%;display:block}
+.lbtn .car{width:14px;height:14px;opacity:.6;transition:transform .15s}
+.lbtn[aria-expanded=true] .car{transform:rotate(180deg)}
+.sheet.ddwrap{background:transparent;animation:none;display:block}
+.dd{position:fixed;z-index:41;background:var(--card);border-radius:18px;box-shadow:0 20px 44px -16px rgba(20,26,51,.5),0 0 0 1px rgba(20,26,51,.06);padding:6px;min-width:208px;transform-origin:top right;animation:ddin .16s ease}
+@keyframes ddin{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+.ddi{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:8px 10px;border-radius:12px;font-weight:700;font-size:15px;color:var(--ink);text-align:left}
+.ddi:hover{background:var(--bg)}
+.ddi .flag{width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(20,26,51,.12)}
+.ddi .flag svg{width:100%;height:100%;display:block}
+.ddi[aria-checked=true]{background:var(--sky);color:var(--blue)}
+.ddi .ck{margin-left:auto;width:18px;height:18px;display:grid;place-items:center}.ddi .ck svg{width:18px;height:18px}
+.ddi:disabled{opacity:.35}
+
+/* ---------- 문항 ---------- */
+.view{animation:in .32s ease both}
+.view.back{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
+@keyframes inb{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
+.deckwrap.view{animation-name:fade}
+.view.drag{transition:none;animation:none}
+.view.fly{transition:transform .22s ease-in,opacity .22s ease-in;transform:translateX(-70vw)!important;opacity:0!important}
+.view.flyb{transition:transform .22s ease-in,opacity .22s ease-in;transform:translateX(70vw)!important;opacity:0!important}
+.swhint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:8;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;font-weight:700;color:var(--mute);pointer-events:none;transition:opacity .3s}
+.swhint svg{width:22px;height:22px;color:var(--blue);animation:bob 1.4s ease-in-out infinite}
+.nodock .swhint{bottom:calc(22px + env(safe-area-inset-bottom))}
+@keyframes bob{0%,100%{transform:translateX(4px)}50%{transform:translateX(-4px)}}
+.pull{position:fixed;right:10px;top:50%;z-index:7;pointer-events:none}
+.pull i{display:grid;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s;box-shadow:0 8px 18px -8px rgba(47,84,235,.9)}
+.pull i.on{opacity:1;transform:scale(1)}
+.pull i svg{width:20px;height:20px}
+.qwrap{padding:14px 0 110px}
+.qh{margin:6px 2px 18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--ink);color:#fff;white-space:nowrap}
+.tag.t{background:var(--sky);color:var(--blue)}
+.tag.n{background:#fff4cc;color:#7a5a00}
+.qt{font-size:clamp(20px,5.4vw,24px);line-height:1.45;font-weight:800;margin:0;letter-spacing:-.01em}
+:lang(km) .qt{font-size:clamp(18px,4.8vw,21px);line-height:1.75}
+.req{color:var(--coral)}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid transparent;border-radius:16px;padding:14px 16px;min-height:62px;box-shadow:var(--sh);transition:border-color .15s,background .15s,transform .1s;line-height:1.45;font-size:16.5px}
+.opt:active{transform:scale(.985)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:10px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.m .k{border-radius:8px;background:#fff;border:2px solid #c9d0ea;color:transparent}
+.opt .face{flex:none;width:38px;height:38px}
+.opt .lv{flex:none;width:34px;height:28px}
+.opt .tx{flex:1}
+.opt .sc{flex:none;font-weight:800;color:#c3c9dd;font-size:15px}
+.opt[aria-checked=true]{border-color:var(--blue);background:var(--sky)}
+.opt[aria-checked=true] .k{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opt[aria-checked=true] .sc{color:var(--blue)}
+.opt:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.other{margin-top:10px}
+.who{background:#fff;border-left:4px solid var(--blue);border-radius:12px;padding:10px 14px;margin:0 0 12px;box-shadow:var(--sh)}
+.who b{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--blue)}
+.who b svg{width:16px;height:16px;flex:none}
+.who p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--mute)}
+.opt.na{min-height:50px;background:transparent;box-shadow:none;border:2px dashed #c9d0ea;font-size:15px}
+.opt.na .k{background:#eef0f6;color:var(--mute)}
+.opt.na[aria-checked=true]{border-style:solid}
+.glegend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--mute);margin:0 2px 12px}
+.glegend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.glegend .face{width:16px;height:16px}
+.gl{display:grid;gap:10px}
+.gr{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:12px 12px 10px;border:2px solid transparent;transition:border-color .15s}
+.gr.g-ok{border-color:#d7def8}
+.gr.miss{border-color:var(--coral)}
+.gt{font-weight:700;font-size:15.5px;line-height:1.45;margin:0 2px 10px}
+.gr .field{margin:0 0 10px;padding:10px 12px;font-size:15.5px;box-shadow:none}
+.gb{display:flex;gap:6px;align-items:center}
+.gc{flex:1 1 0;min-width:0;height:46px;border-radius:12px;border:2px solid transparent;background:var(--bg);display:grid;place-items:center;padding:0;transition:background .15s,border-color .15s,transform .1s}
+.gc:active{transform:scale(.94)}
+.gc .face{width:28px;height:28px;opacity:.45;transition:opacity .15s}
+.gc[aria-pressed=true]{border-color:var(--blue);background:var(--sky)}
+.gc[aria-pressed=true] .face{opacity:1}
+.gc.na{flex:1.6 1 0;font-size:12.5px;font-weight:700;color:var(--mute);line-height:1.2;padding:0 4px;text-align:center}
+.gc.na[aria-pressed=true]{color:var(--ink);background:#eef0f6;border-color:#8a93b0}
+.grest{margin:12px auto 0;display:block;border:0;background:transparent;color:var(--blue);font-weight:800;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;padding:8px}
+.field{width:100%;font-size:16.5px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}
+.field:focus{border-color:var(--blue);outline:none}
+textarea.field{min-height:150px;resize:vertical;line-height:1.55}
+.count{font-size:13.5px;color:var(--mute);font-weight:600;margin:12px 2px 0;display:flex;gap:8px;align-items:center}
+.count b{color:var(--blue)}
+.err{color:var(--coral);font-weight:700;font-size:14.5px;margin:12px 2px 0}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.fnav{position:fixed;left:0;right:0;bottom:0;z-index:9;pointer-events:none;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+.ios-float .fnav{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.ios-float .qwrap,.ios-float .part,.ios-float .cardview,.ios-float .wmain{padding-bottom:180px}
+
+.fnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fab{pointer-events:auto;flex:none;width:58px;height:58px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 10px 22px -8px rgba(47,84,235,.75);transition:transform .12s,background .15s}
+.fab svg{width:24px;height:24px}
+.fab:active{transform:scale(.94)}
+.fab.gh{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.fab.gh[hidden]{display:grid;visibility:hidden}
+.fab.pill{width:auto;border-radius:999px;padding:0 22px 0 24px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
+.fab.pill svg{width:20px;height:20px}
+.fhint{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;font-size:12px;font-weight:700;color:var(--mute);text-align:center;line-height:1.3}
+.fhint svg{width:20px;height:20px;color:var(--blue);animation:bob 1.4s ease-in-out infinite}
+.cardview{padding:12px 0 104px}
+.cardview .cn{min-height:calc(100dvh - 196px);box-shadow:var(--sh)}
+.orgs{display:flex;justify-content:center;align-items:flex-end;gap:22px;flex-wrap:wrap;background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-top:14px}
+.orgs figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.orgs img{height:42px;max-width:170px;object-fit:contain}
+.orgs figcaption{font-size:11.5px;color:var(--mute);font-weight:600}
+.cn .orgs{box-shadow:none;background:rgba(255,255,255,.75);margin:auto 0 0}
+.hlogos{position:absolute;right:0;top:0;display:flex;gap:6px;background:#fff;border-radius:12px;padding:6px 10px;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}
+.hlogos img{height:22px;max-width:none;object-fit:contain}
+@media(max-width:520px){.hlogos{position:static;display:inline-flex;margin:0 0 6px;padding:6px 12px}.hlogos img{height:24px;max-width:none}}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;background:linear-gradient(to top,var(--bg) 70%,rgba(245,246,251,0));padding:18px 0 calc(14px + env(safe-area-inset-bottom))}
+.dock .wrap{display:flex;gap:10px}
+.dock .cta{margin:0}
+.ghost{flex:none;min-height:58px;padding:0 18px;border-radius:16px;border:0;background:var(--card);box-shadow:var(--sh);font-weight:700;color:var(--mute)}
+
+/* 파트 시작 */
+.part{padding:26px 0 110px;text-align:left}
+.pnum{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:var(--ink);font-weight:800;border-radius:99px;padding:6px 14px;font-size:14px}
+.part h2{font-size:clamp(26px,7vw,34px);line-height:1.25;margin:16px 0 8px;font-weight:800;text-wrap:balance}
+:lang(km) .part h2{font-size:clamp(22px,6vw,28px);line-height:1.6}
+.part p{color:var(--mute);margin:0 0 22px}
+.part svg.pa{width:100%;height:auto;display:block;border-radius:var(--r);background:var(--sky)}
+.plist{display:flex;gap:6px;margin-top:18px}
+.plist i{flex:1;height:6px;border-radius:9px;background:#dfe3f2}
+.plist i.on{background:var(--blue)}
+
+/* 연락처 */
+.gift{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:14px}
+.gift svg{flex:none;width:52px;height:52px}
+.gift p{margin:0;font-size:15px}
+.consent{font-size:13px;color:var(--mute);background:#fff;border:1px dashed #cdd3ea;border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+
+/* 완료 */
+.done{text-align:center;padding:12vh 0 60px}
+.done svg.ok{width:96px;height:96px}
+.done h2{font-size:clamp(26px,7vw,32px);margin:18px 0 8px;font-weight:800}
+.done p{color:var(--mute);margin:0 0 6px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff4cc;color:#7a5a00;font-weight:700;border-radius:99px;padding:8px 14px;margin-top:14px;font-size:14px}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.conf i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* 언어 시트 */
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(20,26,51,.45);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet .in{background:var(--card);width:100%;max-width:640px;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .25s ease}
+.sheet h3{margin:0 0 12px;font-size:16px}
+@keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:0}}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:90vw;text-align:center}
+.closed{padding:16vh 0;text-align:center}
+.rv{background:var(--ink);color:#fff;font-size:12.5px;text-align:center;padding:7px 12px;line-height:1.45}
+.rv b{color:var(--sun);margin-right:6px}
+.tag.c{background:#ffe1e1;color:#b42318}
+@media (min-width:720px){.hero{padding-top:34px}.qwrap{padding-top:28px}.hero::after{height:44px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="pv" class="pv" hidden></div>
+<div id="app"></div>
+<div id="toast" class="toast" hidden></div>
+<script>window.TEST_MODE = true;</script>
+<script>
+/* =========================================================================
+   MEGAversity 유학생 만족도 조사 — 공통 모듈 (설문 페이지 · 관리자 페이지 공용)
+   - CONFIG.API_URL 에 Apps Script 웹앱 URL을 넣으면 구글 시트에 저장
+   - 비워 두면 '데모 모드' (이 브라우저의 localStorage에만 저장)
+   ========================================================================= */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbznViu76RBQkllGVUk-A_4ajY1rnLgGShpj_VE-hxbH2F1upghjizTDMC4lQtwjh41Bkg/exec',              // 예: 'https://script.google.com/macros/s/AKfy.../exec'
+  SHEET_URL: 'https://docs.google.com/spreadsheets/d/1q75kdDn9bFCr8eNOVbifpGbu83K36ZCJOWL2Sdl9yMI/edit', // 원본 응답 시트
+  DEMO_PASSWORD: 'demo',    // 데모 모드 관리자 비밀번호 (실서비스는 Apps Script 쪽 ADMIN_PW 사용)
+  VERSION: '1.2.0'
+};
+
+const LANGS = [
+  { code: 'ko', name: '한국어',     short: 'KO', ko: '한국어' },
+  { code: 'en', name: 'English',    short: 'EN', ko: '영어' },
+  { code: 'zh', name: '中文',        short: 'ZH', ko: '중국어' },
+  { code: 'vi', name: 'Tiếng Việt', short: 'VI', ko: '베트남어' },
+  { code: 'km', name: 'ភាសាខ្មែរ',  short: 'KM', ko: '크메르어(캄보디아)' }
+];
+
+/* 기관 로고 — 현재 사용하지 않음(시트에 로고가 저장된 경우에만 표시) */
+const LOGO_KEYS = [['logo_kw', '경운대학교']];
+const DEFAULT_LOGO = {};
+function logoSrc(meta, k) { const v = meta && meta[k] && meta[k].ko; return v || DEFAULT_LOGO[k] || ''; }
+
+/* 언어 선택용 원형 국기 (단순화한 SVG) */
+const FLAG = (() => {
+  const star = (cx, cy, r, rot = 0, fill = '#FFDE00') => { const p = []; for (let i = 0; i < 10; i++) { const a = (rot - 90 + i * 36) * Math.PI / 180, rr = i % 2 ? r * 0.382 : r; p.push((cx + rr * Math.cos(a)).toFixed(2) + ',' + (cy + rr * Math.sin(a)).toFixed(2)); } return `<polygon points="${p.join(' ')}" fill="${fill}"/>`; };
+  const bars = (ang, pat) => `<g transform="rotate(${ang} 20 20)">${pat.map((b, k) => { const y = 5.2 + k * 2.1; return b ? `<rect x="15.5" y="${y}" width="9" height="1.4" fill="#000"/>` : `<rect x="15.5" y="${y}" width="4" height="1.4" fill="#000"/><rect x="20.5" y="${y}" width="4" height="1.4" fill="#000"/>`; }).join('')}</g>`;
+  const svg = (vb, body, par = 'xMidYMid slice') => `<svg viewBox="${vb}" preserveAspectRatio="${par}" aria-hidden="true">${body}</svg>`;
+  return {
+    ko: svg('0 0 40 40', `<rect width="40" height="40" fill="#fff"/><g transform="rotate(33.7 20 20)"><circle cx="20" cy="20" r="8" fill="#0047A0"/><path d="M12 20a8 8 0 0 1 16 0a4 4 0 0 1-8 0a4 4 0 0 0-8 0z" fill="#CD2E3A"/></g>${bars(-56.3, [1, 1, 1])}${bars(56.3, [1, 0, 1])}${bars(123.7, [0, 0, 0])}${bars(-123.7, [0, 1, 0])}`),
+    en: (() => { const H = 20 / 13, cw = 15.2, ch = H * 7; let b = '<rect width="38" height="20" fill="#fff"/>'; for (let k = 0; k < 13; k += 2) b += `<rect y="${(k * H).toFixed(3)}" width="38" height="${H.toFixed(3)}" fill="#B22234"/>`; b += `<rect width="${cw}" height="${ch.toFixed(3)}" fill="#3C3B6E"/>`; for (let r = 0; r < 9; r++) for (let c = 0; c < (r % 2 ? 5 : 6); c++) b += star((r % 2 ? 2 : 1) * cw / 12 + c * cw / 6, (r + 1) * ch / 10, 0.48, 0, '#fff'); return svg('0 0 38 20', b, 'xMinYMid slice'); })(),
+    zh: svg('0 0 30 20', `<rect width="30" height="20" fill="#EE1C25"/>${star(5, 5, 3)}${star(10, 2, 1, 23)}${star(12, 4, 1, 46)}${star(12, 7, 1, 70)}${star(10, 9, 1, 21)}`, 'xMinYMid slice'),
+    vi: svg('0 0 30 20', `<rect width="30" height="20" fill="#DA251D"/>${star(15, 10, 6)}`),
+    km: svg('0 0 30 20', `<rect width="30" height="20" fill="#032EA1"/><rect y="5" width="30" height="10" fill="#E00025"/><g fill="#fff"><rect x="9" y="12.6" width="12" height="1.1"/><rect x="10" y="11.4" width="10" height="1.3"/><path d="M10.4 11.4l.6-2.6h.9l.6 2.6zM17.5 11.4l.6-2.6h.9l.6 2.6zM12.8 11.4l.6-2.2h.8l.6 2.2zM15.4 11.4l.6-2.2h.8l.6 2.2zM13.9 11.4l.7-4.6h.8l.7 4.6z"/></g>`)
+  };
+})();
+
+/* 화면 공통 문구 (문항 외). 번역 단계에서 vi/km/zh 채움 — 비어 있으면 en → ko 순으로 대체 */
+const UI = {
+  ko: { start:'설문 시작하기', next:'다음', prev:'이전', submit:'제출하기', required:'필수 응답 문항입니다.',
+        maxPick:'최대 {n}개까지 선택할 수 있습니다.', picked:'{n}개 선택', otherPh:'직접 작성해 주세요',
+        textPh:'자유롭게 작성해 주세요', step:'{a} / {b}', time:'소요 시간 약 10분', sending:'제출 중…',
+        doneTitle:'응답이 제출되었습니다', doneBody:'소중한 의견 감사합니다.', again:'처음 화면으로',
+        closed:'현재 설문 응답 기간이 아닙니다.', fail:'제출에 실패했습니다. 잠시 후 다시 시도해 주세요.',
+        restore:'작성 중이던 응답을 불러왔습니다.', preview:'미리보기 모드 — 응답이 저장되지 않습니다.',
+        agree:'동의합니다', disagree:'동의하지 않습니다', phonePh:'010-0000-0000', phoneBad:'휴대전화 번호 형식을 확인해 주세요.',
+        consentNeed:'동의 여부를 선택해 주세요.', soon:'번역 준비 중', lang:'언어', unanswered:'응답하지 않은 문항이 있습니다.' },
+  en: { start:'Start survey', next:'Next', prev:'Back', submit:'Submit', required:'This question is required.',
+        maxPick:'You can choose up to {n}.', picked:'{n} selected', otherPh:'Please specify',
+        textPh:'Write freely', step:'{a} / {b}', time:'About 10 minutes', sending:'Submitting…',
+        doneTitle:'Your response has been submitted', doneBody:'Thank you for your valuable opinion.', again:'Back to start',
+        closed:'The survey is not open at the moment.', fail:'Submission failed. Please try again shortly.',
+        restore:'Your unfinished answers have been restored.', preview:'Preview mode — responses are not saved.',
+        agree:'I agree', disagree:'I do not agree', phonePh:'010-0000-0000', phoneBad:'Please check the phone number format.',
+        consentNeed:'Please choose whether you agree.', soon:'Translation in progress', lang:'Language', unanswered:'Some questions are not answered yet.' }
+};
+function ui(lang, key, vars) {
+  let s = (UI[lang] && UI[lang][key]) || UI.en[key] || UI.ko[key] || key;
+  if (vars) for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
+  return s;
+}
+
+/* ---------- 기본 문항 정의 (원본 HWP 기준, 2026-11-26) ---------- */
+const DEFAULT_SURVEY = (() => {
+  const L = (ko) => ({ ko });
+  const opts = (arr) => arr.map((s) => {
+    const o = { t: L(s.replace(/^!|\*$/g, '')) };
+    if (s.endsWith('*')) o.other = true;   // '기타' — 직접 작성란 표시
+    if (s.startsWith('!')) o.none = true;  // '없음' — 다른 보기와 동시 선택 불가
+    return o;
+  });
+  const sec = (id, ko, en) => ({ id, type: 'section', title: L(ko), text: L(en) });
+  const scale = (id, title, text, labels, x = {}) =>
+    ({ id, type: 'scale', title: L(title), text: L(text), options: opts(labels), required: true, ...x });
+  const pick = (id, type, title, text, note, labels, x = {}) =>
+    ({ id, type, title: L(title), text: L(text), note: L(note), options: opts(labels), required: true, ...x });
+
+  const SAT = ['매우 만족', '만족', '보통', '불만족', '매우 불만족'];
+  const SQ1 = { cond: { q: 'SQ', in: [1] } };   // 공동교육과정 수업 참여자
+  const SQ2 = { cond: { q: 'SQ', in: [2] } };   // 비교과 프로그램 참여자
+  const WHO1 = '공동교육과정 수업 참여자만 응답';
+  const WHO2 = '비교과 프로그램 참여자만 응답';
+  const COURSES = '대학한국어1, 경북학의이해1, 로컬이슈해결(PBL), 디지털문해력, 인공지능(AI)기초, 정보능력, 데이터비즈니스분석, 경북학2, 한국어와한국문화II, 글로벌경영, 대학수학기초, 한국법률과 생활';
+  /* 표 형식(교과목별·분야별) 만족도: 행 = 보기, 열 = 5점 척도 + '해당 없음' */
+  const grid = (id, title, text, note, rows, na, x = {}) =>
+    ({ id, type: 'grid', title: L(title), text: L(text), note: L(note), options: opts(rows), cols: SAT.map((t) => ({ t: L(t) })), na: L(na), required: true, ...x });
+
+  const meta = {
+    kicker: L('경상북도 앵커 사업'),
+    title: L('MEGAversity 연합대학 참여 유학생 만족도 조사'),
+    org: L('조사기관 경운대학교 · 조사 수행기관 한국교육공학연구소'),
+    notice: L('통계법 제33조(비밀의 보호 등) — 통계작성과정에서 알려진 사항으로서 개인 또는 법인이나 단체의 비밀에 속하는 사항은 보호되어야 한다.'),
+    intro: L([
+      '안녕하십니까?',
+      "본 설문조사는 경상북도 앵커(지역성장 인재양성체계) 사업의 일환으로 추진되는 'MEGAversity 연합대학' 프로그램에 참여한 외국인 유학생 여러분의 교육만족도를 진단하고, 향후 유학생 맞춤형 교육과정 고도화 및 지역정주지원정책을 수립하기 위해 실시됩니다.",
+      '모든 응답은 익명으로 처리되며, 설문 결과는 프로그램 개선 및 유학생 취업·정착 지원 정책 수립을 위한 기초자료로만 활용됩니다. 여러분의 소중한 참여를 부탁드립니다.',
+      '## MEGAversity 연합대학사업 소개',
+      '### 1. MEGAversity 연합대학사업이란?',
+      "'MEGAversity 연합대학'은 경운대학교(주관대학), 국립금오공과대학교, 구미대학교 3개 대학이 대학 간 경계를 허물고, 교육자원과 캠퍼스 인프라를 공유·결합하여 운영하는 경북지역 기반 연합교육체계입니다. 외국인 유학생 여러분이 질 높은 교육을 받고, 졸업 후 경북 지역에 정착하여 활약하는 글로벌 인재로 성장하도록 돕는 것을 핵심목적으로 하고 있습니다.",
+      '### 2. 주요 교육체계(3대 핵심축)',
+      '- 공동교육과정(교과): 3개 대학 연합 교과목 운영(글로벌연합캠퍼스 기반 온·오프라인 병행 및 이동수업)',
+      '- 비교과프로그램: K-Culture 문화체험, 한국어 학습 지원, 지역산업체 현장견학, 취업·비자 특강, 3개 대학 연합학생 교류',
+      '- 한국어 및 경북학 교육: 한국어 어휘·실무능력 강화 및 경북지역 문화·산업이해를 통한 정주기반 마련',
+      '### 3. 사업의 최종목표',
+      '교육(Teaching) → 교류(Networking) → 지원(Support) → 정주(Settlement)의 선순환 체계를 구축하여, 유학생 여러분의 학업 성공을 도모하고 졸업 후 경북지역 내 우수기업 취업 및 안정적인 지역정착을 종합 지원합니다.',
+      '## Survey Guidelines',
+      '- 조사 대상: MEGAversity 연합대학(경운대학교, 국립금오공과대학교, 구미대학교) 참여 외국인 유학생',
+      '- 소요 시간: 약 10분 내외',
+      "※ 앵커(ANCHOR): 교육부가 2026년 4월 기존 '지역혁신중심 대학지원체계(RISE)'를 재구조화한 '지역성장 인재양성체계'의 명칭으로, 지방정부(경상북도)가 지역발전전략과 연계하여 대학을 직접 지원하는 사업. 지역 인재가 지역에서 배우고 일하며 정착하는 생태계 조성을 목표로 함"
+    ].join('\n')),
+    date: L('2026년 12월 경운대학교'),
+    thanks: L('소중한 의견 감사합니다.')
+  };
+
+  const items = [
+    sec('S1', 'I. 프로그램 인지도 및 프로그램 세부 만족도', 'Program Awareness & Program Details Satisfaction'),
+    scale('Q1', '', "귀하는 'MEGAversity 연합대학'에 대해 사전에 어느 정도로 알고 계셨습니까?",
+      ['매우 잘 알고 있었다', '어느 정도 알고 있었다', '이름 정도는 들어봤다 (보통)', '잘 몰랐다', '전혀 몰랐다 (이번에 처음 알게 됨)']),
+    pick('Q1-1', 'single', '정보 습득 경로', 'MEGAversity 연합대학에 대한 정보를 주로 어떤 경로를 통해 처음 접하셨습니까?', '1개 선택',
+      ['소속학과/대학홈페이지 및 공식 공지사항', '대학공식 SNS (인스타그램, 유튜브 등)', 'MEGAversity 연합대학 안내(단톡방 등)',
+       '소속 대학 국제처(유학생 담당 부서) 안내(단톡방 등)', '교수님 또는 친구·선후배 추천', '캠퍼스 내 포스터, 현수막, 리플렛', '기타*'], { sub: true }),
+    pick('SQ', 'multi', '참여 프로그램', '2026학년도에 귀하가 참여한 MEGAversity 연합대학 프로그램을 모두 선택해 주십시오.', '복수 응답 가능',
+      ['공동교육과정 수업(교과): ' + COURSES + ' 중 1과목 이상 수강',
+       '비교과 프로그램: 한국어 학습 지원(TOPIK 대비반, 합창반 등), 이룸 입학식·체육대회, 경북학 연계 지역탐방·한국문화 체험, Super Job Day·취업·진로 프로그램 등 1개 이상 참여']),
+    pick('Q1-2', 'single', '참여 결정 계기', 'MEGAversity 연합대학 비교과 프로그램에 참여하게 된 가장 결정적인 계기는 무엇입니까?', '1개 선택',
+      ['타 대학 학생들과의 교류 및 네트워크 형성', '새로운 학습·체험 경험 및 역량 개발', '한국어능력 향상 및 경북 지역문화 이해',
+       '장학금 및 프로그램 참여 혜택 지원', '교수님, 소속 대학 국제처 또는 친구·선후배의 권유', '기타*'], { sub: true, who: L(WHO2), ...SQ2 }),
+    scale('Q2', '', 'MEGAversity 연합대학 공동교육과정 수업 전반에 대해 얼마나 만족하십니까?', SAT,
+      { who: L(WHO1 + '\n※ MEGAversity 연합대학 공동교육과정 수업은 경운대, 국립금오공대, 구미대가 함께 운영하는 교과목으로 ' + COURSES + ' 등의 수업을 말합니다.'), ...SQ1 }),
+    grid('Q2-1', '교과목별 만족도', '귀하가 수강한 MEGAversity 연합대학 공동교육과정 교과목별로 만족도를 선택해 주십시오.', "수강하지 않은 과목은 '수강 안 함'에 표시",
+      ['[1학기] 대학한국어1', '[1학기] 경북학의이해1', '[1학기] 로컬이슈해결(PBL)', '[1학기] 디지털문해력', '[1학기] 인공지능(AI)기초', '[1학기] 정보능력',
+       '[1학기] 데이터비즈니스분석', '[2학기] 경북학2', '[2학기] 한국어와한국문화II', '[2학기] 글로벌경영', '[2학기] 대학수학기초', '[2학기] 한국법률과 생활', '기타 과목*'],
+      '수강 안 함', { sub: true, ...SQ1 }),
+    scale('Q2-2', '언어적 보조', '수업 진행 시 외국인 유학생을 위한 언어적 보조(쉬운 한국어 또는 영어 설명, 질의응답 대응 등)가 충분히 제공되었습니까?',
+      ['매우 충분', '충분', '보통', '부족', '매우 부족'], { sub: true, ...SQ1 }),
+    pick('Q2-3', 'multi', '우선 개선 요인', '공동교육과정 수업에서 향후 가장 우선적으로 개선되어야 할 부분은 무엇입니까?', '최대 2개 선택',
+      ['강의내용 및 난이도 조절(유학생 한국어 수준 고려)', '교재 및 수업 보조자료의 품질(다국어 번역 및 요약본 제공)', '교수자의 강의 전달력 및 외국인 학생과의 소통',
+       '성적평가 방식의 공정성 및 명확한 기준 안내', '!특별히 개선할 점 없음', '기타*'], { sub: true, max: 2, ...SQ1 }),
+    scale('Q3', '', "3개 대학 학생이 함께 참여하는 '교과(수업)' 프로그램 전반에 대한 귀하의 전반적인 만족도는 어떻습니까?", SAT, SQ1),
+    scale('Q3-1', '연합 운영 방식의 효과성', '타 대학 학생들과 함께 수업을 듣는 운영 방식(이동수업, 온·오프라인 병행 등)이 학습에 얼마나 효과적이었습니까?',
+      ['매우 효과적임', '효과적임', '보통', '별로 효과적이지 않음', '매우 효과적이지 않음'], { sub: true, ...SQ1 }),
+    pick('Q3-2', 'single', '수업 참여 애로사항', '공동교육과정 수업 참여 시 느꼈던 가장 큰 어려움은 무엇입니까?', '1개 선택',
+      ['대학 간 이동거리 및 셔틀버스 배차 시간 불편', '소속대학 정규수업/일정과 시간표 중복', '타 대학 학생들과의 팀 프로젝트/소통 부담',
+       '생각보다 높았던 수업 난이도 및 전공용어 이해 부담', '특별한 어려움 없음', '기타*'], { sub: true, ...SQ1 }),
+    scale('Q4', '', 'MEGAversity 연합대학 비교과 프로그램(3개 대학 공동 프로그램과 글로벌연합캠퍼스 운영 프로그램 모두 포함, 예: Super Job Day, 체육대회, 이룸 입학식, 경북학 연계 지역탐방·산업투어, SNS 자격증 프로그램 등) 전반에 대한 귀하의 전반적인 만족도는 어떻습니까?', SAT,
+      { who: L(WHO2), ...SQ2 }),
+    grid('Q4-1', '분야별 만족도', '귀하가 참여한 MEGAversity 연합대학 비교과 프로그램의 분야별 만족도를 선택해 주십시오.', "참여하지 않은 분야는 '참여 안 함'에 표시",
+      ['① 한국어·학습 지원 (온라인 사전교육, 기초한국어, TOPIK 대비반, 한국어 말하기 대회, 합창반 등)',
+       '② 대학생활 적응·공동체 (이룸 입학식, 체육대회, 플로깅데이 등)',
+       '③ 한국문화·경북학 체험 (한국문화 체험, 경북학 연계 지역탐방·산업투어, 글로벌 컬처 페스티벌, 쇼츠 컨테스트 등)',
+       '④ 전공·진로 역량 (Super Job Day, 외국인유학생 취업박람회, 진로교육·직무멘토링, SNS마케팅 자격증 등)'],
+      '참여 안 함', { sub: true, ...SQ2 }),
+    pick('Q4-2', 'single', '유익했던 프로그램 유형', '참여했던 비교과 활동 중 가장 유익했던 프로그램 유형은 무엇입니까?', '1개 선택',
+      ['한국어·학습 지원', '대학생활 적응·공동체', '한국문화·경북학 체험', '전공·진로 역량', '기타*'], { sub: true, ...SQ2 }),
+    pick('Q4-3', 'single', '운영 개선점', '비교과 프로그램의 만족도를 높이기 위해 가장 개선되어야 할 점은 무엇입니까?', '1개 선택',
+      ['행사 개최 장소의 접근성 향상', '주말/방학 등 참여 가능한 시간대 다양화', '모집 및 신청 공지 기간의 사전에 넉넉한 확보',
+       '모집인원 확대 및 더 많은 학생의 참여 기회 제공', '프로그램 내용의 체계화 및 질적 향상', '특별히 개선할 점 없음', '기타*'], { sub: true, ...SQ2 }),
+    scale('Q5', '', '공동교육과정 수업의 난이도와 내용은 귀하의 한국어(영어 트랙은 영어) 실력이나 전공 수준에 적절했습니까?',
+      ['매우 적절', '적절', '보통', '부적절', '매우 부적절'], { who: L(WHO1), ...SQ1 }),
+    scale('Q5-1', '한국어 이해 부담도', '수업 중 한국어 어휘나 전공 용어를 이해하는 데 어느 정도의 어려움을 겪으셨습니까?',
+      ['전혀 어렵지 않음', '별로 어렵지 않음', '보통', '약간 어려움', '매우 어려움'], { sub: true, note: L('한국어 트랙 수강생만 응답'), na: L('해당 없음(영어 트랙 수강생)'), ...SQ1 }),
+    pick('Q5-2', 'multi', '학습 지원 제도 수요', '수업 이해도를 높이기 위해 대학 측에서 우선적으로 제공해 주길 바라는 지원은 무엇입니까?', '최대 2개 선택',
+      ['강의핵심 요약본 및 다국어 자막/번역자료', '한국인 학생 1:1 멘토링/튜터링 연계 지원', '복습을 위한 강의녹화본(VOD) 재시청 서비스',
+       '주요 전공용어집/비즈니스 한국어 용어사전', '교수님과의 1:1 질의응답(오피스아워) 활성화', '!추가 지원이 필요 없음', '기타*'], { sub: true, max: 2, ...SQ1 }),
+    scale('Q6', '', '한국어 교육 및 경북학 프로그램이 향후 지역(경북) 취업 및 정주에 어느 정도로 도움이 된다고 생각하십니까?',
+      ['매우 도움이 된다', '도움이 되는 편이다', '보통이다', '별로 도움이 되지 않는다', '전혀 도움이 되지 않는다'],
+      { who: L('한국어 교육 또는 경북학 수업 참여자만 응답'), na: L('해당 없음(한국어 교육·경북학 수업 미참여)') }),
+    pick('Q6-1', 'single', '교육 내용의 실질적 유익성', '한국어 교육 및 경북학 프로그램 내용 중 본인의 경상북도 이해 및 생활·취업 준비에 가장 실질적으로 유익했던 부분은 무엇입니까?', '1개 선택',
+      ['실전 비즈니스 한국어 및 직무 관련 전문 어휘 학습', '경북 지역 역사·문화·생활 환경 및 거주 정보 이해', '경북 지역 주요 산업(IT, 공학, 보건 등) 및 기업 채용 정보 안내',
+       'TOPIK(한국어능력시험) 대비 및 언어 자격 취득 지원', '한국 사회 문화 적응 및 타 대학 학생과의 소통 역량 강화', '기타*', '해당 없음(한국어 교육·경북학 수업 미참여)'],
+      { sub: true, cond: { q: 'Q6', in: [1, 2, 3, 4, 5] } }),
+    pick('Q6-2', 'multi', '지역 정착 장벽 요인', '졸업 후 지역 내 정착을 결정할 때 가장 우려되거나 보완이 필요한 부분은 무엇입니까?', '최대 2개 선택',
+      ['지역 내 유학생 채용 기업 및 구인 정보 부족', '비자(E-7 취업비자, F-2-R 지역특화비자 등) 발급 및 체류자격 문제', '실전 비즈니스 한국어 및 직무역량 부족',
+       '지역정주 여건(주거환경, 대중교통, 편의시설 등)', '대도시(수도권) 선호 및 임금/복지 격차', '!특별히 우려되는 점 없음', '기타*'], { sub: true, max: 2, who: L('모든 응답자') }),
+
+    sec('S2', 'II. 프로그램 운영 만족도 및 개선 방향', 'Program Operation Satisfaction and Improvement Directions'),
+    scale('Q7', '', '다른 대학 학생들과의 교류 기회는 충분히 제공되었다고 생각하십니까?',
+      ['매우 충분했다', '충분했다', '보통이었다', '부족했다', '매우 부족했다']),
+    pick('Q7-1', 'single', '주요 교류 대상', '교류과정에서 주로 어떤 학생들과의 관계 형성이 가장 활발했습니까?', '1개 선택',
+      ['타 대학의 외국인 유학생', '소속 대학의 외국인 유학생', '한국인 학생(소속 대학·타 대학)', '모든 학생과 고르게 교류함', '교류기회가 적어 친밀도를 쌓지 못함', '기타*'], { sub: true }),
+    pick('Q7-2', 'single', '교류 어려움의 사유', '타 대학 학생들과의 교류활동 진행 시 느낀 가장 큰 어려움은 무엇이었습니까?', '1개 선택',
+      ['언어 및 소통의 장벽', '지속적으로 소통할 수 있는 모임 공간 및 시간 부족', '대학 간 이동거리 및 시간 조율의 부담', '문화적 차이 및 초반의 서먹함',
+       '특별한 어려움 없음', '기타*'], { sub: true }),
+    scale('Q8', '', '프로그램 참여 중 행정적 지원(안내, 시설 이용 등)은 어느 정도로 원활하게 이루어졌습니까?',
+      ['매우 원활했다', '원활했다', '보통이었다', '원활하지 않았다', '매우 원활하지 않았다']),
+    scale('Q8-1', '정보 전달의 신속·정확성', '프로그램 일정, 이동수단(셔틀버스 등), 준비사항에 대한 안내가 적시에 명확하게 전달되었습니까?',
+      ['매우 명확', '명확', '보통', '미흡', '매우 미흡'], { sub: true }),
+    pick('Q9', 'multi', '', 'MEGAversity 연합대학 참여 중 가장 만족스러웠던 점을 최대 2개까지 선택해 주십시오.', '최대 2개 선택',
+      ['다양한 대학의 학생들과 교류할 수 있었던 점', '새로운 캠퍼스(글로벌연합캠퍼스) 시설을 이용할 수 있었던 점', '공동교육과정 수업을 통해 새로운 학습 경험을 한 점',
+       '한국어 교육 및 경북학 프로그램이 도움이 된 점', '함께 참여하는 비교과 프로그램(문화체험, 특강 등)이 유익했던 점',
+       '상담·학사·생활 안내, 셔틀버스 운행 등 학생 지원을 받을 수 있었던 점', '기타*'], { max: 2 }),
+    scale('Q9-1', '추천 의향', '동료 유학생이나 후배들에게 MEGAversity 연합대학 프로그램 참여를 추천하시겠습니까?',
+      ['적극 추천', '추천하는 편', '보통', '별로 추천 안 함', '전혀 추천 안 함'], { sub: true }),
+    scale('Q9-2', '전반적 만족도', 'MEGAversity 연합대학 프로그램(공동교육과정 수업·비교과 프로그램 등) 참여 경험 전반에 대해 얼마나 만족하십니까?', SAT, { sub: true }),
+    pick('Q10', 'multi', '', '글로벌연합캠퍼스 등 관련 시설 이용이나 이동 과정에서 가장 우선적으로 개선되어야 할 점은 무엇입니까?', '최대 2개 선택',
+      ['대학 간 이동셔틀버스 운행 횟수 증편 및 배차시간 최적화', '글로벌연합캠퍼스 내 휴게·자습 공간(라운지 등) 확충', '강의실 내 Wi-Fi 및 IT/학습 기자재 환경 개선',
+       '시설 위치 및 이용수칙에 대한 사전 다국어 안내', '!특별히 불편한 점 없음', '기타*'], { max: 2 }),
+    pick('Q11', 'multi', '', '향후 MEGAversity 연합대학에서 가장 우선적으로 확대·강화되길 희망하는 프로그램은 무엇입니까?', '최대 2개 선택',
+      ['경북지역 기업 인턴십 및 현장실습 프로그램', 'TOPIK(한국어능력시험) 급수별 집중 대비반', 'K-Culture 심화체험 및 지역문화탐방',
+       '3개 대학 유학생-한국인학생 1:1 멘토링', '외국인 유학생 전용 취업박람회 및 비자상담회', '한국어 합창 등 동아리 활동을 통한 한국어 능력 향상 및 지역 문화교류', '기타*'], { max: 2 }),
+
+    sec('S3', 'III. 지역 정주 및 미래 계획', 'Regional Settlement & Future Plan'),
+    scale('Q12', '', '졸업 후 한국(특히 경북 지역)에 취업하고 정주(거주)할 의향이 어느 정도 있으십니까?',
+      ['적극적으로 희망한다 (의향 매우 높음)', '긍정적으로 고려 중이다', '잘 모르겠다 (고민 중)', '희망하지 않는다 (본국 또는 타 지역 이동 계획)', '전혀 희망하지 않는다 (의향 없음)']),
+    { id: 'Q12-1', type: 'longtext', title: L('희망 이유·직종'), text: L('희망하시는 경우, 그 이유나 희망 직종을 작성해 주십시오.'), required: false, sub: true,
+      cond: { q: 'Q12', in: [4, 5] } },
+    pick('Q13', 'single', '', '경북 지역 거주를 망설이는 가장 큰 이유는 무엇입니까?', '1개 선택',
+      ['일자리 정보 부족', '비자 문제 해결의 어려움', '한국어 소통의 어려움', '문화적 차이의 어려움', '대도시(서울 등) 선호', '기타*'],
+      { cond: { q: 'Q12', in: [1, 2, 3] } }),
+    { id: 'Q14', type: 'longtext', title: L(''), text: L('귀하가 우리나라(한국)에서 궁극적으로 이루고 싶은 목표는 무엇입니까?'),
+      note: L('예: 특정 분야 전문가 되기, 취업 후 영주권 취득, 창업, 한국 문화 체험 등 구체적인 목표를 작성해 주십시오.'), required: false },
+
+    sec('S4', 'IV. 응답자 정보', 'Demographic Information'),
+    pick('D1', 'single', '대학', '대학을 선택해 주십시오.', 'University', ['경운대학교', '국립금오공과대학교', '구미대학교']),
+    pick('D2', 'single', '학년', '학년을 선택해 주십시오.', 'Grade', ['1학년', '2학년', '3학년', '4학년', '대학원(석사·박사)']),
+    pick('D3-1', 'single', '전공', '학과·전공을 선택해 주십시오.', 'Major',
+      ['글로벌경영학과', '글로벌한국학과', '디지털콘텐츠학과', '바이오헬스케어학과', '케어서비스전공', '위 목록에 없는 학과·전공*'], { cond: { q: 'D1', in: [1] } }),
+    pick('D3-2', 'single', '전공', '학과·전공을 선택해 주십시오.', 'Major',
+      ['나노소재에너지융합전공', '메디컬IT융합전공', '스마트제조시스템전공', '글로벌경영전공', '위 목록에 없는 학과·전공*'], { cond: { q: 'D1', in: [2] } }),
+    pick('D3-3', 'single', '전공', '학과·전공을 선택해 주십시오.', 'Major',
+      ['반도체전자통신공학전공', '스마트건설기계전공', '기계자동차공학전공', '글로벌경영전공', '위 목록에 없는 학과·전공*'], { cond: { q: 'D1', in: [3] } }),
+    pick('D5', 'single', '수강 트랙', '수강 트랙을 선택해 주십시오.', 'Track', ['한국어 트랙', '영어 트랙']),
+    scale('D4', '한국어 구사능력', '본인의 한국어 구사능력은 어느 수준입니까?',
+      ['매우 능숙하게 구사함 / 최고 수준', '능숙하게 구사함 / 상급 수준', '보통 수준으로 구사함 / 중급 수준', '능숙하지 못하게 구사함 / 초급 수준', '전혀 구사하지 못함 / 기초 수준']),
+    pick('D0', 'single', '국적', '국적을 선택해 주십시오.', 'Nationality',
+      ['네팔', '우즈베키스탄', '몽골', '베트남', '캄보디아', '미얀마', '중국', '키르기스스탄', '아제르바이잔', '러시아', '필리핀', '기타*']),
+    pick('D6', 'single', '성별', '성별을 선택해 주십시오.', 'Gender', ['남', '여']),
+    { id: 'CONTACT', type: 'contact', title: L('한국 연락처 (선택)'),
+      text: L('추첨을 통해 기프티콘을 보내 드립니다. 적지 않아도 설문 참여에는 영향이 없습니다.'),
+      note: L('※ 연락처는 추첨을 통한 기프티콘 발송에만 사용되며, 발송 후 즉시 파기합니다. 수집 항목: 휴대전화 번호 · 수집 목적: 기프티콘 추첨 및 발송 · 동의를 거부할 수 있으며, 거부 시 추첨 대상에서만 제외됩니다.'),
+      required: false }
+  ];
+  /* 관리자 화면·통계용 약칭 */
+  const SHORT = {
+    Q1: '연합대학 사전 인지도', 'Q1-1': '정보 습득 경로', SQ: '참여 프로그램', 'Q1-2': '비교과 참여 계기', Q2: '공동교육과정 수업 만족도', 'Q2-1': '교과목별 만족도',
+    'Q2-2': '언어적 보조', 'Q2-3': '수업 우선 개선 요인', Q3: '교과 프로그램 만족도', 'Q3-1': '연합 운영 방식 효과성', 'Q3-2': '수업 참여 애로사항',
+    Q4: '비교과 프로그램 만족도', 'Q4-1': '비교과 분야별 만족도', 'Q4-2': '유익했던 비교과 유형', 'Q4-3': '비교과 운영 개선점',
+    Q5: '수업 난이도 적절성', 'Q5-1': '한국어 이해 용이성', 'Q5-2': '학습 지원 수요',
+    Q6: '정주 도움 정도', 'Q6-1': '한국어·경북학 유익 내용', 'Q6-2': '지역 정착 장벽', Q7: '교류 기회 충분성', 'Q7-1': '주요 교류 대상',
+    'Q7-2': '교류 어려움', Q8: '행정 지원 원활성', 'Q8-1': '안내 전달 명확성', Q9: '만족 요인', 'Q9-1': '추천 의향', 'Q9-2': '전반적 만족도', Q10: '시설·이동 개선점',
+    Q11: '확대·강화 희망 프로그램', Q12: '지역 정주 의향', 'Q12-1': '정주 희망 이유·직종', Q13: '정주 망설임 이유', Q14: '한국에서의 목표',
+    D1: '대학', D2: '학년', 'D3-1': '전공(경운대)', 'D3-2': '전공(금오공대)', 'D3-3': '전공(구미대)', D5: '수강 트랙', D4: '한국어 구사능력', D0: '국적', D6: '성별', CONTACT: '연락처(추첨)'
+  };
+  items.forEach((it) => { if (SHORT[it.id]) it.short = SHORT[it.id]; });
+  return { meta, items, version: '2026-12-06' };
+})();
+const shortLabel = (it) => it.short || tr(it.title, 'ko') || (tr(it.text, 'ko').slice(0, 24) + '…');
+
+/* ---------- 유틸 ---------- */
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function tr(obj, lang) { if (!obj) return ''; return (obj[lang] && String(obj[lang]).trim()) ? obj[lang] : (obj.ko || ''); }
+function hasLang(obj, lang) { return !!(obj && obj[lang] && String(obj[lang]).trim()); }
+const isQuestion = (it) => !['section', 'contact'].includes(it.type);
+const NA = 0; // '해당 없음'·'수강 안 함' 응답값 (평균 계산에서 제외)
+function optValue(item, idx) { return item.type === 'scale' ? item.options.length - idx : idx + 1; }
+function optIndex(item, v) { return item.type === 'scale' ? item.options.length - Number(v) : Number(v) - 1; }
+function optLabel(item, v, lang = 'ko') {
+  if (Number(v) === NA && item.na && (item.type === 'scale' || item.type === 'grid')) return tr(item.na, lang);
+  const o = (item.options || [])[optIndex(item, v)]; return o ? tr(o.t, lang) : String(v);
+}
+/* 표 형식 문항: 열 값(5..1)의 이름 */
+function colLabel(item, v, lang = 'ko') {
+  if (Number(v) === NA) return tr(item.na, lang);
+  const c = (item.cols || [])[(item.cols || []).length - Number(v)]; return c ? tr(c.t, lang) : String(v);
+}
+function isVisible(item, answers) {
+  if (!item.cond || !item.cond.q) return true;
+  const a = answers[item.cond.q];
+  if (a == null || a === '') return false;
+  const vals = Array.isArray(a) ? a : [a];
+  return vals.some((v) => item.cond.in.map(Number).includes(Number(v)));
+}
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function nowStr() {
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+/* 응답(객체) → 시트 한 행(평면 객체). 복수응답은 '1;3' 형태 */
+function flattenAnswers(survey, answers) {
+  const row = {};
+  for (const it of survey.items) {
+    if (!isQuestion(it)) continue;
+    const vis = isVisible(it, answers);
+    const a = vis ? answers[it.id] : undefined;
+    if (it.type === 'grid') {
+      (it.options || []).forEach((o, i) => { const v = a && a[i + 1]; row[it.id + '_' + (i + 1)] = v == null ? '' : v; });
+    } else row[it.id] = Array.isArray(a) ? a.join(';') : (a == null ? '' : a);
+    if ((it.options || []).some((o) => o.other)) row[it.id + '_기타'] = vis ? (answers[it.id + '_기타'] || '') : '';
+  }
+  return row;
+}
+/* 시트 한 행 → 응답 객체 */
+function parseRow(survey, obj) {
+  const ans = {};
+  for (const it of survey.items) {
+    if (!isQuestion(it)) continue;
+    if (it.type === 'grid') {
+      const g = {};
+      (it.options || []).forEach((o, i) => { const raw = obj[it.id + '_' + (i + 1)]; if (raw !== '' && raw != null) g[i + 1] = Number(raw); });
+      if (Object.keys(g).length) ans[it.id] = g;
+    } else {
+      const raw = obj[it.id];
+      if (raw === '' || raw == null) continue;
+      if (it.type === 'multi') ans[it.id] = String(raw).split(';').filter(Boolean).map(Number);
+      else if (it.type === 'scale' || it.type === 'single') ans[it.id] = Number(raw);
+      else ans[it.id] = String(raw);
+    }
+    if (obj[it.id + '_기타']) ans[it.id + '_기타'] = String(obj[it.id + '_기타']);
+  }
+  return ans;
+}
+
+/* ---------- 저장소: Apps Script API 또는 데모(localStorage) ---------- */
+const Store = (() => {
+  const mem = {};
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return k in mem ? mem[k] : d; } };
+  const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { mem[k] = v; } };
+  const del = (k) => { try { localStorage.removeItem(k); } catch (e) { delete mem[k]; } };
+  return { get, set, del };
+})();
+
+const GAS = typeof google !== 'undefined' && google.script && google.script.run; // Apps Script 웹앱에서 열린 경우
+const Api = {
+  demo: !CONFIG.API_URL && !GAS,
+  async request(action, data = {}) {
+    if (this.demo) return Demo[action](data);
+    if (GAS) return new Promise((res, rej) => google.script.run
+      .withSuccessHandler((r) => (r && r.ok ? res(r) : rej(new Error((r && r.error) || '요청 실패'))))
+      .withFailureHandler((e) => rej(e instanceof Error ? e : new Error(String(e))))
+      .api(Object.assign({ action }, data)));
+    const res = await fetch(CONFIG.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // 프리플라이트 회피
+      body: JSON.stringify({ action, ...data })
+    });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || '요청 실패');
+    return json;
+  }
+};
+
+const Demo = {
+  survey() { return Store.get('mv_survey', null) || clone(DEFAULT_SURVEY); },
+  settings() { return Object.assign({ open: true, reviewMode: false, activeLangs: ['ko', 'vi', 'zh', 'km', 'en'] }, Store.get('mv_settings', {})); },
+  getSurvey() { return { ok: true, survey: this.survey(), settings: this.settings() }; },
+  submit({ row, contact, lang, durationSec }) {
+    const list = Store.get('mv_responses', []);
+    const rid = 'R' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
+    list.push(Object.assign({ 응답ID: rid, 제출시각: nowStr(), 언어: lang, '소요시간(초)': durationSec }, row));
+    Store.set('mv_responses', list);
+    if (contact && contact.phone) {
+      const c = Store.get('mv_contacts', []); c.push({ 응답ID: rid, 제출시각: nowStr(), 연락처: contact.phone, 동의: 'Y' }); Store.set('mv_contacts', c);
+    }
+    return { ok: true, rid };
+  },
+  check(pw) { if (pw !== CONFIG.DEMO_PASSWORD) throw new Error('비밀번호가 올바르지 않습니다.'); },
+  login({ pw }) { return { ok: true, role: this.role(pw) }; },
+  role(pw) { if (pw === CONFIG.DEMO_PASSWORD) return 'admin'; if (pw === 'view') return 'viewer'; throw new Error('접속 코드가 올바르지 않습니다.'); },
+  getAll({ pw }) {
+    const role = this.role(pw), contacts = Store.get('mv_contacts', []);
+    return { ok: true, role, survey: this.survey(), settings: this.settings(), responses: Store.get('mv_responses', []), contacts: role === 'admin' ? contacts : [], contactCount: contacts.length };
+  },
+  saveSurvey({ pw, survey }) { this.check(pw); Store.set('mv_survey', survey); return { ok: true }; },
+  saveSettings({ pw, settings }) { this.check(pw); Store.set('mv_settings', settings); return { ok: true }; },
+  resetDemo({ pw }) { this.check(pw); ['mv_survey', 'mv_settings', 'mv_responses', 'mv_contacts'].forEach(Store.del); return { ok: true }; },
+  seedDemo({ pw, n = 60 }) {
+    this.check(pw);
+    const s = this.survey(), list = Store.get('mv_responses', []), contacts = Store.get('mv_contacts', []);
+    const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+    const bias = [5, 5, 4, 4, 4, 4, 3, 3, 2, 1];
+    for (let i = 0; i < n; i++) {
+      const ans = {};
+      for (const it of s.items) {
+        if (!isQuestion(it) || !isVisible(it, ans)) continue;
+        const k = (it.options || []).length;
+        if (it.type === 'scale') ans[it.id] = it.na && Math.random() < 0.15 ? NA : (it.id === 'Q5-1' ? rnd([2, 3, 3, 4, 2, 1, 3]) : rnd(bias));
+        else if (it.type === 'grid') {
+          const g = {}; it.options.forEach((o, r) => { if (!o.other) g[r + 1] = Math.random() < (k > 6 ? 0.75 : 0.3) ? NA : rnd(bias); }); ans[it.id] = g;
+        }
+        else if (it.type === 'single') { ans[it.id] = 1 + Math.floor(Math.random() * k); if (it.options[ans[it.id] - 1].other) ans[it.id] = 1; }
+        else if (it.type === 'multi') {
+          const pool = it.options.map((o, i) => i + 1).filter((v) => !it.options[v - 1].other && !it.options[v - 1].none);
+          const m = Math.min(it.max || pool.length, pool.length, 1 + Math.floor(Math.random() * 2));
+          ans[it.id] = pool.sort(() => Math.random() - 0.5).slice(0, m).sort((x, y) => x - y);
+        }
+        else if (Math.random() < 0.35) ans[it.id] = rnd(['한국 IT 기업에 취업해 경북에서 살고 싶습니다.', '한국어를 더 공부해서 통역사가 되고 싶습니다.', '졸업 후 본국에 돌아가 한국 기업과 무역을 하고 싶습니다.', '영주권을 받아 가족과 함께 살고 싶습니다.']);
+      }
+      const d = new Date(Date.now() - Math.random() * 9 * 864e5), p = (x) => String(x).padStart(2, '0');
+      const ts = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+      const rid = 'D' + (Date.now() + i).toString(36).toUpperCase();
+      const nat = ans['D0'];
+      list.push(Object.assign({ 응답ID: rid, 제출시각: ts, 언어: nat === 4 ? 'vi' : nat === 5 ? 'km' : nat === 7 ? 'zh' : rnd(['ko', 'en']), '소요시간(초)': 300 + Math.floor(Math.random() * 600) }, flattenAnswers(s, ans)));
+      if (Math.random() < 0.6) contacts.push({ 응답ID: rid, 제출시각: ts, 연락처: '010-' + (1000 + Math.floor(Math.random() * 8999)) + '-' + (1000 + Math.floor(Math.random() * 8999)), 동의: 'Y' });
+    }
+    list.sort((a, b) => a.제출시각.localeCompare(b.제출시각));
+    Store.set('mv_responses', list); Store.set('mv_contacts', contacts);
+    return { ok: true };
+  }
+};
+
+</script>
+<script>
+/* =========================================================================
+   MEGAversity 유학생 만족도 조사 — 다국어 번역 (베트남어 vi · 중국어 zh · 크메르어 km · 영어 en)
+   - 초벌 번역(2026-11-26, 최종본 반영 2026-12-06). 배포 전 원어민 검수 권장 — 특히 크메르어
+   - 형식: 한국어 원문 → { en, zh, vi, km } 사전. 여러 줄 문구(안내문 등)는 줄 단위로 번역
+   - 실제 운영 중 문구는 구글 시트 Questions 탭(언어별 열)에서 수정
+   ========================================================================= */
+Object.assign(UI, {
+  vi: { start:'Bắt đầu khảo sát', next:'Tiếp theo', prev:'Quay lại', submit:'Gửi câu trả lời', required:'Đây là câu hỏi bắt buộc.',
+        maxPick:'Có thể chọn tối đa {n} mục.', picked:'Đã chọn {n}', otherPh:'Vui lòng ghi cụ thể', textPh:'Hãy viết tự do',
+        step:'{a} / {b}', time:'Khoảng 10 phút', sending:'Đang gửi…', doneTitle:'Câu trả lời của bạn đã được gửi',
+        doneBody:'Xin chân thành cảm ơn ý kiến quý báu của bạn.', again:'Về trang đầu', closed:'Hiện không trong thời gian khảo sát.',
+        fail:'Gửi không thành công. Vui lòng thử lại sau.', restore:'Đã khôi phục câu trả lời đang làm dở.',
+        preview:'Chế độ xem trước — câu trả lời không được lưu.', agree:'Tôi đồng ý', disagree:'Tôi không đồng ý',
+        phonePh:'010-0000-0000', phoneBad:'Vui lòng kiểm tra định dạng số điện thoại.', consentNeed:'Vui lòng chọn đồng ý hoặc không.',
+        soon:'Đang chuẩn bị bản dịch', lang:'Ngôn ngữ', unanswered:'Còn câu hỏi chưa trả lời.' },
+  zh: { start:'开始答题', next:'下一步', prev:'上一步', submit:'提交', required:'此题为必答题。',
+        maxPick:'最多可选择 {n} 项。', picked:'已选 {n} 项', otherPh:'请具体填写', textPh:'请自由填写',
+        step:'{a} / {b}', time:'约需 10 分钟', sending:'提交中…', doneTitle:'您的回答已提交',
+        doneBody:'衷心感谢您的宝贵意见。', again:'返回首页', closed:'目前不在问卷作答期间。',
+        fail:'提交失败，请稍后再试。', restore:'已恢复您未完成的回答。',
+        preview:'预览模式——回答不会被保存。', agree:'同意', disagree:'不同意',
+        phonePh:'010-0000-0000', phoneBad:'请检查手机号码格式。', consentNeed:'请选择是否同意。',
+        soon:'翻译准备中', lang:'语言', unanswered:'还有未回答的问题。' },
+  km: { start:'ចាប់ផ្តើមការស្ទង់មតិ', next:'បន្ទាប់', prev:'ត្រឡប់ក្រោយ', submit:'បញ្ជូន', required:'សំណួរនេះត្រូវតែឆ្លើយ។',
+        maxPick:'អាចជ្រើសរើសបានច្រើនបំផុត {n}។', picked:'បានជ្រើសរើស {n}', otherPh:'សូមសរសេរឱ្យបានជាក់លាក់', textPh:'សូមសរសេរដោយសេរី',
+        step:'{a} / {b}', time:'ប្រហែល ១០ នាទី', sending:'កំពុងបញ្ជូន…', doneTitle:'ចម្លើយរបស់អ្នកត្រូវបានបញ្ជូនរួចរាល់',
+        doneBody:'សូមអរគុណយ៉ាងជ្រាលជ្រៅចំពោះមតិដ៏មានតម្លៃរបស់អ្នក។', again:'ត្រឡប់ទៅទំព័រដើម', closed:'បច្ចុប្បន្នមិនស្ថិតក្នុងរយៈពេលស្ទង់មតិទេ។',
+        fail:'ការបញ្ជូនបរាជ័យ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។', restore:'បានស្តារចម្លើយដែលអ្នកកំពុងបំពេញ។',
+        preview:'របៀបមើលជាមុន — ចម្លើយមិនត្រូវបានរក្សាទុកទេ។', agree:'ខ្ញុំយល់ព្រម', disagree:'ខ្ញុំមិនយល់ព្រម',
+        phonePh:'010-0000-0000', phoneBad:'សូមពិនិត្យទម្រង់លេខទូរស័ព្ទ។', consentNeed:'សូមជ្រើសរើសថាយល់ព្រម ឬមិនយល់ព្រម។',
+        soon:'កំពុងរៀបចំការបកប្រែ', lang:'ភាសា', unanswered:'មានសំណួរមិនទាន់ឆ្លើយ។' }
+});
+
+
+/* 설문 문구 번역 사전 (한국어 원문 → 언어별 번역) */
+const SURVEY_TR = {
+"경상북도 앵커 사업": {
+"en": "Gyeongsangbuk-do ANCHOR Project",
+"zh": "庆尚北道 ANCHOR 项目",
+"vi": "Dự án ANCHOR tỉnh Gyeongsangbuk",
+"km": "គម្រោង ANCHOR ខេត្ត Gyeongsangbuk"
+},
+"MEGAversity 연합대학 참여 유학생 만족도 조사": {
+"en": "MEGAversity Joint University International Student Satisfaction Survey",
+"zh": "MEGAversity 联合大学参与留学生满意度调查",
+"vi": "Khảo sát mức độ hài lòng của du học sinh tham gia Đại học Liên kết MEGAversity",
+"km": "ការស្ទង់មតិអំពីកម្រិតពេញចិត្តរបស់និស្សិតបរទេសដែលចូលរួមក្នុងសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity"
+},
+"조사기관 경운대학교 · 조사 수행기관 한국교육공학연구소": {
+"en": "Survey by Kyungwoon University · Conducted by the Korea Institute of Educational Technology",
+"zh": "调查机构：庆云大学 · 执行机构：韩国教育工学研究所",
+"vi": "Cơ quan khảo sát: Đại học Kyungwoon · Đơn vị thực hiện: Viện Nghiên cứu Công nghệ Giáo dục Hàn Quốc",
+"km": "ស្ថាប័នស្ទង់មតិ៖ សាកលវិទ្យាល័យ Kyungwoon · ស្ថាប័នអនុវត្ត៖ វិទ្យាស្ថានស្រាវជ្រាវបច្ចេកវិទ្យាអប់រំកូរ៉េ"
+},
+"통계법 제33조(비밀의 보호 등) — 통계작성과정에서 알려진 사항으로서 개인 또는 법인이나 단체의 비밀에 속하는 사항은 보호되어야 한다.": {
+"en": "Statistics Act, Article 33 (Protection of Confidentiality) — Any confidential information about individuals, corporations or organizations learned while compiling statistics must be protected.",
+"zh": "《统计法》第33条（保密）——在统计过程中获知的属于个人、法人或团体秘密的事项应受到保护。",
+"vi": "Luật Thống kê, Điều 33 (Bảo vệ bí mật) — Những thông tin thuộc bí mật của cá nhân, pháp nhân hoặc tổ chức được biết trong quá trình thống kê phải được bảo vệ.",
+"km": "ច្បាប់ស្ថិតិ មាត្រា ៣៣ (ការការពារការសម្ងាត់) — ព័ត៌មានដែលបានដឹងក្នុងដំណើរការធ្វើស្ថិតិ ហើយជាការសម្ងាត់របស់បុគ្គល នីតិបុគ្គល ឬអង្គភាព ត្រូវតែត្រូវបានការពារ។"
+},
+"안녕하십니까?": {
+"en": "Hello!",
+"zh": "您好！",
+"vi": "Xin chào các bạn!",
+"km": "សួស្តី!"
+},
+"본 설문조사는 경상북도 앵커(지역성장 인재양성체계) 사업의 일환으로 추진되는 'MEGAversity 연합대학' 프로그램에 참여한 외국인 유학생 여러분의 교육만족도를 진단하고, 향후 유학생 맞춤형 교육과정 고도화 및 지역정주지원정책을 수립하기 위해 실시됩니다.": {
+"en": "This survey is part of Gyeongsangbuk-do's ANCHOR (Regional Growth Talent Development System) project. It measures how satisfied international students are with the education they received in the 'MEGAversity Joint University' program, so that we can improve courses tailored to international students and build policies that help you settle in the region.",
+"zh": "本问卷调查是庆尚北道 ANCHOR（地区成长人才培养体系）项目的一部分，旨在了解参加“MEGAversity 联合大学”项目的外国留学生对教育的满意度，并为今后完善面向留学生的定制课程、制定地区定居支持政策提供依据。",
+"vi": "Khảo sát này là một phần của dự án ANCHOR (Hệ thống đào tạo nhân tài phát triển vùng) của tỉnh Gyeongsangbuk, nhằm đánh giá mức độ hài lòng về giáo dục của du học sinh nước ngoài tham gia chương trình 'Đại học Liên kết MEGAversity', từ đó nâng cao chương trình đào tạo dành riêng cho du học sinh và xây dựng chính sách hỗ trợ định cư tại địa phương.",
+"km": "ការស្ទង់មតិនេះជាផ្នែកមួយនៃគម្រោង ANCHOR (ប្រព័ន្ធបណ្តុះបណ្តាលធនធានមនុស្សសម្រាប់កំណើនតំបន់) របស់ខេត្ត Gyeongsangbuk ដើម្បីវាយតម្លៃការពេញចិត្តលើការអប់រំរបស់និស្សិតបរទេសដែលបានចូលរួមកម្មវិធី 'សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity' និងដើម្បីកែលម្អកម្មវិធីសិក្សាសម្រាប់និស្សិតបរទេស ព្រមទាំងរៀបចំគោលនយោបាយគាំទ្រការតាំងទីលំនៅក្នុងតំបន់។"
+},
+"모든 응답은 익명으로 처리되며, 설문 결과는 프로그램 개선 및 유학생 취업·정착 지원 정책 수립을 위한 기초자료로만 활용됩니다. 여러분의 소중한 참여를 부탁드립니다.": {
+"en": "All answers are anonymous. The results will be used only as basic data for improving the program and for policies that support international students in finding jobs and settling in the region. Thank you for taking part.",
+"zh": "所有回答均以匿名方式处理，调查结果仅作为改进项目以及制定留学生就业·定居支持政策的基础资料使用。恳请您积极参与。",
+"vi": "Mọi câu trả lời đều được xử lý ẩn danh. Kết quả khảo sát chỉ được dùng làm tài liệu cơ sở để cải thiện chương trình và xây dựng chính sách hỗ trợ du học sinh tìm việc làm, định cư. Rất mong bạn tham gia.",
+"km": "ចម្លើយទាំងអស់នឹងត្រូវរក្សាជាអនាមិក ហើយលទ្ធផលស្ទង់មតិនឹងប្រើតែជាទិន្នន័យមូលដ្ឋានសម្រាប់កែលម្អកម្មវិធី និងរៀបចំគោលនយោបាយគាំទ្រការងារ និងការតាំងទីលំនៅរបស់និស្សិតបរទេសប៉ុណ្ណោះ។ សូមអរគុណចំពោះការចូលរួមរបស់អ្នក។"
+},
+"## MEGAversity 연합대학사업 소개": {
+"en": "## About the MEGAversity Joint University Project",
+"zh": "## MEGAversity 联合大学项目介绍",
+"vi": "## Giới thiệu dự án Đại học Liên kết MEGAversity",
+"km": "## សេចក្តីណែនាំអំពីគម្រោងសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity"
+},
+"### 1. MEGAversity 연합대학사업이란?": {
+"en": "### 1. What is MEGAversity Joint University?",
+"zh": "### 1. 什么是 MEGAversity 联合大学项目？",
+"vi": "### 1. Dự án Đại học Liên kết MEGAversity là gì?",
+"km": "### ១. តើគម្រោងសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ជាអ្វី?"
+},
+"'MEGAversity 연합대학'은 경운대학교(주관대학), 국립금오공과대학교, 구미대학교 3개 대학이 대학 간 경계를 허물고, 교육자원과 캠퍼스 인프라를 공유·결합하여 운영하는 경북지역 기반 연합교육체계입니다. 외국인 유학생 여러분이 질 높은 교육을 받고, 졸업 후 경북 지역에 정착하여 활약하는 글로벌 인재로 성장하도록 돕는 것을 핵심목적으로 하고 있습니다.": {
+"en": "'MEGAversity Joint University' is a joint education system based in the Gyeongbuk region, run by three universities: Kyungwoon University (lead university), Kumoh National Institute of Technology and Gumi University. The three universities break down the walls between campuses and share their educational resources and facilities. Its core goal is to help international students like you receive high-quality education and grow into global talent who settle and thrive in Gyeongbuk after graduation.",
+"zh": "“MEGAversity 联合大学”是由庆云大学（主管大学）、国立金乌工科大学、龟尾大学 3 所大学打破校际界限，共享、整合教育资源和校园设施而运营的庆北地区联合教育体系。其核心目的是帮助外国留学生接受高质量的教育，并在毕业后成长为扎根庆北、大显身手的国际化人才。",
+"vi": "'Đại học Liên kết MEGAversity' là hệ thống giáo dục liên kết tại khu vực Gyeongbuk do 3 trường: Đại học Kyungwoon (trường chủ trì), Học viện Công nghệ Quốc gia Kumoh và Đại học Gumi cùng vận hành, xóa bỏ ranh giới giữa các trường, chia sẻ và kết hợp nguồn lực giáo dục cũng như cơ sở hạ tầng. Mục tiêu cốt lõi là giúp các bạn du học sinh nhận được nền giáo dục chất lượng cao và trưởng thành thành nhân tài toàn cầu, định cư và phát triển tại Gyeongbuk sau khi tốt nghiệp.",
+"km": "'សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity' គឺជាប្រព័ន្ធអប់រំសម្ព័ន្ធផ្អែកលើតំបន់ Gyeongbuk ដែលដំណើរការដោយសាកលវិទ្យាល័យ ៣ គឺ សាកលវិទ្យាល័យ Kyungwoon (សាកលវិទ្យាល័យដឹកនាំ) វិទ្យាស្ថានបច្ចេកវិទ្យាជាតិ Kumoh និងសាកលវិទ្យាល័យ Gumi ដោយលុបបំបាត់ព្រំដែនរវាងសាកលវិទ្យាល័យ និងចែករំលែកធនធានអប់រំ និងហេដ្ឋារចនាសម្ព័ន្ធបរិវេណសិក្សា។ គោលបំណងស្នូលគឺជួយនិស្សិតបរទេសឱ្យទទួលបានការអប់រំប្រកបដោយគុណភាព និងរីកចម្រើនជាធនធានមនុស្សសកលដែលតាំងទីលំនៅ និងបំពេញការងារនៅតំបន់ Gyeongbuk ក្រោយបញ្ចប់ការសិក្សា។"
+},
+"### 2. 주요 교육체계(3대 핵심축)": {
+"en": "### 2. Main Education Areas (3 Pillars)",
+"zh": "### 2. 主要教育体系（三大核心支柱）",
+"vi": "### 2. Hệ thống giáo dục chính (3 trụ cột)",
+"km": "### ២. ប្រព័ន្ធអប់រំសំខាន់ៗ (សសរស្តម្ភស្នូល ៣)"
+},
+"- 공동교육과정(교과): 3개 대학 연합 교과목 운영(글로벌연합캠퍼스 기반 온·오프라인 병행 및 이동수업)": {
+"en": "- Joint curriculum (credit courses): courses run jointly by the three universities (online and offline classes and on-the-move classes based on the Global Joint Campus)",
+"zh": "- 联合课程（学分课程）：3 所大学联合开设课程（以全球联合校区为基础，线上线下结合及流动授课）",
+"vi": "- Chương trình đào tạo chung (môn học tín chỉ): 3 trường cùng mở các môn học liên kết (kết hợp trực tuyến – trực tiếp và lớp học di động dựa trên Khuôn viên Liên kết Toàn cầu)",
+"km": "- កម្មវិធីសិក្សារួម (មុខវិជ្ជាក្រេឌីត)៖ មុខវិជ្ជាដែលសាកលវិទ្យាល័យទាំង ៣ រួមគ្នាបង្រៀន (រៀនទាំងតាមអនឡាញ និងផ្ទាល់ និងថ្នាក់ចល័តផ្អែកលើបរិវេណសិក្សាសម្ព័ន្ធសកល)"
+},
+"- 비교과프로그램: K-Culture 문화체험, 한국어 학습 지원, 지역산업체 현장견학, 취업·비자 특강, 3개 대학 연합학생 교류": {
+"en": "- Extracurricular programs: K-Culture experiences, Korean language learning support, field trips to local companies, special lectures on jobs and visas, exchanges among students of the three universities",
+"zh": "- 非学分项目：K-Culture 文化体验、韩国语学习支持、地区企业现场参观、就业·签证专题讲座、3 所大学学生联合交流",
+"vi": "- Chương trình ngoại khóa: trải nghiệm văn hóa K-Culture, hỗ trợ học tiếng Hàn, tham quan doanh nghiệp địa phương, chuyên đề việc làm – visa, giao lưu sinh viên 3 trường",
+"km": "- កម្មវិធីក្រៅកម្មវិធីសិក្សា៖ បទពិសោធន៍វប្បធម៌ K-Culture ការគាំទ្រការរៀនភាសាកូរ៉េ ទស្សនកិច្ចសហគ្រាសក្នុងតំបន់ បាឋកថាពិសេសអំពីការងារ និងទិដ្ឋាការ និងការផ្លាស់ប្តូររវាងនិស្សិតនៃសាកលវិទ្យាល័យទាំង ៣"
+},
+"- 한국어 및 경북학 교육: 한국어 어휘·실무능력 강화 및 경북지역 문화·산업이해를 통한 정주기반 마련": {
+"en": "- Korean language and Gyeongbuk Studies: building Korean vocabulary and practical skills, and understanding the culture and industries of Gyeongbuk as a foundation for settling in the region",
+"zh": "- 韩国语及庆北学教育：强化韩国语词汇·实务能力，通过了解庆北地区文化·产业奠定定居基础",
+"vi": "- Giáo dục tiếng Hàn và Gyeongbuk học: nâng cao từ vựng và năng lực thực hành tiếng Hàn, hiểu biết về văn hóa – công nghiệp vùng Gyeongbuk để tạo nền tảng định cư",
+"km": "- ការអប់រំភាសាកូរ៉េ និង Gyeongbuk សិក្សា៖ ពង្រឹងវាក្យសព្ទ និងសមត្ថភាពអនុវត្តភាសាកូរ៉េ និងយល់ដឹងពីវប្បធម៌ និងឧស្សាហកម្មតំបន់ Gyeongbuk ដើម្បីកសាងមូលដ្ឋានសម្រាប់ការតាំងទីលំនៅ"
+},
+"### 3. 사업의 최종목표": {
+"en": "### 3. Final Goal",
+"zh": "### 3. 项目最终目标",
+"vi": "### 3. Mục tiêu cuối cùng",
+"km": "### ៣. គោលដៅចុងក្រោយនៃគម្រោង"
+},
+"교육(Teaching) → 교류(Networking) → 지원(Support) → 정주(Settlement)의 선순환 체계를 구축하여, 유학생 여러분의 학업 성공을 도모하고 졸업 후 경북지역 내 우수기업 취업 및 안정적인 지역정착을 종합 지원합니다.": {
+"en": "We are building a positive cycle of Teaching → Networking → Support → Settlement. It helps you succeed in your studies and supports you in getting a job at a good company in Gyeongbuk and settling in the region after graduation.",
+"zh": "构建 教育（Teaching）→ 交流（Networking）→ 支援（Support）→ 定居（Settlement）的良性循环体系，助力各位留学生学业成功，并为毕业后在庆北地区优秀企业就业及稳定定居提供全方位支援。",
+"vi": "Xây dựng vòng tuần hoàn Giáo dục (Teaching) → Giao lưu (Networking) → Hỗ trợ (Support) → Định cư (Settlement), giúp các bạn thành công trong học tập và hỗ trợ toàn diện để các bạn tìm được việc làm tại các doanh nghiệp tốt ở Gyeongbuk và ổn định cuộc sống tại địa phương sau khi tốt nghiệp.",
+"km": "កសាងវដ្តវិជ្ជមាន ការអប់រំ (Teaching) → ការផ្លាស់ប្តូរ (Networking) → ការគាំទ្រ (Support) → ការតាំងទីលំនៅ (Settlement) ដើម្បីជួយឱ្យនិស្សិតទទួលបានជោគជ័យក្នុងការសិក្សា និងគាំទ្រយ៉ាងទូលំទូលាយឱ្យទទួលបានការងារនៅក្រុមហ៊ុនល្អៗក្នុងតំបន់ Gyeongbuk និងតាំងទីលំនៅប្រកបដោយស្ថិរភាពក្រោយបញ្ចប់ការសិក្សា។"
+},
+"## Survey Guidelines": {
+"en": "## Survey Guidelines",
+"zh": "## 调查说明",
+"vi": "## Hướng dẫn khảo sát",
+"km": "## ការណែនាំអំពីការស្ទង់មតិ"
+},
+"- 조사 대상: MEGAversity 연합대학(경운대학교, 국립금오공과대학교, 구미대학교) 참여 외국인 유학생": {
+"en": "- Participants: international students taking part in MEGAversity Joint University (Kyungwoon University, Kumoh National Institute of Technology, Gumi University)",
+"zh": "- 调查对象：参加 MEGAversity 联合大学（庆云大学、国立金乌工科大学、龟尾大学）的外国留学生",
+"vi": "- Đối tượng: du học sinh nước ngoài tham gia Đại học Liên kết MEGAversity (Đại học Kyungwoon, Học viện Công nghệ Quốc gia Kumoh, Đại học Gumi)",
+"km": "- អ្នកចូលរួម៖ និស្សិតបរទេសដែលចូលរួមសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity (សាកលវិទ្យាល័យ Kyungwoon វិទ្យាស្ថានបច្ចេកវិទ្យាជាតិ Kumoh សាកលវិទ្យាល័យ Gumi)"
+},
+"- 소요 시간: 약 10분 내외": {
+"en": "- Time required: about 10 minutes",
+"zh": "- 所需时间：约 10 分钟",
+"vi": "- Thời gian: khoảng 10 phút",
+"km": "- រយៈពេល៖ ប្រហែល ១០ នាទី"
+},
+"※ 앵커(ANCHOR): 교육부가 2026년 4월 기존 '지역혁신중심 대학지원체계(RISE)'를 재구조화한 '지역성장 인재양성체계'의 명칭으로, 지방정부(경상북도)가 지역발전전략과 연계하여 대학을 직접 지원하는 사업. 지역 인재가 지역에서 배우고 일하며 정착하는 생태계 조성을 목표로 함": {
+"en": "※ ANCHOR is the name of the 'Regional Growth Talent Development System', which the Ministry of Education created in April 2026 by restructuring the former 'Regional Innovation System & Education (RISE)'. Under it, the local government (Gyeongsangbuk-do) supports universities directly in line with its regional development strategy. Its goal is an ecosystem where local talent studies, works and settles in the region.",
+"zh": "※ ANCHOR：教育部于 2026 年 4 月将原“地区创新中心大学支持体系（RISE）”重组而成的“地区成长人才培养体系”的名称，由地方政府（庆尚北道）结合地区发展战略直接支持大学的项目，目标是营造地区人才在当地学习、工作并定居的生态环境。",
+"vi": "※ ANCHOR: tên gọi của 'Hệ thống đào tạo nhân tài phát triển vùng' do Bộ Giáo dục tái cấu trúc từ 'Hệ thống hỗ trợ đại học trọng tâm đổi mới vùng (RISE)' vào tháng 4/2026. Đây là dự án trong đó chính quyền địa phương (tỉnh Gyeongsangbuk) trực tiếp hỗ trợ các trường đại học gắn với chiến lược phát triển vùng, nhằm tạo hệ sinh thái để nhân tài địa phương học tập, làm việc và định cư tại địa phương.",
+"km": "※ ANCHOR៖ ជាឈ្មោះនៃ 'ប្រព័ន្ធបណ្តុះបណ្តាលធនធានមនុស្សសម្រាប់កំណើនតំបន់' ដែលក្រសួងអប់រំបានរៀបចំឡើងវិញពី 'ប្រព័ន្ធគាំទ្រសាកលវិទ្យាល័យផ្តោតលើនវានុវត្តន៍តំបន់ (RISE)' កាលពីខែមេសា ឆ្នាំ ២០២៦។ ក្នុងគម្រោងនេះ រដ្ឋាភិបាលមូលដ្ឋាន (ខេត្ត Gyeongsangbuk) គាំទ្រសាកលវិទ្យាល័យដោយផ្ទាល់ស្របតាមយុទ្ធសាស្ត្រអភិវឌ្ឍន៍តំបន់ ក្នុងគោលដៅបង្កើតប្រព័ន្ធអេកូដែលធនធានមនុស្សក្នុងតំបន់រៀន ធ្វើការ និងតាំងទីលំនៅក្នុងតំបន់។"
+},
+"2026년 12월 경운대학교": {
+"en": "December 2026 · Kyungwoon University",
+"zh": "2026年12月 · 庆云大学",
+"vi": "Tháng 12 năm 2026 · Đại học Kyungwoon",
+"km": "ខែធ្នូ ឆ្នាំ២០២៦ · សាកលវិទ្យាល័យ Kyungwoon"
+},
+"소중한 의견 감사합니다.": {
+"en": "Thank you for your valuable opinion.",
+"zh": "衷心感谢您的宝贵意见。",
+"vi": "Xin chân thành cảm ơn ý kiến quý báu của bạn.",
+"km": "សូមអរគុណយ៉ាងជ្រាលជ្រៅចំពោះមតិដ៏មានតម្លៃរបស់អ្នក។"
+},
+"I. 프로그램 인지도 및 프로그램 세부 만족도": {
+"en": "I. Program Awareness and Satisfaction with Program Details",
+"zh": "I. 项目认知度及项目细节满意度",
+"vi": "I. Mức độ nhận biết và mức độ hài lòng chi tiết về chương trình",
+"km": "I. កម្រិតនៃការស្គាល់ និងកម្រិតពេញចិត្តលម្អិតលើកម្មវិធី"
+},
+"Program Awareness & Program Details Satisfaction": {
+"en": "Program Awareness & Program Details Satisfaction",
+"zh": "Program Awareness & Program Details Satisfaction",
+"vi": "Program Awareness & Program Details Satisfaction",
+"km": "Program Awareness & Program Details Satisfaction"
+},
+"귀하는 'MEGAversity 연합대학'에 대해 사전에 어느 정도로 알고 계셨습니까?": {
+"en": "How much did you know about 'MEGAversity Joint University' before taking part?",
+"zh": "参加之前，您对“MEGAversity 联合大学”了解多少？",
+"vi": "Trước khi tham gia, bạn biết về 'Đại học Liên kết MEGAversity' ở mức độ nào?",
+"km": "មុនពេលចូលរួម តើអ្នកដឹងអំពី 'សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity' កម្រិតណា?"
+},
+"매우 잘 알고 있었다": {
+"en": "I knew it very well",
+"zh": "非常了解",
+"vi": "Biết rất rõ",
+"km": "ដឹងច្បាស់ណាស់"
+},
+"어느 정도 알고 있었다": {
+"en": "I knew it fairly well",
+"zh": "比较了解",
+"vi": "Biết khá rõ",
+"km": "ដឹងបានខ្លះ"
+},
+"이름 정도는 들어봤다 (보통)": {
+"en": "I had heard the name (neutral)",
+"zh": "听说过名字（一般）",
+"vi": "Đã nghe tên (bình thường)",
+"km": "ធ្លាប់ឮឈ្មោះ (មធ្យម)"
+},
+"잘 몰랐다": {
+"en": "I did not know much",
+"zh": "不太了解",
+"vi": "Không biết rõ",
+"km": "មិនសូវដឹង"
+},
+"전혀 몰랐다 (이번에 처음 알게 됨)": {
+"en": "I did not know it at all (first time hearing about it)",
+"zh": "完全不了解（这次才第一次知道）",
+"vi": "Hoàn toàn không biết (lần đầu biết đến)",
+"km": "មិនដឹងសោះ (ទើបដឹងលើកនេះ)"
+},
+"정보 습득 경로": {
+"en": "How you heard about it",
+"zh": "信息获取渠道",
+"vi": "Kênh tiếp nhận thông tin",
+"km": "ប្រភពព័ត៌មាន"
+},
+"MEGAversity 연합대학에 대한 정보를 주로 어떤 경로를 통해 처음 접하셨습니까?": {
+"en": "Through which channel did you first hear about MEGAversity Joint University?",
+"zh": "您最初主要是通过什么渠道了解到 MEGAversity 联合大学信息的？",
+"vi": "Bạn biết đến thông tin về Đại học Liên kết MEGAversity lần đầu tiên chủ yếu qua kênh nào?",
+"km": "តើអ្នកបានទទួលព័ត៌មានអំពីសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ជាលើកដំបូងតាមរយៈប្រភពណាជាចម្បង?"
+},
+"1개 선택": {
+"en": "Choose one",
+"zh": "单选",
+"vi": "Chọn 1",
+"km": "ជ្រើសរើស ១"
+},
+"소속학과/대학홈페이지 및 공식 공지사항": {
+"en": "Department/university website and official notices",
+"zh": "所属院系/大学官网及官方公告",
+"vi": "Trang web khoa/trường và thông báo chính thức",
+"km": "គេហទំព័រមហាវិទ្យាល័យ/សាកលវិទ្យាល័យ និងសេចក្តីជូនដំណឹងផ្លូវការ"
+},
+"대학공식 SNS (인스타그램, 유튜브 등)": {
+"en": "Official university social media (Instagram, YouTube, etc.)",
+"zh": "大学官方社交媒体（Instagram、YouTube 等）",
+"vi": "Mạng xã hội chính thức của trường (Instagram, YouTube…)",
+"km": "បណ្តាញសង្គមផ្លូវការរបស់សាកលវិទ្យាល័យ (Instagram, YouTube ។ល។)"
+},
+"MEGAversity 연합대학 안내(단톡방 등)": {
+"en": "Notices from MEGAversity Joint University (group chat, etc.)",
+"zh": "MEGAversity 联合大学的通知（群聊等）",
+"vi": "Thông báo của Đại học Liên kết MEGAversity (nhóm chat…)",
+"km": "សេចក្តីជូនដំណឹងពីសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity (ក្រុមជជែក ។ល។)"
+},
+"소속 대학 국제처(유학생 담당 부서) 안내(단톡방 등)": {
+"en": "Notices from my university's international office (the office for international students) (group chat, etc.)",
+"zh": "所属大学国际处（留学生负责部门）的通知（群聊等）",
+"vi": "Thông báo của phòng quốc tế trường tôi (bộ phận phụ trách du học sinh) (nhóm chat…)",
+"km": "សេចក្តីជូនដំណឹងពីការិយាល័យអន្តរជាតិនៃសាកលវិទ្យាល័យខ្លួន (ផ្នែកទទួលបន្ទុកនិស្សិតបរទេស) (ក្រុមជជែក ។ល។)"
+},
+"교수님 또는 친구·선후배 추천": {
+"en": "Recommendation from a professor, friends or senior/junior students",
+"zh": "教授或朋友、学长学姐/学弟学妹推荐",
+"vi": "Giáo sư hoặc bạn bè, anh chị khóa trên/khóa dưới giới thiệu",
+"km": "ការណែនាំពីសាស្ត្រាចារ្យ ឬមិត្តភក្តិ បងប្អូនជំនាន់មុន/ក្រោយ"
+},
+"캠퍼스 내 포스터, 현수막, 리플렛": {
+"en": "Posters, banners or leaflets on campus",
+"zh": "校园内海报、横幅、宣传单",
+"vi": "Áp phích, băng rôn, tờ rơi trong khuôn viên trường",
+"km": "ផ្ទាំងរូបភាព បដា ខិត្តប័ណ្ណក្នុងបរិវេណសាលា"
+},
+"기타": {
+"en": "Other",
+"zh": "其他",
+"vi": "Khác",
+"km": "ផ្សេងៗ"
+},
+"참여 프로그램": {
+"en": "Programs you joined",
+"zh": "参加的项目",
+"vi": "Chương trình đã tham gia",
+"km": "កម្មវិធីដែលបានចូលរួម"
+},
+"2026학년도에 귀하가 참여한 MEGAversity 연합대학 프로그램을 모두 선택해 주십시오.": {
+"en": "Please select all MEGAversity Joint University programs you took part in during the 2026 academic year.",
+"zh": "请选择您在 2026 学年参加的所有 MEGAversity 联合大学项目。",
+"vi": "Vui lòng chọn tất cả các chương trình của Đại học Liên kết MEGAversity mà bạn đã tham gia trong năm học 2026.",
+"km": "សូមជ្រើសរើសកម្មវិធីទាំងអស់របស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ដែលអ្នកបានចូលរួមក្នុងឆ្នាំសិក្សា ២០២៦។"
+},
+"복수 응답 가능": {
+"en": "Choose all that apply",
+"zh": "可多选",
+"vi": "Có thể chọn nhiều",
+"km": "អាចជ្រើសរើសបានច្រើន"
+},
+"공동교육과정 수업(교과): 대학한국어1, 경북학의이해1, 로컬이슈해결(PBL), 디지털문해력, 인공지능(AI)기초, 정보능력, 데이터비즈니스분석, 경북학2, 한국어와한국문화II, 글로벌경영, 대학수학기초, 한국법률과 생활 중 1과목 이상 수강": {
+"en": "Joint curriculum classes (credit courses): took at least one of University Korean 1, Understanding Gyeongbuk Studies 1, Local Issue Solving (PBL), Digital Literacy, Fundamentals of AI, Information Skills, Data Business Analysis, Gyeongbuk Studies 2, Korean Language and Culture II, Global Management, Basic College Mathematics, Korean Law and Daily Life",
+"zh": "联合课程（学分课程）：修读过 大学韩国语1、庆北学概论1、地区问题解决（PBL）、数字素养、人工智能（AI）基础、信息能力、数据商务分析、庆北学2、韩国语与韩国文化II、全球经营、大学数学基础、韩国法律与生活 中的 1 门以上",
+"vi": "Môn học chương trình đào tạo chung (tín chỉ): đã học ít nhất 1 môn trong số Tiếng Hàn Đại học 1, Tìm hiểu Gyeongbuk học 1, Giải quyết vấn đề địa phương (PBL), Năng lực số, Cơ sở Trí tuệ nhân tạo (AI), Năng lực thông tin, Phân tích dữ liệu kinh doanh, Gyeongbuk học 2, Tiếng Hàn và Văn hóa Hàn Quốc II, Quản trị toàn cầu, Toán đại cương cơ bản, Pháp luật Hàn Quốc và đời sống",
+"km": "មុខវិជ្ជាកម្មវិធីសិក្សារួម (ក្រេឌីត)៖ បានរៀនយ៉ាងហោចណាស់ ១ មុខវិជ្ជាក្នុងចំណោម ភាសាកូរ៉េសាកលវិទ្យាល័យ ១, ការយល់ដឹងអំពី Gyeongbuk សិក្សា ១, ការដោះស្រាយបញ្ហាក្នុងតំបន់ (PBL), អក្ខរកម្មឌីជីថល, មូលដ្ឋានបញ្ញាសិប្បនិម្មិត (AI), សមត្ថភាពព័ត៌មាន, ការវិភាគទិន្នន័យអាជីវកម្ម, Gyeongbuk សិក្សា ២, ភាសាកូរ៉េ និងវប្បធម៌កូរ៉េ II, ការគ្រប់គ្រងសកល, គណិតវិទ្យាមូលដ្ឋានសាកលវិទ្យាល័យ, ច្បាប់កូរ៉េ និងជីវិតប្រចាំថ្ងៃ"
+},
+"비교과 프로그램: 한국어 학습 지원(TOPIK 대비반, 합창반 등), 이룸 입학식·체육대회, 경북학 연계 지역탐방·한국문화 체험, Super Job Day·취업·진로 프로그램 등 1개 이상 참여": {
+"en": "Extracurricular programs: joined at least one, such as Korean learning support (TOPIK prep class, choir class, etc.), the Irum entrance ceremony or sports day, Gyeongbuk Studies local tours or Korean culture experiences, Super Job Day or job and career programs",
+"zh": "非学分项目：参加过韩国语学习支持（TOPIK 备考班、合唱班等）、Irum 入学典礼·运动会、庆北学联动地区探访·韩国文化体验、Super Job Day·就业·职业规划项目等其中 1 项以上",
+"vi": "Chương trình ngoại khóa: đã tham gia ít nhất 1 hoạt động như hỗ trợ học tiếng Hàn (lớp luyện TOPIK, lớp hợp xướng…), lễ nhập học Irum – hội thao, tham quan địa phương gắn với Gyeongbuk học – trải nghiệm văn hóa Hàn Quốc, Super Job Day – chương trình việc làm, định hướng nghề nghiệp",
+"km": "កម្មវិធីក្រៅកម្មវិធីសិក្សា៖ បានចូលរួមយ៉ាងហោចណាស់ ១ ដូចជា ការគាំទ្រការរៀនភាសាកូរ៉េ (ថ្នាក់ត្រៀម TOPIK ថ្នាក់ចម្រៀងក្រុម ។ល។) ពិធីចូលរៀន Irum និងទិវាកីឡា ដំណើរកម្សាន្តក្នុងតំបន់ភ្ជាប់នឹង Gyeongbuk សិក្សា និងបទពិសោធន៍វប្បធម៌កូរ៉េ Super Job Day និងកម្មវិធីការងារ និងអាជីព"
+},
+"참여 결정 계기": {
+"en": "Reason for joining",
+"zh": "参加动机",
+"vi": "Động lực tham gia",
+"km": "មូលហេតុចូលរួម"
+},
+"MEGAversity 연합대학 비교과 프로그램에 참여하게 된 가장 결정적인 계기는 무엇입니까?": {
+"en": "What was the main reason you decided to join the MEGAversity Joint University extracurricular programs?",
+"zh": "您参加 MEGAversity 联合大学非学分项目的最主要契机是什么？",
+"vi": "Lý do quyết định nhất khiến bạn tham gia các chương trình ngoại khóa của Đại học Liên kết MEGAversity là gì?",
+"km": "តើអ្វីជាហេតុផលសំខាន់បំផុតដែលធ្វើឱ្យអ្នកចូលរួមកម្មវិធីក្រៅកម្មវិធីសិក្សារបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity?"
+},
+"비교과 프로그램 참여자만 응답": {
+"en": "Only for students who joined the extracurricular programs",
+"zh": "仅限参加过非学分项目的同学作答",
+"vi": "Chỉ dành cho sinh viên đã tham gia chương trình ngoại khóa",
+"km": "សម្រាប់តែនិស្សិតដែលបានចូលរួមកម្មវិធីក្រៅកម្មវិធីសិក្សា"
+},
+"타 대학 학생들과의 교류 및 네트워크 형성": {
+"en": "Meeting and networking with students from other universities",
+"zh": "与其他大学学生交流并建立人际网络",
+"vi": "Giao lưu và xây dựng mạng lưới với sinh viên các trường khác",
+"km": "ការផ្លាស់ប្តូរ និងបង្កើតបណ្តាញទំនាក់ទំនងជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេង"
+},
+"새로운 학습·체험 경험 및 역량 개발": {
+"en": "New learning and hands-on experiences, and developing my skills",
+"zh": "新的学习·体验经历及能力提升",
+"vi": "Trải nghiệm học tập – thực tế mới và phát triển năng lực",
+"km": "បទពិសោធន៍សិក្សា និងបទពិសោធន៍ជាក់ស្តែងថ្មី និងការអភិវឌ្ឍសមត្ថភាព"
+},
+"한국어능력 향상 및 경북 지역문화 이해": {
+"en": "Improving my Korean and understanding the culture of Gyeongbuk",
+"zh": "提高韩国语能力及了解庆北地区文化",
+"vi": "Nâng cao năng lực tiếng Hàn và hiểu văn hóa vùng Gyeongbuk",
+"km": "ការលើកកម្ពស់ភាសាកូរ៉េ និងការយល់ដឹងពីវប្បធម៌តំបន់ Gyeongbuk"
+},
+"장학금 및 프로그램 참여 혜택 지원": {
+"en": "Scholarships and other benefits for participants",
+"zh": "奖学金及参与项目的优惠支持",
+"vi": "Học bổng và các quyền lợi khi tham gia chương trình",
+"km": "អាហារូបករណ៍ និងអត្ថប្រយោជន៍នៃការចូលរួមកម្មវិធី"
+},
+"교수님, 소속 대학 국제처 또는 친구·선후배의 권유": {
+"en": "Encouraged by a professor, my university's international office, or friends or senior/junior students",
+"zh": "教授、所属大学国际处或朋友、学长学姐/学弟学妹的推荐",
+"vi": "Được giáo sư, phòng quốc tế của trường hoặc bạn bè, anh chị khóa trên/khóa dưới khuyến khích",
+"km": "ការលើកទឹកចិត្តពីសាស្ត្រាចារ្យ ការិយាល័យអន្តរជាតិនៃសាកលវិទ្យាល័យខ្លួន ឬមិត្តភក្តិ បងប្អូនជំនាន់មុន/ក្រោយ"
+},
+"MEGAversity 연합대학 공동교육과정 수업 전반에 대해 얼마나 만족하십니까?": {
+"en": "Overall, how satisfied are you with the MEGAversity Joint University joint curriculum classes?",
+"zh": "您对 MEGAversity 联合大学联合课程授课的总体满意度如何？",
+"vi": "Nhìn chung, bạn hài lòng như thế nào với các môn học của chương trình đào tạo chung thuộc Đại học Liên kết MEGAversity?",
+"km": "ជារួម តើអ្នកពេញចិត្តកម្រិតណាចំពោះការបង្រៀននៃកម្មវិធីសិក្សារួមរបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity?"
+},
+"공동교육과정 수업 참여자만 응답": {
+"en": "Only for students who took joint curriculum classes",
+"zh": "仅限修读过联合课程的同学作答",
+"vi": "Chỉ dành cho sinh viên đã học các môn của chương trình đào tạo chung",
+"km": "សម្រាប់តែនិស្សិតដែលបានរៀនមុខវិជ្ជានៃកម្មវិធីសិក្សារួម"
+},
+"※ MEGAversity 연합대학 공동교육과정 수업은 경운대, 국립금오공대, 구미대가 함께 운영하는 교과목으로 대학한국어1, 경북학의이해1, 로컬이슈해결(PBL), 디지털문해력, 인공지능(AI)기초, 정보능력, 데이터비즈니스분석, 경북학2, 한국어와한국문화II, 글로벌경영, 대학수학기초, 한국법률과 생활 등의 수업을 말합니다.": {
+"en": "※ MEGAversity Joint University joint curriculum classes are courses run together by Kyungwoon University, Kumoh National Institute of Technology and Gumi University, such as University Korean 1, Understanding Gyeongbuk Studies 1, Local Issue Solving (PBL), Digital Literacy, Fundamentals of AI, Information Skills, Data Business Analysis, Gyeongbuk Studies 2, Korean Language and Culture II, Global Management, Basic College Mathematics, Korean Law and Daily Life.",
+"zh": "※ MEGAversity 联合大学联合课程是指由庆云大学、国立金乌工科大学、龟尾大学共同开设的课程，如 大学韩国语1、庆北学概论1、地区问题解决（PBL）、数字素养、人工智能（AI）基础、信息能力、数据商务分析、庆北学2、韩国语与韩国文化II、全球经营、大学数学基础、韩国法律与生活 等。",
+"vi": "※ Các môn học của chương trình đào tạo chung thuộc Đại học Liên kết MEGAversity là các môn do Đại học Kyungwoon, Học viện Công nghệ Quốc gia Kumoh và Đại học Gumi cùng giảng dạy, như Tiếng Hàn Đại học 1, Tìm hiểu Gyeongbuk học 1, Giải quyết vấn đề địa phương (PBL), Năng lực số, Cơ sở Trí tuệ nhân tạo (AI), Năng lực thông tin, Phân tích dữ liệu kinh doanh, Gyeongbuk học 2, Tiếng Hàn và Văn hóa Hàn Quốc II, Quản trị toàn cầu, Toán đại cương cơ bản, Pháp luật Hàn Quốc và đời sống…",
+"km": "※ មុខវិជ្ជាកម្មវិធីសិក្សារួមរបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity គឺជាមុខវិជ្ជាដែលសាកលវិទ្យាល័យ Kyungwoon វិទ្យាស្ថានបច្ចេកវិទ្យាជាតិ Kumoh និងសាកលវិទ្យាល័យ Gumi រួមគ្នាបង្រៀន ដូចជា ភាសាកូរ៉េសាកលវិទ្យាល័យ ១, ការយល់ដឹងអំពី Gyeongbuk សិក្សា ១, ការដោះស្រាយបញ្ហាក្នុងតំបន់ (PBL), អក្ខរកម្មឌីជីថល, មូលដ្ឋានបញ្ញាសិប្បនិម្មិត (AI), សមត្ថភាពព័ត៌មាន, ការវិភាគទិន្នន័យអាជីវកម្ម, Gyeongbuk សិក្សា ២, ភាសាកូរ៉េ និងវប្បធម៌កូរ៉េ II, ការគ្រប់គ្រងសកល, គណិតវិទ្យាមូលដ្ឋានសាកលវិទ្យាល័យ, ច្បាប់កូរ៉េ និងជីវិតប្រចាំថ្ងៃ ។ល។"
+},
+"매우 만족": {
+"en": "Very satisfied",
+"zh": "非常满意",
+"vi": "Rất hài lòng",
+"km": "ពេញចិត្តខ្លាំង"
+},
+"만족": {
+"en": "Satisfied",
+"zh": "满意",
+"vi": "Hài lòng",
+"km": "ពេញចិត្ត"
+},
+"보통": {
+"en": "Neutral",
+"zh": "一般",
+"vi": "Bình thường",
+"km": "មធ្យម"
+},
+"불만족": {
+"en": "Dissatisfied",
+"zh": "不满意",
+"vi": "Không hài lòng",
+"km": "មិនពេញចិត្ត"
+},
+"매우 불만족": {
+"en": "Very dissatisfied",
+"zh": "非常不满意",
+"vi": "Rất không hài lòng",
+"km": "មិនពេញចិត្តខ្លាំង"
+},
+"교과목별 만족도": {
+"en": "Satisfaction by course",
+"zh": "各课程满意度",
+"vi": "Mức độ hài lòng theo từng môn học",
+"km": "ការពេញចិត្តតាមមុខវិជ្ជា"
+},
+"귀하가 수강한 MEGAversity 연합대학 공동교육과정 교과목별로 만족도를 선택해 주십시오.": {
+"en": "For each MEGAversity Joint University joint curriculum course you took, please rate your satisfaction.",
+"zh": "请针对您修读的每门 MEGAversity 联合大学联合课程选择满意度。",
+"vi": "Vui lòng chọn mức độ hài lòng cho từng môn học của chương trình đào tạo chung thuộc Đại học Liên kết MEGAversity mà bạn đã học.",
+"km": "សូមជ្រើសរើសកម្រិតពេញចិត្តសម្រាប់មុខវិជ្ជានីមួយៗនៃកម្មវិធីសិក្សារួមរបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ដែលអ្នកបានរៀន។"
+},
+"수강하지 않은 과목은 '수강 안 함'에 표시": {
+"en": "Mark courses you did not take as 'Did not take'",
+"zh": "未修读的课程请选“未修读”",
+"vi": "Môn không học hãy chọn 'Không học'",
+"km": "មុខវិជ្ជាដែលមិនបានរៀន សូមជ្រើសរើស 'មិនបានរៀន'"
+},
+"수강 안 함": {
+"en": "Did not take",
+"zh": "未修读",
+"vi": "Không học",
+"km": "មិនបានរៀន"
+},
+"[1학기] 대학한국어1": {
+"en": "[Semester 1] University Korean 1 (대학한국어1)",
+"zh": "[第1学期] 大学韩国语1 (대학한국어1)",
+"vi": "[Học kỳ 1] Tiếng Hàn Đại học 1 (대학한국어1)",
+"km": "[ឆមាសទី ១] ភាសាកូរ៉េសាកលវិទ្យាល័យ ១ (대학한국어1)"
+},
+"[1학기] 경북학의이해1": {
+"en": "[Semester 1] Understanding Gyeongbuk Studies 1 (경북학의이해1)",
+"zh": "[第1学期] 庆北学概论1 (경북학의이해1)",
+"vi": "[Học kỳ 1] Tìm hiểu Gyeongbuk học 1 (경북학의이해1)",
+"km": "[ឆមាសទី ១] ការយល់ដឹងអំពី Gyeongbuk សិក្សា ១ (경북학의이해1)"
+},
+"[1학기] 로컬이슈해결(PBL)": {
+"en": "[Semester 1] Local Issue Solving (PBL) (로컬이슈해결(PBL))",
+"zh": "[第1学期] 地区问题解决（PBL） (로컬이슈해결(PBL))",
+"vi": "[Học kỳ 1] Giải quyết vấn đề địa phương (PBL) (로컬이슈해결(PBL))",
+"km": "[ឆមាសទី ១] ការដោះស្រាយបញ្ហាក្នុងតំបន់ (PBL) (로컬이슈해결(PBL))"
+},
+"[1학기] 디지털문해력": {
+"en": "[Semester 1] Digital Literacy (디지털문해력)",
+"zh": "[第1学期] 数字素养 (디지털문해력)",
+"vi": "[Học kỳ 1] Năng lực số (디지털문해력)",
+"km": "[ឆមាសទី ១] អក្ខរកម្មឌីជីថល (디지털문해력)"
+},
+"[1학기] 인공지능(AI)기초": {
+"en": "[Semester 1] Fundamentals of AI (인공지능(AI)기초)",
+"zh": "[第1学期] 人工智能（AI）基础 (인공지능(AI)기초)",
+"vi": "[Học kỳ 1] Cơ sở Trí tuệ nhân tạo (AI) (인공지능(AI)기초)",
+"km": "[ឆមាសទី ១] មូលដ្ឋានបញ្ញាសិប្បនិម្មិត (AI) (인공지능(AI)기초)"
+},
+"[1학기] 정보능력": {
+"en": "[Semester 1] Information Skills (정보능력)",
+"zh": "[第1学期] 信息能力 (정보능력)",
+"vi": "[Học kỳ 1] Năng lực thông tin (정보능력)",
+"km": "[ឆមាសទី ១] សមត្ថភាពព័ត៌មាន (정보능력)"
+},
+"[1학기] 데이터비즈니스분석": {
+"en": "[Semester 1] Data Business Analysis (데이터비즈니스분석)",
+"zh": "[第1学期] 数据商务分析 (데이터비즈니스분석)",
+"vi": "[Học kỳ 1] Phân tích dữ liệu kinh doanh (데이터비즈니스분석)",
+"km": "[ឆមាសទី ១] ការវិភាគទិន្នន័យអាជីវកម្ម (데이터비즈니스분석)"
+},
+"[2학기] 경북학2": {
+"en": "[Semester 2] Gyeongbuk Studies 2 (경북학2)",
+"zh": "[第2学期] 庆北学2 (경북학2)",
+"vi": "[Học kỳ 2] Gyeongbuk học 2 (경북학2)",
+"km": "[ឆមាសទី ២] Gyeongbuk សិក្សា ២ (경북학2)"
+},
+"[2학기] 한국어와한국문화II": {
+"en": "[Semester 2] Korean Language and Culture II (한국어와한국문화II)",
+"zh": "[第2学期] 韩国语与韩国文化II (한국어와한국문화II)",
+"vi": "[Học kỳ 2] Tiếng Hàn và Văn hóa Hàn Quốc II (한국어와한국문화II)",
+"km": "[ឆមាសទី ២] ភាសាកូរ៉េ និងវប្បធម៌កូរ៉េ II (한국어와한국문화II)"
+},
+"[2학기] 글로벌경영": {
+"en": "[Semester 2] Global Management (글로벌경영)",
+"zh": "[第2学期] 全球经营 (글로벌경영)",
+"vi": "[Học kỳ 2] Quản trị toàn cầu (글로벌경영)",
+"km": "[ឆមាសទី ២] ការគ្រប់គ្រងសកល (글로벌경영)"
+},
+"[2학기] 대학수학기초": {
+"en": "[Semester 2] Basic College Mathematics (대학수학기초)",
+"zh": "[第2学期] 大学数学基础 (대학수학기초)",
+"vi": "[Học kỳ 2] Toán đại cương cơ bản (대학수학기초)",
+"km": "[ឆមាសទី ២] គណិតវិទ្យាមូលដ្ឋានសាកលវិទ្យាល័យ (대학수학기초)"
+},
+"[2학기] 한국법률과 생활": {
+"en": "[Semester 2] Korean Law and Daily Life (한국법률과 생활)",
+"zh": "[第2学期] 韩国法律与生活 (한국법률과 생활)",
+"vi": "[Học kỳ 2] Pháp luật Hàn Quốc và đời sống (한국법률과 생활)",
+"km": "[ឆមាសទី ២] ច្បាប់កូរ៉េ និងជីវិតប្រចាំថ្ងៃ (한국법률과 생활)"
+},
+"기타 과목": {
+"en": "Other course",
+"zh": "其他课程",
+"vi": "Môn khác",
+"km": "មុខវិជ្ជាផ្សេងៗ"
+},
+"언어적 보조": {
+"en": "Language support",
+"zh": "语言辅助",
+"vi": "Hỗ trợ ngôn ngữ",
+"km": "ការគាំទ្រផ្នែកភាសា"
+},
+"수업 진행 시 외국인 유학생을 위한 언어적 보조(쉬운 한국어 또는 영어 설명, 질의응답 대응 등)가 충분히 제공되었습니까?": {
+"en": "In class, was enough language support given to international students (explanations in easy Korean or English, answering questions, etc.)?",
+"zh": "授课时，是否为外国留学生提供了充分的语言辅助（用简单韩国语或英语讲解、答疑等）？",
+"vi": "Trong giờ học, sinh viên quốc tế có được hỗ trợ ngôn ngữ đầy đủ không (giải thích bằng tiếng Hàn dễ hiểu hoặc tiếng Anh, giải đáp thắc mắc…)?",
+"km": "ក្នុងម៉ោងសិក្សា តើនិស្សិតបរទេសទទួលបានការគាំទ្រផ្នែកភាសាគ្រប់គ្រាន់ដែរឬទេ (ការពន្យល់ជាភាសាកូរ៉េងាយៗ ឬភាសាអង់គ្លេស ការឆ្លើយសំណួរ ។ល។)?"
+},
+"매우 충분": {
+"en": "More than enough",
+"zh": "非常充分",
+"vi": "Rất đầy đủ",
+"km": "គ្រប់គ្រាន់ខ្លាំង"
+},
+"충분": {
+"en": "Enough",
+"zh": "充分",
+"vi": "Đầy đủ",
+"km": "គ្រប់គ្រាន់"
+},
+"부족": {
+"en": "Not enough",
+"zh": "不足",
+"vi": "Thiếu",
+"km": "មិនគ្រប់គ្រាន់"
+},
+"매우 부족": {
+"en": "Far from enough",
+"zh": "非常不足",
+"vi": "Rất thiếu",
+"km": "មិនគ្រប់គ្រាន់ខ្លាំង"
+},
+"우선 개선 요인": {
+"en": "What to improve first",
+"zh": "优先改进因素",
+"vi": "Yếu tố cần cải thiện ưu tiên",
+"km": "កត្តាដែលត្រូវកែលម្អជាអាទិភាព"
+},
+"공동교육과정 수업에서 향후 가장 우선적으로 개선되어야 할 부분은 무엇입니까?": {
+"en": "In the joint curriculum classes, what should be improved first?",
+"zh": "联合课程授课中，今后最需要优先改进的部分是什么？",
+"vi": "Trong các môn học của chương trình đào tạo chung, điều gì cần được cải thiện ưu tiên nhất trong thời gian tới?",
+"km": "ក្នុងការបង្រៀននៃកម្មវិធីសិក្សារួម តើផ្នែកណាដែលត្រូវកែលម្អជាអាទិភាពបំផុតនាពេលខាងមុខ?"
+},
+"최대 2개 선택": {
+"en": "Choose up to 2",
+"zh": "最多选 2 项",
+"vi": "Chọn tối đa 2",
+"km": "ជ្រើសរើសបានច្រើនបំផុត ២"
+},
+"강의내용 및 난이도 조절(유학생 한국어 수준 고려)": {
+"en": "Adjusting lecture content and difficulty (considering students' Korean level)",
+"zh": "讲课内容及难度调整（考虑留学生的韩语水平）",
+"vi": "Điều chỉnh nội dung và độ khó bài giảng (phù hợp trình độ tiếng Hàn của du học sinh)",
+"km": "ការកែសម្រួលខ្លឹមសារ និងកម្រិតលំបាកនៃមេរៀន (គិតគូរពីកម្រិតភាសាកូរ៉េរបស់និស្សិតបរទេស)"
+},
+"교재 및 수업 보조자료의 품질(다국어 번역 및 요약본 제공)": {
+"en": "Quality of textbooks and class materials (multilingual translations and summaries)",
+"zh": "教材及课堂辅助资料的质量（提供多语种翻译及摘要）",
+"vi": "Chất lượng giáo trình và tài liệu hỗ trợ (cung cấp bản dịch đa ngôn ngữ và bản tóm tắt)",
+"km": "គុណភាពសៀវភៅសិក្សា និងឯកសារជំនួយ (ផ្តល់ការបកប្រែពហុភាសា និងសេចក្តីសង្ខេប)"
+},
+"교수자의 강의 전달력 및 외국인 학생과의 소통": {
+"en": "Instructors' delivery and communication with international students",
+"zh": "教师的授课表达能力及与外国学生的沟通",
+"vi": "Khả năng truyền đạt của giảng viên và giao tiếp với sinh viên nước ngoài",
+"km": "សមត្ថភាពបង្រៀនរបស់សាស្ត្រាចារ្យ និងការប្រាស្រ័យទាក់ទងជាមួយនិស្សិតបរទេស"
+},
+"성적평가 방식의 공정성 및 명확한 기준 안내": {
+"en": "Fair grading and clear explanation of grading criteria",
+"zh": "成绩评价方式的公平性及明确标准的说明",
+"vi": "Tính công bằng của phương thức đánh giá và hướng dẫn tiêu chí rõ ràng",
+"km": "ភាពយុត្តិធម៌នៃវិធីវាយតម្លៃពិន្ទុ និងការណែនាំលក្ខណៈវិនិច្ឆ័យឱ្យច្បាស់លាស់"
+},
+"특별히 개선할 점 없음": {
+"en": "Nothing in particular needs improvement",
+"zh": "没有特别需要改进之处",
+"vi": "Không có điểm nào đặc biệt cần cải thiện",
+"km": "គ្មានចំណុចពិសេសដែលត្រូវកែលម្អ"
+},
+"3개 대학 학생이 함께 참여하는 '교과(수업)' 프로그램 전반에 대한 귀하의 전반적인 만족도는 어떻습니까?": {
+"en": "How satisfied are you overall with the 'credit course (class)' program that students from the three universities take together?",
+"zh": "您对 3 所大学学生共同参与的“学分课程（授课）”项目的整体满意度如何？",
+"vi": "Mức độ hài lòng chung của bạn đối với chương trình 'môn học chính khóa' mà sinh viên 3 trường cùng tham gia là như thế nào?",
+"km": "តើកម្រិតពេញចិត្តទូទៅរបស់អ្នកចំពោះកម្មវិធី 'មុខវិជ្ជាក្នុងកម្មវិធីសិក្សា (ការបង្រៀន)' ដែលនិស្សិតនៃសាកលវិទ្យាល័យទាំង ៣ ចូលរួមជាមួយគ្នា ស្ថិតក្នុងកម្រិតណា?"
+},
+"연합 운영 방식의 효과성": {
+"en": "Effectiveness of joint classes",
+"zh": "联合运营方式的有效性",
+"vi": "Hiệu quả của phương thức vận hành liên kết",
+"km": "ប្រសិទ្ធភាពនៃវិធីដំណើរការសម្ព័ន្ធ"
+},
+"타 대학 학생들과 함께 수업을 듣는 운영 방식(이동수업, 온·오프라인 병행 등)이 학습에 얼마나 효과적이었습니까?": {
+"en": "How effective for your learning was taking classes with students from other universities (on-the-move classes, online and offline classes, etc.)?",
+"zh": "与其他大学学生一起上课的运营方式（移动授课、线上线下并行等）对学习的效果如何？",
+"vi": "Phương thức học cùng sinh viên các trường khác (học luân chuyển, kết hợp trực tiếp và trực tuyến…) có hiệu quả đối với việc học của bạn ở mức độ nào?",
+"km": "តើវិធីសិក្សារួមជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេង (ការសិក្សាផ្លាស់ទី ការសិក្សាដោយផ្ទាល់ និងអនឡាញ ។ល។) មានប្រសិទ្ធភាពចំពោះការសិក្សារបស់អ្នកកម្រិតណា?"
+},
+"매우 효과적임": {
+"en": "Very effective",
+"zh": "非常有效",
+"vi": "Rất hiệu quả",
+"km": "មានប្រសិទ្ធភាពខ្លាំង"
+},
+"효과적임": {
+"en": "Effective",
+"zh": "有效",
+"vi": "Hiệu quả",
+"km": "មានប្រសិទ្ធភាព"
+},
+"별로 효과적이지 않음": {
+"en": "Not very effective",
+"zh": "不太有效",
+"vi": "Không mấy hiệu quả",
+"km": "មិនសូវមានប្រសិទ្ធភាព"
+},
+"매우 효과적이지 않음": {
+"en": "Not effective at all",
+"zh": "非常无效",
+"vi": "Hoàn toàn không hiệu quả",
+"km": "គ្មានប្រសិទ្ធភាពសោះ"
+},
+"수업 참여 애로사항": {
+"en": "Difficulties in joint classes",
+"zh": "上课困难",
+"vi": "Khó khăn khi tham gia lớp học",
+"km": "ការលំបាកក្នុងការចូលរៀន"
+},
+"공동교육과정 수업 참여 시 느꼈던 가장 큰 어려움은 무엇입니까?": {
+"en": "What was your biggest difficulty when taking the joint curriculum classes?",
+"zh": "修读联合课程时，您感到的最大困难是什么？",
+"vi": "Khó khăn lớn nhất bạn gặp phải khi học các môn của chương trình đào tạo chung là gì?",
+"km": "តើការលំបាកធំបំផុតដែលអ្នកជួបប្រទះពេលរៀនមុខវិជ្ជានៃកម្មវិធីសិក្សារួមគឺអ្វី?"
+},
+"대학 간 이동거리 및 셔틀버스 배차 시간 불편": {
+"en": "Travel distance between universities and inconvenient shuttle bus times",
+"zh": "大学间移动距离远及班车发车时间不便",
+"vi": "Khoảng cách di chuyển giữa các trường và giờ xe đưa đón không thuận tiện",
+"km": "ចម្ងាយធ្វើដំណើររវាងសាកលវិទ្យាល័យ និងម៉ោងឡានដឹកជញ្ជូនមិនងាយស្រួល"
+},
+"소속대학 정규수업/일정과 시간표 중복": {
+"en": "Timetable clashes with regular classes or schedules at my university",
+"zh": "与所属大学正规课程/日程时间冲突",
+"vi": "Trùng lịch với giờ học chính/lịch trình của trường mình",
+"km": "ជាន់ម៉ោងជាមួយថ្នាក់ធម្មតា/កាលវិភាគនៃសាកលវិទ្យាល័យខ្លួន"
+},
+"타 대학 학생들과의 팀 프로젝트/소통 부담": {
+"en": "Pressure of team projects and communicating with students from other universities",
+"zh": "与其他大学学生开展小组项目/沟通的压力",
+"vi": "Áp lực làm dự án nhóm/giao tiếp với sinh viên trường khác",
+"km": "សម្ពាធនៃគម្រោងក្រុម/ការប្រាស្រ័យទាក់ទងជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេង"
+},
+"생각보다 높았던 수업 난이도 및 전공용어 이해 부담": {
+"en": "Classes were harder than expected and technical terms were hard to understand",
+"zh": "课程难度高于预期，专业术语理解困难",
+"vi": "Độ khó môn học cao hơn dự kiến và khó hiểu thuật ngữ chuyên ngành",
+"km": "មុខវិជ្ជាលំបាកជាងការរំពឹងទុក និងពិបាកយល់ពាក្យបច្ចេកទេស"
+},
+"특별한 어려움 없음": {
+"en": "No particular difficulty",
+"zh": "没有特别的困难",
+"vi": "Không có khó khăn đặc biệt",
+"km": "គ្មានការលំបាកពិសេស"
+},
+"MEGAversity 연합대학 비교과 프로그램(3개 대학 공동 프로그램과 글로벌연합캠퍼스 운영 프로그램 모두 포함, 예: Super Job Day, 체육대회, 이룸 입학식, 경북학 연계 지역탐방·산업투어, SNS 자격증 프로그램 등) 전반에 대한 귀하의 전반적인 만족도는 어떻습니까?": {
+"en": "How satisfied are you overall with the MEGAversity Joint University extracurricular programs (including both joint programs of the three universities and programs run by the Global Joint Campus, e.g. Super Job Day, sports day, Irum entrance ceremony, Gyeongbuk Studies local tours and industry tours, SNS certificate program)?",
+"zh": "您对 MEGAversity 联合大学非学分项目（包括 3 所大学共同项目和全球联合校区运营项目，例如：Super Job Day、运动会、Irum 入学典礼、庆北学联动地区探访·产业参观、SNS 资格证项目等）的总体满意度如何？",
+"vi": "Nhìn chung, bạn hài lòng như thế nào với các chương trình ngoại khóa của Đại học Liên kết MEGAversity (bao gồm cả chương trình chung của 3 trường và chương trình do Khuôn viên Liên kết Toàn cầu tổ chức, ví dụ: Super Job Day, hội thao, lễ nhập học Irum, tham quan địa phương – tham quan công nghiệp gắn với Gyeongbuk học, chương trình chứng chỉ SNS…)?",
+"km": "ជារួម តើអ្នកពេញចិត្តកម្រិតណាចំពោះកម្មវិធីក្រៅកម្មវិធីសិក្សារបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity (រួមទាំងកម្មវិធីរួមរបស់សាកលវិទ្យាល័យទាំង ៣ និងកម្មវិធីដែលរៀបចំដោយបរិវេណសិក្សាសម្ព័ន្ធសកល ឧទាហរណ៍៖ Super Job Day ទិវាកីឡា ពិធីចូលរៀន Irum ដំណើរកម្សាន្តតំបន់ និងទស្សនកិច្ចឧស្សាហកម្មភ្ជាប់នឹង Gyeongbuk សិក្សា កម្មវិធីវិញ្ញាបនបត្រ SNS ។ល។)?"
+},
+"분야별 만족도": {
+"en": "Satisfaction by area",
+"zh": "各领域满意度",
+"vi": "Mức độ hài lòng theo lĩnh vực",
+"km": "ការពេញចិត្តតាមវិស័យ"
+},
+"귀하가 참여한 MEGAversity 연합대학 비교과 프로그램의 분야별 만족도를 선택해 주십시오.": {
+"en": "For each area of the MEGAversity Joint University extracurricular programs you joined, please rate your satisfaction.",
+"zh": "请选择您参加的 MEGAversity 联合大学非学分项目各领域的满意度。",
+"vi": "Vui lòng chọn mức độ hài lòng theo từng lĩnh vực của các chương trình ngoại khóa thuộc Đại học Liên kết MEGAversity mà bạn đã tham gia.",
+"km": "សូមជ្រើសរើសកម្រិតពេញចិត្តតាមវិស័យនីមួយៗនៃកម្មវិធីក្រៅកម្មវិធីសិក្សារបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ដែលអ្នកបានចូលរួម។"
+},
+"참여하지 않은 분야는 '참여 안 함'에 표시": {
+"en": "Mark areas you did not join as 'Did not join'",
+"zh": "未参加的领域请选“未参加”",
+"vi": "Lĩnh vực không tham gia hãy chọn 'Không tham gia'",
+"km": "វិស័យដែលមិនបានចូលរួម សូមជ្រើសរើស 'មិនបានចូលរួម'"
+},
+"참여 안 함": {
+"en": "Did not join",
+"zh": "未参加",
+"vi": "Không tham gia",
+"km": "មិនបានចូលរួម"
+},
+"① 한국어·학습 지원 (온라인 사전교육, 기초한국어, TOPIK 대비반, 한국어 말하기 대회, 합창반 등)": {
+"en": "① Korean and study support (online pre-training, basic Korean, TOPIK prep class, Korean speech contest, choir class, etc.)",
+"zh": "① 韩国语·学习支持（线上预备教育、基础韩国语、TOPIK 备考班、韩国语演讲比赛、合唱班等）",
+"vi": "① Hỗ trợ tiếng Hàn – học tập (đào tạo trực tuyến trước khóa học, tiếng Hàn cơ bản, lớp luyện TOPIK, cuộc thi hùng biện tiếng Hàn, lớp hợp xướng…)",
+"km": "① ការគាំទ្រភាសាកូរ៉េ និងការសិក្សា (វគ្គបណ្តុះបណ្តាលមុនតាមអនឡាញ ភាសាកូរ៉េមូលដ្ឋាន ថ្នាក់ត្រៀម TOPIK ការប្រកួតនិយាយភាសាកូរ៉េ ថ្នាក់ចម្រៀងក្រុម ។ល។)"
+},
+"② 대학생활 적응·공동체 (이룸 입학식, 체육대회, 플로깅데이 등)": {
+"en": "② Adapting to university life and community (Irum entrance ceremony, sports day, plogging day, etc.)",
+"zh": "② 大学生活适应·共同体（Irum 入学典礼、运动会、拾跑日等）",
+"vi": "② Thích nghi đời sống đại học – cộng đồng (lễ nhập học Irum, hội thao, ngày plogging…)",
+"km": "② ការសម្របខ្លួនជីវិតសាកលវិទ្យាល័យ និងសហគមន៍ (ពិធីចូលរៀន Irum ទិវាកីឡា ទិវា Plogging ។ល។)"
+},
+"③ 한국문화·경북학 체험 (한국문화 체험, 경북학 연계 지역탐방·산업투어, 글로벌 컬처 페스티벌, 쇼츠 컨테스트 등)": {
+"en": "③ Korean culture and Gyeongbuk Studies experiences (Korean culture experiences, Gyeongbuk Studies local tours and industry tours, Global Culture Festival, shorts contest, etc.)",
+"zh": "③ 韩国文化·庆北学体验（韩国文化体验、庆北学联动地区探访·产业参观、全球文化节、短视频大赛等）",
+"vi": "③ Trải nghiệm văn hóa Hàn Quốc – Gyeongbuk học (trải nghiệm văn hóa Hàn Quốc, tham quan địa phương – tham quan công nghiệp gắn với Gyeongbuk học, Lễ hội Văn hóa Toàn cầu, cuộc thi video ngắn…)",
+"km": "③ បទពិសោធន៍វប្បធម៌កូរ៉េ និង Gyeongbuk សិក្សា (បទពិសោធន៍វប្បធម៌កូរ៉េ ដំណើរកម្សាន្តតំបន់ និងទស្សនកិច្ចឧស្សាហកម្មភ្ជាប់នឹង Gyeongbuk សិក្សា មហោស្រពវប្បធម៌សកល ការប្រកួតវីដេអូខ្លី ។ល។)"
+},
+"④ 전공·진로 역량 (Super Job Day, 외국인유학생 취업박람회, 진로교육·직무멘토링, SNS마케팅 자격증 등)": {
+"en": "④ Major and career skills (Super Job Day, job fair for international students, career education and job mentoring, SNS marketing certificate, etc.)",
+"zh": "④ 专业·职业能力（Super Job Day、外国留学生招聘会、职业教育·职务导师指导、SNS 营销资格证等）",
+"vi": "④ Năng lực chuyên ngành – nghề nghiệp (Super Job Day, hội chợ việc làm cho du học sinh, giáo dục hướng nghiệp – cố vấn nghề nghiệp, chứng chỉ marketing SNS…)",
+"km": "④ សមត្ថភាពជំនាញ និងអាជីព (Super Job Day ពិព័រណ៍ការងារសម្រាប់និស្សិតបរទេស ការអប់រំអាជីព និងការណែនាំការងារ វិញ្ញាបនបត្រទីផ្សារ SNS ។ល។)"
+},
+"유익했던 프로그램 유형": {
+"en": "Most useful program type",
+"zh": "有益的项目类型",
+"vi": "Loại chương trình hữu ích",
+"km": "ប្រភេទកម្មវិធីដែលមានប្រយោជន៍"
+},
+"참여했던 비교과 활동 중 가장 유익했던 프로그램 유형은 무엇입니까?": {
+"en": "Among the extracurricular activities you joined, which type of program was the most useful?",
+"zh": "在参加过的非学分活动中，最有益的项目类型是什么？",
+"vi": "Trong các hoạt động ngoại khóa đã tham gia, loại chương trình nào hữu ích nhất?",
+"km": "ក្នុងចំណោមសកម្មភាពក្រៅកម្មវិធីសិក្សាដែលបានចូលរួម តើប្រភេទកម្មវិធីណាដែលមានប្រយោជន៍បំផុត?"
+},
+"한국어·학습 지원": {
+"en": "Korean and study support",
+"zh": "韩国语·学习支持",
+"vi": "Hỗ trợ tiếng Hàn – học tập",
+"km": "ការគាំទ្រភាសាកូរ៉េ និងការសិក្សា"
+},
+"대학생활 적응·공동체": {
+"en": "Adapting to university life and community",
+"zh": "大学生活适应·共同体",
+"vi": "Thích nghi đời sống đại học – cộng đồng",
+"km": "ការសម្របខ្លួនជីវិតសាកលវិទ្យាល័យ និងសហគមន៍"
+},
+"한국문화·경북학 체험": {
+"en": "Korean culture and Gyeongbuk Studies experiences",
+"zh": "韩国文化·庆北学体验",
+"vi": "Trải nghiệm văn hóa Hàn Quốc – Gyeongbuk học",
+"km": "បទពិសោធន៍វប្បធម៌កូរ៉េ និង Gyeongbuk សិក្សា"
+},
+"전공·진로 역량": {
+"en": "Major and career skills",
+"zh": "专业·职业能力",
+"vi": "Năng lực chuyên ngành – nghề nghiệp",
+"km": "សមត្ថភាពជំនាញ និងអាជីព"
+},
+"운영 개선점": {
+"en": "What to improve",
+"zh": "运营改进点",
+"vi": "Điểm cần cải thiện trong vận hành",
+"km": "ចំណុចដែលត្រូវកែលម្អក្នុងការដំណើរការ"
+},
+"비교과 프로그램의 만족도를 높이기 위해 가장 개선되어야 할 점은 무엇입니까?": {
+"en": "What most needs to improve to make the extracurricular programs more satisfying?",
+"zh": "为了提高非学分项目的满意度，最需要改进的是什么？",
+"vi": "Để nâng cao mức độ hài lòng với chương trình ngoại khóa, điều gì cần được cải thiện nhất?",
+"km": "ដើម្បីបង្កើនកម្រិតពេញចិត្តលើកម្មវិធីក្រៅកម្មវិធីសិក្សា តើចំណុចណាដែលត្រូវកែលម្អបំផុត?"
+},
+"행사 개최 장소의 접근성 향상": {
+"en": "Easier access to event venues",
+"zh": "提高活动举办场所的可达性",
+"vi": "Cải thiện khả năng tiếp cận địa điểm tổ chức sự kiện",
+"km": "ធ្វើឱ្យទីតាំងរៀបចំកម្មវិធីងាយស្រួលទៅដល់"
+},
+"주말/방학 등 참여 가능한 시간대 다양화": {
+"en": "More time options to take part (weekends, vacations, etc.)",
+"zh": "增加可参与的时间段（周末/假期等）",
+"vi": "Đa dạng hóa khung giờ có thể tham gia (cuối tuần, kỳ nghỉ…)",
+"km": "បង្កើនភាពចម្រុះនៃពេលវេលាដែលអាចចូលរួមបាន (ចុងសប្តាហ៍ វិស្សមកាល ។ល។)"
+},
+"모집 및 신청 공지 기간의 사전에 넉넉한 확보": {
+"en": "Announcing recruitment and applications well in advance",
+"zh": "提前留出充足的招募及报名通知时间",
+"vi": "Thông báo tuyển chọn và đăng ký sớm, đủ thời gian",
+"km": "ផ្សព្វផ្សាយការជ្រើសរើស និងការចុះឈ្មោះឱ្យបានមុន និងមានពេលគ្រប់គ្រាន់"
+},
+"모집인원 확대 및 더 많은 학생의 참여 기회 제공": {
+"en": "More places, so more students can take part",
+"zh": "扩大招募人数，为更多学生提供参与机会",
+"vi": "Tăng số lượng tuyển và tạo cơ hội tham gia cho nhiều sinh viên hơn",
+"km": "បង្កើនចំនួនអ្នកចូលរួម និងផ្តល់ឱកាសចូលរួមដល់និស្សិតកាន់តែច្រើន"
+},
+"프로그램 내용의 체계화 및 질적 향상": {
+"en": "Better organized, higher-quality program content",
+"zh": "使项目内容系统化并提升质量",
+"vi": "Hệ thống hóa và nâng cao chất lượng nội dung chương trình",
+"km": "រៀបចំខ្លឹមសារកម្មវិធីឱ្យមានប្រព័ន្ធ និងលើកកម្ពស់គុណភាព"
+},
+"공동교육과정 수업의 난이도와 내용은 귀하의 한국어(영어 트랙은 영어) 실력이나 전공 수준에 적절했습니까?": {
+"en": "Were the difficulty and content of the joint curriculum classes right for your Korean level (English level for the English track) or your major level?",
+"zh": "联合课程的难度和内容是否适合您的韩国语（英语授课方向为英语）水平或专业水平？",
+"vi": "Độ khó và nội dung các môn học của chương trình đào tạo chung có phù hợp với trình độ tiếng Hàn (tiếng Anh đối với hệ tiếng Anh) hoặc trình độ chuyên ngành của bạn không?",
+"km": "តើកម្រិតលំបាក និងខ្លឹមសារនៃមុខវិជ្ជាកម្មវិធីសិក្សារួមសមស្របនឹងកម្រិតភាសាកូរ៉េ (ភាសាអង់គ្លេសសម្រាប់ផ្លូវសិក្សាភាសាអង់គ្លេស) ឬកម្រិតជំនាញរបស់អ្នកដែរឬទេ?"
+},
+"매우 적절": {
+"en": "Very appropriate",
+"zh": "非常适合",
+"vi": "Rất phù hợp",
+"km": "សមស្របខ្លាំង"
+},
+"적절": {
+"en": "Appropriate",
+"zh": "适合",
+"vi": "Phù hợp",
+"km": "សមស្រប"
+},
+"부적절": {
+"en": "Not appropriate",
+"zh": "不适合",
+"vi": "Không phù hợp",
+"km": "មិនសមស្រប"
+},
+"매우 부적절": {
+"en": "Not appropriate at all",
+"zh": "非常不适合",
+"vi": "Rất không phù hợp",
+"km": "មិនសមស្របខ្លាំង"
+},
+"한국어 이해 부담도": {
+"en": "Difficulty understanding Korean",
+"zh": "韩语理解负担",
+"vi": "Mức độ khó khăn khi hiểu tiếng Hàn",
+"km": "កម្រិតលំបាកក្នុងការយល់ភាសាកូរ៉េ"
+},
+"수업 중 한국어 어휘나 전공 용어를 이해하는 데 어느 정도의 어려움을 겪으셨습니까?": {
+"en": "In class, how difficult was it to understand Korean words or technical terms?",
+"zh": "上课时，您在理解韩语词汇或专业术语方面遇到了多大的困难？",
+"vi": "Trong giờ học, bạn gặp khó khăn ở mức độ nào khi hiểu từ vựng tiếng Hàn hoặc thuật ngữ chuyên ngành?",
+"km": "ក្នុងពេលរៀន តើអ្នកជួបការលំបាកកម្រិតណាក្នុងការយល់វាក្យសព្ទភាសាកូរ៉េ ឬពាក្យបច្ចេកទេស?"
+},
+"한국어 트랙 수강생만 응답": {
+"en": "Only for students in the Korean track",
+"zh": "仅限韩国语授课方向的同学作答",
+"vi": "Chỉ dành cho sinh viên hệ tiếng Hàn",
+"km": "សម្រាប់តែនិស្សិតផ្លូវសិក្សាភាសាកូរ៉េ"
+},
+"해당 없음(영어 트랙 수강생)": {
+"en": "Not applicable (English track student)",
+"zh": "不适用（英语授课方向学生）",
+"vi": "Không áp dụng (sinh viên hệ tiếng Anh)",
+"km": "មិនពាក់ព័ន្ធ (និស្សិតផ្លូវសិក្សាភាសាអង់គ្លេស)"
+},
+"전혀 어렵지 않음": {
+"en": "Not difficult at all",
+"zh": "完全不难",
+"vi": "Hoàn toàn không khó",
+"km": "មិនពិបាកសោះ"
+},
+"별로 어렵지 않음": {
+"en": "Not very difficult",
+"zh": "不太难",
+"vi": "Không mấy khó",
+"km": "មិនសូវពិបាក"
+},
+"약간 어려움": {
+"en": "A little difficult",
+"zh": "有点难",
+"vi": "Hơi khó",
+"km": "ពិបាកបន្តិច"
+},
+"매우 어려움": {
+"en": "Very difficult",
+"zh": "非常难",
+"vi": "Rất khó",
+"km": "ពិបាកខ្លាំង"
+},
+"학습 지원 제도 수요": {
+"en": "Learning support needed",
+"zh": "学习支援需求",
+"vi": "Nhu cầu hỗ trợ học tập",
+"km": "តម្រូវការជំនួយការសិក្សា"
+},
+"수업 이해도를 높이기 위해 대학 측에서 우선적으로 제공해 주길 바라는 지원은 무엇입니까?": {
+"en": "What support would you most like the university to provide to help you understand classes better?",
+"zh": "为了提高对课程的理解，您希望学校优先提供哪种支援？",
+"vi": "Để giúp bạn hiểu bài tốt hơn, bạn mong nhà trường ưu tiên cung cấp hình thức hỗ trợ nào?",
+"km": "ដើម្បីជួយឱ្យយល់មេរៀនកាន់តែច្បាស់ តើអ្នកចង់ឱ្យសាកលវិទ្យាល័យផ្តល់ជំនួយប្រភេទណាជាអាទិភាព?"
+},
+"강의핵심 요약본 및 다국어 자막/번역자료": {
+"en": "Lecture summaries and multilingual subtitles/translations",
+"zh": "课程核心摘要及多语种字幕/翻译资料",
+"vi": "Bản tóm tắt nội dung chính và phụ đề/tài liệu dịch đa ngôn ngữ",
+"km": "សេចក្តីសង្ខេបខ្លឹមសារសំខាន់ៗ និងចំណងជើងរង/ឯកសារបកប្រែពហុភាសា"
+},
+"한국인 학생 1:1 멘토링/튜터링 연계 지원": {
+"en": "1:1 mentoring/tutoring with Korean students",
+"zh": "与韩国学生 1:1 结对辅导（mentoring/tutoring）支援",
+"vi": "Hỗ trợ kết nối mentoring/tutoring 1:1 với sinh viên Hàn Quốc",
+"km": "ការភ្ជាប់អ្នកណែនាំ/គ្រូជំនួយ ១:១ ជាមួយនិស្សិតកូរ៉េ"
+},
+"복습을 위한 강의녹화본(VOD) 재시청 서비스": {
+"en": "Recorded lectures (VOD) to watch again for review",
+"zh": "用于复习的课程录像（VOD）回看服务",
+"vi": "Dịch vụ xem lại video bài giảng (VOD) để ôn tập",
+"km": "សេវាមើលវីដេអូមេរៀនឡើងវិញ (VOD) សម្រាប់រំលឹកមេរៀន"
+},
+"주요 전공용어집/비즈니스 한국어 용어사전": {
+"en": "Glossary of key major terms / business Korean dictionary",
+"zh": "主要专业术语集/商务韩语词典",
+"vi": "Sổ tay thuật ngữ chuyên ngành/từ điển tiếng Hàn thương mại",
+"km": "សៀវភៅពាក្យបច្ចេកទេសជំនាញ/វចនានុក្រមភាសាកូរ៉េពាណិជ្ជកម្ម"
+},
+"교수님과의 1:1 질의응답(오피스아워) 활성화": {
+"en": "More 1:1 Q&A time with professors (office hours)",
+"zh": "与教授 1:1 答疑（office hour）常态化",
+"vi": "Tăng cường giờ hỏi đáp 1:1 với giáo sư (office hour)",
+"km": "ពង្រឹងម៉ោងសួរ-ឆ្លើយ ១:១ ជាមួយសាស្ត្រាចារ្យ (office hour)"
+},
+"추가 지원이 필요 없음": {
+"en": "No extra support needed",
+"zh": "不需要额外支持",
+"vi": "Không cần hỗ trợ thêm",
+"km": "មិនត្រូវការការគាំទ្របន្ថែម"
+},
+"한국어 교육 및 경북학 프로그램이 향후 지역(경북) 취업 및 정주에 어느 정도로 도움이 된다고 생각하십니까?": {
+"en": "How helpful do you think the Korean language and Gyeongbuk Studies programs will be for finding a job and settling in the region (Gyeongbuk)?",
+"zh": "您认为韩国语教育及庆北学项目对今后在地区（庆北）就业及定居有多大帮助？",
+"vi": "Bạn nghĩ chương trình giáo dục tiếng Hàn và Gyeongbuk học giúp ích ở mức độ nào cho việc làm và định cư tại địa phương (Gyeongbuk) sau này?",
+"km": "តើអ្នកគិតថាកម្មវិធីអប់រំភាសាកូរ៉េ និង Gyeongbuk សិក្សាមានប្រយោជន៍កម្រិតណាសម្រាប់ការងារ និងការតាំងទីលំនៅក្នុងតំបន់ (Gyeongbuk) នាពេលអនាគត?"
+},
+"한국어 교육 또는 경북학 수업 참여자만 응답": {
+"en": "Only for students who took Korean language education or Gyeongbuk Studies classes",
+"zh": "仅限参加过韩国语教育或庆北学课程的同学作答",
+"vi": "Chỉ dành cho sinh viên đã học tiếng Hàn hoặc Gyeongbuk học",
+"km": "សម្រាប់តែនិស្សិតដែលបានរៀនភាសាកូរ៉េ ឬ Gyeongbuk សិក្សា"
+},
+"해당 없음(한국어 교육·경북학 수업 미참여)": {
+"en": "Not applicable (did not take Korean language education or Gyeongbuk Studies classes)",
+"zh": "不适用（未参加韩国语教育·庆北学课程）",
+"vi": "Không áp dụng (không học tiếng Hàn – Gyeongbuk học)",
+"km": "មិនពាក់ព័ន្ធ (មិនបានរៀនភាសាកូរ៉េ ឬ Gyeongbuk សិក្សា)"
+},
+"매우 도움이 된다": {
+"en": "Very helpful",
+"zh": "非常有帮助",
+"vi": "Rất có ích",
+"km": "មានប្រយោជន៍ខ្លាំង"
+},
+"도움이 되는 편이다": {
+"en": "Somewhat helpful",
+"zh": "比较有帮助",
+"vi": "Khá có ích",
+"km": "មានប្រយោជន៍"
+},
+"보통이다": {
+"en": "Neutral",
+"zh": "一般",
+"vi": "Bình thường",
+"km": "មធ្យម"
+},
+"별로 도움이 되지 않는다": {
+"en": "Not very helpful",
+"zh": "不太有帮助",
+"vi": "Không mấy có ích",
+"km": "មិនសូវមានប្រយោជន៍"
+},
+"전혀 도움이 되지 않는다": {
+"en": "Not helpful at all",
+"zh": "完全没有帮助",
+"vi": "Hoàn toàn không có ích",
+"km": "គ្មានប្រយោជន៍សោះ"
+},
+"교육 내용의 실질적 유익성": {
+"en": "Most practical content",
+"zh": "教育内容的实际益处",
+"vi": "Tính hữu ích thực tế của nội dung",
+"km": "ប្រយោជន៍ជាក់ស្តែងនៃខ្លឹមសារអប់រំ"
+},
+"한국어 교육 및 경북학 프로그램 내용 중 본인의 경상북도 이해 및 생활·취업 준비에 가장 실질적으로 유익했던 부분은 무엇입니까?": {
+"en": "In the Korean language and Gyeongbuk Studies programs, which part was most useful for understanding Gyeongsangbuk-do and preparing for life and work?",
+"zh": "在韩国语教育及庆北学项目内容中，对您了解庆尚北道以及准备生活·就业最有实际帮助的部分是什么？",
+"vi": "Trong nội dung chương trình giáo dục tiếng Hàn và Gyeongbuk học, phần nào thiết thực nhất giúp bạn hiểu về tỉnh Gyeongsangbuk và chuẩn bị cho cuộc sống – việc làm?",
+"km": "ក្នុងខ្លឹមសារកម្មវិធីអប់រំភាសាកូរ៉េ និង Gyeongbuk សិក្សា តើផ្នែកណាមានប្រយោជន៍ជាក់ស្តែងបំផុតសម្រាប់ការយល់ដឹងពីខេត្ត Gyeongsangbuk និងការត្រៀមជីវិត និងការងារ?"
+},
+"실전 비즈니스 한국어 및 직무 관련 전문 어휘 학습": {
+"en": "Practical business Korean and job-related vocabulary",
+"zh": "实用商务韩语及与职务相关的专业词汇学习",
+"vi": "Học tiếng Hàn thương mại thực tế và từ vựng chuyên môn liên quan đến công việc",
+"km": "ការរៀនភាសាកូរ៉េពាណិជ្ជកម្មជាក់ស្តែង និងវាក្យសព្ទជំនាញពាក់ព័ន្ធនឹងការងារ"
+},
+"경북 지역 역사·문화·생활 환경 및 거주 정보 이해": {
+"en": "History, culture, living environment and housing information of Gyeongbuk",
+"zh": "了解庆北地区历史·文化·生活环境及居住信息",
+"vi": "Hiểu biết về lịch sử, văn hóa, môi trường sống và thông tin cư trú tại Gyeongbuk",
+"km": "ការយល់ដឹងពីប្រវត្តិសាស្ត្រ វប្បធម៌ បរិយាកាសរស់នៅ និងព័ត៌មានស្នាក់នៅក្នុងតំបន់ Gyeongbuk"
+},
+"경북 지역 주요 산업(IT, 공학, 보건 등) 및 기업 채용 정보 안내": {
+"en": "Information on major industries (IT, engineering, health, etc.) and job openings in Gyeongbuk",
+"zh": "庆北地区主要产业（IT、工程、保健等）及企业招聘信息介绍",
+"vi": "Giới thiệu các ngành công nghiệp chính (IT, kỹ thuật, y tế…) và thông tin tuyển dụng tại Gyeongbuk",
+"km": "ការណែនាំអំពីឧស្សាហកម្មសំខាន់ៗ (IT វិស្វកម្ម សុខាភិបាល ។ល។) និងព័ត៌មានជ្រើសរើសបុគ្គលិកក្នុងតំបន់ Gyeongbuk"
+},
+"TOPIK(한국어능력시험) 대비 및 언어 자격 취득 지원": {
+"en": "TOPIK (Test of Proficiency in Korean) preparation and language certificates",
+"zh": "TOPIK（韩国语能力考试）备考及语言资格证取得支援",
+"vi": "Hỗ trợ luyện thi TOPIK và lấy chứng chỉ ngôn ngữ",
+"km": "ការគាំទ្រការត្រៀមប្រឡង TOPIK និងការទទួលបានវិញ្ញាបនបត្រភាសា"
+},
+"한국 사회 문화 적응 및 타 대학 학생과의 소통 역량 강화": {
+"en": "Adapting to Korean society and culture, and communicating with students from other universities",
+"zh": "适应韩国社会文化及增强与其他大学学生的沟通能力",
+"vi": "Thích nghi với văn hóa xã hội Hàn Quốc và nâng cao năng lực giao tiếp với sinh viên trường khác",
+"km": "ការសម្របខ្លួនទៅនឹងវប្បធម៌សង្គមកូរ៉េ និងការពង្រឹងសមត្ថភាពប្រាស្រ័យទាក់ទងជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេង"
+},
+"지역 정착 장벽 요인": {
+"en": "Barriers to settling in the region",
+"zh": "地区定居障碍因素",
+"vi": "Rào cản định cư tại địa phương",
+"km": "ឧបសគ្គក្នុងការតាំងទីលំនៅក្នុងតំបន់"
+},
+"졸업 후 지역 내 정착을 결정할 때 가장 우려되거나 보완이 필요한 부분은 무엇입니까?": {
+"en": "When deciding whether to settle in the region after graduation, what worries you most or needs more support?",
+"zh": "毕业后决定在本地区定居时，您最担心或最需要补充的是什么？",
+"vi": "Khi quyết định định cư tại địa phương sau khi tốt nghiệp, điều bạn lo ngại nhất hoặc cần được bổ sung là gì?",
+"km": "នៅពេលសម្រេចចិត្តតាំងទីលំនៅក្នុងតំបន់ក្រោយបញ្ចប់ការសិក្សា តើអ្វីដែលអ្នកព្រួយបារម្ភបំផុត ឬត្រូវការការគាំទ្របន្ថែម?"
+},
+"모든 응답자": {
+"en": "For all respondents",
+"zh": "所有答卷人",
+"vi": "Tất cả người trả lời",
+"km": "អ្នកឆ្លើយទាំងអស់"
+},
+"지역 내 유학생 채용 기업 및 구인 정보 부족": {
+"en": "Few companies hiring international students and little job information in the region",
+"zh": "地区内招聘留学生的企业及招聘信息不足",
+"vi": "Thiếu doanh nghiệp tuyển dụng du học sinh và thông tin tuyển dụng tại địa phương",
+"km": "ខ្វះក្រុមហ៊ុនដែលជ្រើសរើសនិស្សិតបរទេស និងព័ត៌មានការងារក្នុងតំបន់"
+},
+"비자(E-7 취업비자, F-2-R 지역특화비자 등) 발급 및 체류자격 문제": {
+"en": "Visa issuance (E-7 work visa, F-2-R regional visa, etc.) and residence status",
+"zh": "签证（E-7 就业签证、F-2-R 地区特色签证等）办理及滞留资格问题",
+"vi": "Vấn đề cấp visa (visa lao động E-7, visa đặc thù vùng F-2-R…) và tư cách lưu trú",
+"km": "បញ្ហាការចេញទិដ្ឋាការ (ទិដ្ឋាការការងារ E-7 ទិដ្ឋាការពិសេសតំបន់ F-2-R ។ល។) និងសិទ្ធិស្នាក់នៅ"
+},
+"실전 비즈니스 한국어 및 직무역량 부족": {
+"en": "Lack of practical business Korean and job skills",
+"zh": "实用商务韩语及职务能力不足",
+"vi": "Thiếu tiếng Hàn thương mại thực tế và năng lực chuyên môn",
+"km": "ខ្វះភាសាកូរ៉េពាណិជ្ជកម្មជាក់ស្តែង និងសមត្ថភាពការងារ"
+},
+"지역정주 여건(주거환경, 대중교통, 편의시설 등)": {
+"en": "Living conditions in the region (housing, public transport, amenities, etc.)",
+"zh": "地区居住条件（居住环境、公共交通、便利设施等）",
+"vi": "Điều kiện sống tại địa phương (nhà ở, giao thông công cộng, tiện ích…)",
+"km": "លក្ខខណ្ឌរស់នៅក្នុងតំបន់ (លំនៅដ្ឋាន ការដឹកជញ្ជូនសាធារណៈ សេវាកម្មងាយស្រួល ។ល។)"
+},
+"대도시(수도권) 선호 및 임금/복지 격차": {
+"en": "Preference for big cities (Seoul area) and gaps in pay/benefits",
+"zh": "偏好大城市（首都圈）及工资/福利差距",
+"vi": "Ưu tiên thành phố lớn (vùng thủ đô) và chênh lệch lương/phúc lợi",
+"km": "ចូលចិត្តទីក្រុងធំ (តំបន់រាជធានី) និងគម្លាតប្រាក់ខែ/អត្ថប្រយោជន៍"
+},
+"특별히 우려되는 점 없음": {
+"en": "No particular concerns",
+"zh": "没有特别担心的地方",
+"vi": "Không có điều gì đặc biệt lo ngại",
+"km": "គ្មានការព្រួយបារម្ភពិសេស"
+},
+"II. 프로그램 운영 만족도 및 개선 방향": {
+"en": "II. Program Operation Satisfaction and Improvements",
+"zh": "II. 项目运营满意度及改进方向",
+"vi": "II. Mức độ hài lòng về vận hành chương trình và hướng cải thiện",
+"km": "II. កម្រិតពេញចិត្តលើការដំណើរការកម្មវិធី និងទិសដៅកែលម្អ"
+},
+"Program Operation Satisfaction and Improvement Directions": {
+"en": "Program Operation Satisfaction and Improvement Directions",
+"zh": "Program Operation Satisfaction and Improvement Directions",
+"vi": "Program Operation Satisfaction and Improvement Directions",
+"km": "Program Operation Satisfaction and Improvement Directions"
+},
+"다른 대학 학생들과의 교류 기회는 충분히 제공되었다고 생각하십니까?": {
+"en": "Do you think you had enough chances to interact with students from other universities?",
+"zh": "您认为与其他大学学生交流的机会是否充分？",
+"vi": "Bạn có nghĩ rằng cơ hội giao lưu với sinh viên các trường khác đã được cung cấp đầy đủ không?",
+"km": "តើអ្នកគិតថាឱកាសផ្លាស់ប្តូរជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេងត្រូវបានផ្តល់ឱ្យគ្រប់គ្រាន់ដែរឬទេ?"
+},
+"매우 충분했다": {
+"en": "More than enough",
+"zh": "非常充分",
+"vi": "Rất đầy đủ",
+"km": "គ្រប់គ្រាន់ខ្លាំង"
+},
+"충분했다": {
+"en": "Enough",
+"zh": "充分",
+"vi": "Đầy đủ",
+"km": "គ្រប់គ្រាន់"
+},
+"보통이었다": {
+"en": "Neutral",
+"zh": "一般",
+"vi": "Bình thường",
+"km": "មធ្យម"
+},
+"부족했다": {
+"en": "Not enough",
+"zh": "不足",
+"vi": "Thiếu",
+"km": "មិនគ្រប់គ្រាន់"
+},
+"매우 부족했다": {
+"en": "Far from enough",
+"zh": "非常不足",
+"vi": "Rất thiếu",
+"km": "មិនគ្រប់គ្រាន់ខ្លាំង"
+},
+"주요 교류 대상": {
+"en": "Who you mainly interacted with",
+"zh": "主要交流对象",
+"vi": "Đối tượng giao lưu chính",
+"km": "អ្នកផ្លាស់ប្តូរសំខាន់"
+},
+"교류과정에서 주로 어떤 학생들과의 관계 형성이 가장 활발했습니까?": {
+"en": "During the exchanges, with which students did you build the closest relationships?",
+"zh": "在交流过程中，您主要与哪些学生建立了最活跃的关系？",
+"vi": "Trong quá trình giao lưu, bạn xây dựng mối quan hệ tích cực nhất với nhóm sinh viên nào?",
+"km": "ក្នុងដំណើរការផ្លាស់ប្តូរ តើអ្នកបានបង្កើតទំនាក់ទំនងសកម្មបំផុតជាមួយនិស្សិតក្រុមណា?"
+},
+"타 대학의 외국인 유학생": {
+"en": "International students from other universities",
+"zh": "其他大学的外国留学生",
+"vi": "Du học sinh nước ngoài của trường khác",
+"km": "និស្សិតបរទេសនៃសាកលវិទ្យាល័យផ្សេង"
+},
+"소속 대학의 외국인 유학생": {
+"en": "International students from my own university",
+"zh": "本校的外国留学生",
+"vi": "Du học sinh nước ngoài cùng trường",
+"km": "និស្សិតបរទេសនៃសាកលវិទ្យាល័យខ្លួន"
+},
+"한국인 학생(소속 대학·타 대학)": {
+"en": "Korean students (my university or other universities)",
+"zh": "韩国学生（本校·其他大学）",
+"vi": "Sinh viên Hàn Quốc (cùng trường – trường khác)",
+"km": "និស្សិតកូរ៉េ (សាកលវិទ្យាល័យខ្លួន ឬផ្សេង)"
+},
+"모든 학생과 고르게 교류함": {
+"en": "I interacted evenly with all students",
+"zh": "与所有学生均衡交流",
+"vi": "Giao lưu đều với tất cả sinh viên",
+"km": "ផ្លាស់ប្តូរស្មើៗគ្នាជាមួយនិស្សិតទាំងអស់"
+},
+"교류기회가 적어 친밀도를 쌓지 못함": {
+"en": "There were too few chances to get close to anyone",
+"zh": "交流机会少，未能建立亲密关系",
+"vi": "Ít cơ hội giao lưu nên chưa thân thiết với ai",
+"km": "ឱកាសផ្លាស់ប្តូរតិច មិនទាន់បានស្និទ្ធស្នាល"
+},
+"교류 어려움의 사유": {
+"en": "Difficulties in exchanges",
+"zh": "交流困难原因",
+"vi": "Lý do gặp khó khăn khi giao lưu",
+"km": "មូលហេតុនៃការលំបាកក្នុងការផ្លាស់ប្តូរ"
+},
+"타 대학 학생들과의 교류활동 진행 시 느낀 가장 큰 어려움은 무엇이었습니까?": {
+"en": "What was your biggest difficulty in exchange activities with students from other universities?",
+"zh": "在与其他大学学生开展交流活动时，您感到的最大困难是什么？",
+"vi": "Khó khăn lớn nhất bạn cảm thấy khi tham gia hoạt động giao lưu với sinh viên các trường khác là gì?",
+"km": "តើការលំបាកធំបំផុតដែលអ្នកមានអារម្មណ៍នៅពេលធ្វើសកម្មភាពផ្លាស់ប្តូរជាមួយនិស្សិតសាកលវិទ្យាល័យផ្សេងគឺអ្វី?"
+},
+"언어 및 소통의 장벽": {
+"en": "Language and communication barriers",
+"zh": "语言及沟通障碍",
+"vi": "Rào cản ngôn ngữ và giao tiếp",
+"km": "របាំងភាសា និងការប្រាស្រ័យទាក់ទង"
+},
+"지속적으로 소통할 수 있는 모임 공간 및 시간 부족": {
+"en": "Not enough space or time to keep meeting",
+"zh": "缺乏可持续交流的聚会空间和时间",
+"vi": "Thiếu không gian và thời gian gặp gỡ để giao lưu thường xuyên",
+"km": "ខ្វះទីកន្លែង និងពេលវេលាជួបជុំដើម្បីទំនាក់ទំនងជាប្រចាំ"
+},
+"대학 간 이동거리 및 시간 조율의 부담": {
+"en": "Travel distance between universities and coordinating schedules",
+"zh": "大学间移动距离及时间协调的负担",
+"vi": "Áp lực về khoảng cách di chuyển và sắp xếp thời gian giữa các trường",
+"km": "បន្ទុកនៃចម្ងាយធ្វើដំណើរ និងការសម្របសម្រួលពេលវេលារវាងសាកលវិទ្យាល័យ"
+},
+"문화적 차이 및 초반의 서먹함": {
+"en": "Cultural differences and awkwardness at first",
+"zh": "文化差异及初期的生疏感",
+"vi": "Khác biệt văn hóa và sự ngượng ngùng ban đầu",
+"km": "ភាពខុសគ្នាផ្នែកវប្បធម៌ និងភាពមិនទាន់ស្និទ្ធស្នាលនៅដំណាក់កាលដំបូង"
+},
+"프로그램 참여 중 행정적 지원(안내, 시설 이용 등)은 어느 정도로 원활하게 이루어졌습니까?": {
+"en": "How smooth was the administrative support (guidance, use of facilities, etc.) during the program?",
+"zh": "参与项目期间，行政支援（指导、设施使用等）的顺畅程度如何？",
+"vi": "Trong quá trình tham gia chương trình, các hỗ trợ hành chính (hướng dẫn, sử dụng cơ sở vật chất…) được thực hiện thuận lợi ở mức độ nào?",
+"km": "ក្នុងអំឡុងពេលចូលរួមកម្មវិធី តើការគាំទ្រផ្នែករដ្ឋបាល (ការណែនាំ ការប្រើប្រាស់សម្ភារៈបរិក្ខារ ។ល។) ដំណើរការរលូនកម្រិតណា?"
+},
+"매우 원활했다": {
+"en": "Very smooth",
+"zh": "非常顺畅",
+"vi": "Rất thuận lợi",
+"km": "រលូនខ្លាំង"
+},
+"원활했다": {
+"en": "Smooth",
+"zh": "顺畅",
+"vi": "Thuận lợi",
+"km": "រលូន"
+},
+"원활하지 않았다": {
+"en": "Not smooth",
+"zh": "不顺畅",
+"vi": "Không thuận lợi",
+"km": "មិនរលូន"
+},
+"매우 원활하지 않았다": {
+"en": "Not smooth at all",
+"zh": "非常不顺畅",
+"vi": "Rất không thuận lợi",
+"km": "មិនរលូនខ្លាំង"
+},
+"정보 전달의 신속·정확성": {
+"en": "Timely and clear information",
+"zh": "信息传达的及时性与准确性",
+"vi": "Tính kịp thời và chính xác của thông tin",
+"km": "ភាពទាន់ពេល និងភាពត្រឹមត្រូវនៃការផ្តល់ព័ត៌មាន"
+},
+"프로그램 일정, 이동수단(셔틀버스 등), 준비사항에 대한 안내가 적시에 명확하게 전달되었습니까?": {
+"en": "Was information about the schedule, transport (shuttle bus, etc.) and things to prepare given on time and clearly?",
+"zh": "有关项目日程、交通工具（班车等）、准备事项的通知是否及时、明确地传达？",
+"vi": "Các thông báo về lịch trình chương trình, phương tiện di chuyển (xe đưa đón…) và những điều cần chuẩn bị có được truyền đạt kịp thời và rõ ràng không?",
+"km": "តើការជូនដំណឹងអំពីកាលវិភាគកម្មវិធី មធ្យោបាយធ្វើដំណើរ (ឡានដឹកជញ្ជូន ។ល។) និងរបស់ដែលត្រូវត្រៀម ត្រូវបានផ្តល់ទាន់ពេល និងច្បាស់លាស់ដែរឬទេ?"
+},
+"매우 명확": {
+"en": "Very clear",
+"zh": "非常明确",
+"vi": "Rất rõ ràng",
+"km": "ច្បាស់លាស់ខ្លាំង"
+},
+"명확": {
+"en": "Clear",
+"zh": "明确",
+"vi": "Rõ ràng",
+"km": "ច្បាស់លាស់"
+},
+"미흡": {
+"en": "Unclear",
+"zh": "欠佳",
+"vi": "Chưa tốt",
+"km": "មិនសូវល្អ"
+},
+"매우 미흡": {
+"en": "Very unclear",
+"zh": "非常欠佳",
+"vi": "Rất chưa tốt",
+"km": "មិនល្អខ្លាំង"
+},
+"MEGAversity 연합대학 참여 중 가장 만족스러웠던 점을 최대 2개까지 선택해 주십시오.": {
+"en": "Choose up to 2 things you were most satisfied with while taking part in MEGAversity Joint University.",
+"zh": "请选择参加 MEGAversity 联合大学期间最满意的地方（最多 2 项）。",
+"vi": "Hãy chọn tối đa 2 điều bạn hài lòng nhất khi tham gia Đại học Liên kết MEGAversity.",
+"km": "សូមជ្រើសរើសយ៉ាងច្រើន ២ ចំណុចដែលអ្នកពេញចិត្តបំផុតក្នុងអំឡុងពេលចូលរួមសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity។"
+},
+"다양한 대학의 학생들과 교류할 수 있었던 점": {
+"en": "Meeting students from different universities",
+"zh": "能够与多所大学的学生交流",
+"vi": "Được giao lưu với sinh viên nhiều trường khác nhau",
+"km": "បានផ្លាស់ប្តូរជាមួយនិស្សិតពីសាកលវិទ្យាល័យជាច្រើន"
+},
+"새로운 캠퍼스(글로벌연합캠퍼스) 시설을 이용할 수 있었던 점": {
+"en": "Using the facilities of a new campus (Global Joint Campus)",
+"zh": "能够使用新校区（全球联合校区）的设施",
+"vi": "Được sử dụng cơ sở vật chất của khuôn viên mới (Khuôn viên Liên kết Toàn cầu)",
+"km": "បានប្រើប្រាស់សម្ភារៈបរិក្ខារនៃបរិវេណសិក្សាថ្មី (បរិវេណសិក្សាសម្ព័ន្ធសកល)"
+},
+"공동교육과정 수업을 통해 새로운 학습 경험을 한 점": {
+"en": "New learning experiences through the joint curriculum classes",
+"zh": "通过联合课程获得了新的学习经历",
+"vi": "Có trải nghiệm học tập mới qua các môn học của chương trình đào tạo chung",
+"km": "បានបទពិសោធន៍សិក្សាថ្មីតាមរយៈមុខវិជ្ជាកម្មវិធីសិក្សារួម"
+},
+"한국어 교육 및 경북학 프로그램이 도움이 된 점": {
+"en": "The Korean language and Gyeongbuk Studies programs were helpful",
+"zh": "韩国语教育及庆北学项目很有帮助",
+"vi": "Chương trình giáo dục tiếng Hàn và Gyeongbuk học hữu ích",
+"km": "កម្មវិធីអប់រំភាសាកូរ៉េ និង Gyeongbuk សិក្សាមានប្រយោជន៍"
+},
+"함께 참여하는 비교과 프로그램(문화체험, 특강 등)이 유익했던 점": {
+"en": "The joint extracurricular programs (cultural experiences, special lectures, etc.) were useful",
+"zh": "共同参与的非学分项目（文化体验、专题讲座等）很有益",
+"vi": "Các chương trình ngoại khóa cùng tham gia (trải nghiệm văn hóa, chuyên đề…) bổ ích",
+"km": "កម្មវិធីក្រៅកម្មវិធីសិក្សាដែលចូលរួមជាមួយគ្នា (បទពិសោធន៍វប្បធម៌ បាឋកថាពិសេស ។ល។) មានប្រយោជន៍"
+},
+"상담·학사·생활 안내, 셔틀버스 운행 등 학생 지원을 받을 수 있었던 점": {
+"en": "Getting student support such as counseling, academic and daily-life guidance, and shuttle buses",
+"zh": "能够获得咨询、学务·生活指导、班车运营等学生支持",
+"vi": "Được hỗ trợ sinh viên như tư vấn, hướng dẫn học vụ – đời sống, xe đưa đón…",
+"km": "បានទទួលការគាំទ្រនិស្សិត ដូចជាការប្រឹក្សា ការណែនាំផ្នែកសិក្សា និងជីវិតប្រចាំថ្ងៃ និងឡានដឹកជញ្ជូន"
+},
+"추천 의향": {
+"en": "Would you recommend it?",
+"zh": "推荐意向",
+"vi": "Ý định giới thiệu",
+"km": "បំណងណែនាំ"
+},
+"동료 유학생이나 후배들에게 MEGAversity 연합대학 프로그램 참여를 추천하시겠습니까?": {
+"en": "Would you recommend the MEGAversity Joint University program to other international students or juniors?",
+"zh": "您是否会向其他留学生或学弟学妹推荐参加 MEGAversity 联合大学项目？",
+"vi": "Bạn có giới thiệu chương trình Đại học Liên kết MEGAversity cho bạn bè du học sinh hoặc các bạn khóa sau không?",
+"km": "តើអ្នកនឹងណែនាំមិត្តនិស្សិតបរទេស ឬប្អូនៗជំនាន់ក្រោយឱ្យចូលរួមកម្មវិធីសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ដែរឬទេ?"
+},
+"적극 추천": {
+"en": "Definitely recommend",
+"zh": "积极推荐",
+"vi": "Chắc chắn sẽ giới thiệu",
+"km": "ណែនាំយ៉ាងសកម្ម"
+},
+"추천하는 편": {
+"en": "Probably recommend",
+"zh": "倾向于推荐",
+"vi": "Có thể sẽ giới thiệu",
+"km": "ប្រហែលជាណែនាំ"
+},
+"별로 추천 안 함": {
+"en": "Probably not recommend",
+"zh": "不太会推荐",
+"vi": "Có lẽ không giới thiệu",
+"km": "មិនសូវណែនាំ"
+},
+"전혀 추천 안 함": {
+"en": "Definitely not recommend",
+"zh": "完全不推荐",
+"vi": "Chắc chắn không giới thiệu",
+"km": "មិនណែនាំសោះ"
+},
+"전반적 만족도": {
+"en": "Overall satisfaction",
+"zh": "总体满意度",
+"vi": "Mức độ hài lòng chung",
+"km": "ការពេញចិត្តជារួម"
+},
+"MEGAversity 연합대학 프로그램(공동교육과정 수업·비교과 프로그램 등) 참여 경험 전반에 대해 얼마나 만족하십니까?": {
+"en": "Overall, how satisfied are you with your experience in the MEGAversity Joint University programs (joint curriculum classes, extracurricular programs, etc.)?",
+"zh": "您对参加 MEGAversity 联合大学项目（联合课程、非学分项目等）的整体经历满意度如何？",
+"vi": "Nhìn chung, bạn hài lòng như thế nào với trải nghiệm tham gia các chương trình của Đại học Liên kết MEGAversity (môn học chương trình đào tạo chung, chương trình ngoại khóa…)?",
+"km": "ជារួម តើអ្នកពេញចិត្តកម្រិតណាចំពោះបទពិសោធន៍ចូលរួមកម្មវិធីរបស់សាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity (មុខវិជ្ជាកម្មវិធីសិក្សារួម កម្មវិធីក្រៅកម្មវិធីសិក្សា ។ល។)?"
+},
+"글로벌연합캠퍼스 등 관련 시설 이용이나 이동 과정에서 가장 우선적으로 개선되어야 할 점은 무엇입니까?": {
+"en": "When using the Global Joint Campus and related facilities or travelling between campuses, what should be improved first?",
+"zh": "在使用全球联合校区等相关设施或移动过程中，最需要优先改进的是什么？",
+"vi": "Trong việc sử dụng cơ sở vật chất như Khuôn viên Liên kết Toàn cầu hoặc khi di chuyển, điều gì cần được cải thiện ưu tiên nhất?",
+"km": "ក្នុងការប្រើប្រាស់សម្ភារៈបរិក្ខារដូចជាបរិវេណសិក្សាសម្ព័ន្ធសកល ឬក្នុងការធ្វើដំណើរ តើចំណុចណាដែលត្រូវកែលម្អជាអាទិភាពបំផុត?"
+},
+"대학 간 이동셔틀버스 운행 횟수 증편 및 배차시간 최적화": {
+"en": "More shuttle buses between universities and better timetables",
+"zh": "增加大学间班车运行班次并优化发车时间",
+"vi": "Tăng số chuyến xe buýt đưa đón giữa các trường và tối ưu hóa giờ chạy",
+"km": "បង្កើនចំនួនជើងឡានដឹកជញ្ជូនរវាងសាកលវិទ្យាល័យ និងកែសម្រួលម៉ោងចេញដំណើរ"
+},
+"글로벌연합캠퍼스 내 휴게·자습 공간(라운지 등) 확충": {
+"en": "More rest and self-study spaces (lounges, etc.) at the Global Joint Campus",
+"zh": "扩充全球联合校区内的休息·自习空间（休息室等）",
+"vi": "Mở rộng không gian nghỉ ngơi – tự học (phòng chờ…) tại Khuôn viên Liên kết Toàn cầu",
+"km": "ពង្រីកកន្លែងសម្រាក និងសិក្សាដោយខ្លួនឯង (បន្ទប់សម្រាក ។ល។) នៅបរិវេណសិក្សាសម្ព័ន្ធសកល"
+},
+"강의실 내 Wi-Fi 및 IT/학습 기자재 환경 개선": {
+"en": "Better Wi-Fi and IT/learning equipment in classrooms",
+"zh": "改善教室 Wi-Fi 及 IT/学习设备环境",
+"vi": "Cải thiện Wi-Fi và trang thiết bị IT/học tập trong phòng học",
+"km": "កែលម្អ Wi-Fi និងឧបករណ៍ IT/សិក្សាក្នុងថ្នាក់រៀន"
+},
+"시설 위치 및 이용수칙에 대한 사전 다국어 안내": {
+"en": "Multilingual information in advance about facility locations and rules",
+"zh": "提前以多种语言说明设施位置及使用规则",
+"vi": "Hướng dẫn trước bằng nhiều ngôn ngữ về vị trí và quy định sử dụng cơ sở vật chất",
+"km": "ការណែនាំជាមុនជាពហុភាសាអំពីទីតាំង និងបទបញ្ជាប្រើប្រាស់សម្ភារៈបរិក្ខារ"
+},
+"특별히 불편한 점 없음": {
+"en": "Nothing particularly inconvenient",
+"zh": "没有特别不便之处",
+"vi": "Không có điều gì đặc biệt bất tiện",
+"km": "គ្មានចំណុចមិនងាយស្រួលពិសេស"
+},
+"향후 MEGAversity 연합대학에서 가장 우선적으로 확대·강화되길 희망하는 프로그램은 무엇입니까?": {
+"en": "Which program would you most like MEGAversity Joint University to expand or strengthen?",
+"zh": "您最希望 MEGAversity 联合大学今后优先扩大·加强的项目是什么？",
+"vi": "Bạn mong muốn Đại học Liên kết MEGAversity ưu tiên mở rộng, tăng cường chương trình nào nhất trong thời gian tới?",
+"km": "តើកម្មវិធីណាដែលអ្នកចង់ឱ្យសាកលវិទ្យាល័យសម្ព័ន្ធ MEGAversity ពង្រីក និងពង្រឹងជាអាទិភាពបំផុតនាពេលខាងមុខ?"
+},
+"경북지역 기업 인턴십 및 현장실습 프로그램": {
+"en": "Internships and field training at companies in Gyeongbuk",
+"zh": "庆北地区企业实习及现场实践项目",
+"vi": "Chương trình thực tập và thực tế tại doanh nghiệp vùng Gyeongbuk",
+"km": "កម្មវិធីកម្មសិក្សា និងការអនុវត្តជាក់ស្តែងនៅក្រុមហ៊ុនក្នុងតំបន់ Gyeongbuk"
+},
+"TOPIK(한국어능력시험) 급수별 집중 대비반": {
+"en": "Intensive TOPIK (Test of Proficiency in Korean) classes by level",
+"zh": "TOPIK（韩国语能力考试）分级集中备考班",
+"vi": "Lớp luyện thi TOPIK chuyên sâu theo từng cấp độ",
+"km": "ថ្នាក់ត្រៀមប្រឡង TOPIK យ៉ាងស៊ីជម្រៅតាមកម្រិត"
+},
+"K-Culture 심화체험 및 지역문화탐방": {
+"en": "In-depth K-Culture experiences and local culture tours",
+"zh": "K-Culture 深度体验及地区文化探访",
+"vi": "Trải nghiệm K-Culture chuyên sâu và khám phá văn hóa địa phương",
+"km": "បទពិសោធន៍ K-Culture ស៊ីជម្រៅ និងការស្វែងយល់វប្បធម៌តំបន់"
+},
+"3개 대학 유학생-한국인학생 1:1 멘토링": {
+"en": "1:1 mentoring between international and Korean students of the three universities",
+"zh": "3 所大学留学生与韩国学生 1:1 导师结对",
+"vi": "Cố vấn 1:1 giữa du học sinh và sinh viên Hàn Quốc của 3 trường",
+"km": "ការណែនាំ ១:១ រវាងនិស្សិតបរទេស និងនិស្សិតកូរ៉េនៃសាកលវិទ្យាល័យទាំង ៣"
+},
+"외국인 유학생 전용 취업박람회 및 비자상담회": {
+"en": "Job fairs and visa counseling only for international students",
+"zh": "外国留学生专场招聘会及签证咨询会",
+"vi": "Hội chợ việc làm và tư vấn visa dành riêng cho du học sinh nước ngoài",
+"km": "ពិព័រណ៍ការងារ និងការប្រឹក្សាទិដ្ឋាការសម្រាប់និស្សិតបរទេស"
+},
+"한국어 합창 등 동아리 활동을 통한 한국어 능력 향상 및 지역 문화교류": {
+"en": "Club activities such as a Korean choir to improve Korean and for local cultural exchange",
+"zh": "通过韩国语合唱等社团活动提高韩国语能力并进行地区文化交流",
+"vi": "Hoạt động câu lạc bộ như hợp xướng tiếng Hàn để nâng cao tiếng Hàn và giao lưu văn hóa địa phương",
+"km": "សកម្មភាពក្លឹប ដូចជាចម្រៀងក្រុមភាសាកូរ៉េ ដើម្បីលើកកម្ពស់ភាសាកូរ៉េ និងការផ្លាស់ប្តូរវប្បធម៌ក្នុងតំបន់"
+},
+"III. 지역 정주 및 미래 계획": {
+"en": "III. Regional Settlement and Future Plans",
+"zh": "III. 地区定居及未来规划",
+"vi": "III. Định cư tại địa phương và kế hoạch tương lai",
+"km": "III. ការតាំងទីលំនៅក្នុងតំបន់ និងផែនការអនាគត"
+},
+"Regional Settlement & Future Plan": {
+"en": "Regional Settlement & Future Plan",
+"zh": "Regional Settlement & Future Plan",
+"vi": "Regional Settlement & Future Plan",
+"km": "Regional Settlement & Future Plan"
+},
+"졸업 후 한국(특히 경북 지역)에 취업하고 정주(거주)할 의향이 어느 정도 있으십니까?": {
+"en": "After graduation, how willing are you to work and settle (live) in Korea, especially in the Gyeongbuk region?",
+"zh": "毕业后，您有多大意愿在韩国（尤其是庆北地区）就业并定居（居住）？",
+"vi": "Sau khi tốt nghiệp, bạn có ý định làm việc và định cư (sinh sống) tại Hàn Quốc (đặc biệt là vùng Gyeongbuk) ở mức độ nào?",
+"km": "ក្រោយបញ្ចប់ការសិក្សា តើអ្នកមានបំណងធ្វើការ និងតាំងទីលំនៅ (រស់នៅ) នៅប្រទេសកូរ៉េ (ជាពិសេសតំបន់ Gyeongbuk) កម្រិតណា?"
+},
+"적극적으로 희망한다 (의향 매우 높음)": {
+"en": "I strongly want to (very willing)",
+"zh": "积极希望（意愿非常强烈）",
+"vi": "Rất mong muốn (ý định rất cao)",
+"km": "ចង់បានយ៉ាងខ្លាំង (បំណងខ្ពស់ណាស់)"
+},
+"긍정적으로 고려 중이다": {
+"en": "I am considering it positively",
+"zh": "正在积极考虑",
+"vi": "Đang cân nhắc tích cực",
+"km": "កំពុងពិចារណាជាវិជ្ជមាន"
+},
+"잘 모르겠다 (고민 중)": {
+"en": "I am not sure (still thinking)",
+"zh": "不太清楚（还在考虑中）",
+"vi": "Chưa rõ (đang suy nghĩ)",
+"km": "មិនទាន់ដឹង (កំពុងគិត)"
+},
+"희망하지 않는다 (본국 또는 타 지역 이동 계획)": {
+"en": "I do not want to (plan to return home or move elsewhere)",
+"zh": "不希望（计划回国或去其他地区）",
+"vi": "Không mong muốn (dự định về nước hoặc chuyển đến vùng khác)",
+"km": "មិនចង់ (គ្រោងត្រឡប់ទៅប្រទេសកំណើត ឬទៅតំបន់ផ្សេង)"
+},
+"전혀 희망하지 않는다 (의향 없음)": {
+"en": "I do not want to at all (not willing)",
+"zh": "完全不希望（没有意愿）",
+"vi": "Hoàn toàn không mong muốn (không có ý định)",
+"km": "មិនចង់សោះ (គ្មានបំណង)"
+},
+"희망 이유·직종": {
+"en": "Reason and desired job",
+"zh": "希望的理由·职业",
+"vi": "Lý do và ngành nghề mong muốn",
+"km": "មូលហេតុ និងមុខរបរដែលចង់បាន"
+},
+"희망하시는 경우, 그 이유나 희망 직종을 작성해 주십시오.": {
+"en": "If you want to, please write your reason or the kind of job you hope for.",
+"zh": "如果您希望定居，请写下理由或希望从事的职业。",
+"vi": "Nếu bạn mong muốn, hãy viết lý do hoặc ngành nghề bạn muốn làm.",
+"km": "ប្រសិនបើអ្នកចង់ សូមសរសេរមូលហេតុ ឬមុខរបរដែលអ្នកចង់ធ្វើ។"
+},
+"경북 지역 거주를 망설이는 가장 큰 이유는 무엇입니까?": {
+"en": "What is the biggest reason you hesitate to live in the Gyeongbuk region?",
+"zh": "您对在庆北地区居住犹豫不决的最大原因是什么？",
+"vi": "Lý do lớn nhất khiến bạn còn do dự khi sinh sống tại vùng Gyeongbuk là gì?",
+"km": "តើអ្វីជាមូលហេតុធំបំផុតដែលធ្វើឱ្យអ្នកស្ទាក់ស្ទើរក្នុងការរស់នៅតំបន់ Gyeongbuk?"
+},
+"일자리 정보 부족": {
+"en": "Not enough job information",
+"zh": "工作信息不足",
+"vi": "Thiếu thông tin việc làm",
+"km": "ខ្វះព័ត៌មានការងារ"
+},
+"비자 문제 해결의 어려움": {
+"en": "Difficulty solving visa issues",
+"zh": "难以解决签证问题",
+"vi": "Khó giải quyết vấn đề visa",
+"km": "ពិបាកដោះស្រាយបញ្ហាទិដ្ឋាការ"
+},
+"한국어 소통의 어려움": {
+"en": "Difficulty communicating in Korean",
+"zh": "韩语沟通困难",
+"vi": "Khó khăn trong giao tiếp bằng tiếng Hàn",
+"km": "ពិបាកប្រាស្រ័យទាក់ទងជាភាសាកូរ៉េ"
+},
+"문화적 차이의 어려움": {
+"en": "Difficulties from cultural differences",
+"zh": "文化差异带来的困难",
+"vi": "Khó khăn do khác biệt văn hóa",
+"km": "ការលំបាកដោយសារភាពខុសគ្នាផ្នែកវប្បធម៌"
+},
+"대도시(서울 등) 선호": {
+"en": "Preference for big cities (Seoul, etc.)",
+"zh": "更喜欢大城市（首尔等）",
+"vi": "Thích thành phố lớn (Seoul…)",
+"km": "ចូលចិត្តទីក្រុងធំ (សេអ៊ូល ។ល។)"
+},
+"귀하가 우리나라(한국)에서 궁극적으로 이루고 싶은 목표는 무엇입니까?": {
+"en": "What is the ultimate goal you want to achieve in Korea?",
+"zh": "您在韩国最终想实现的目标是什么？",
+"vi": "Mục tiêu cuối cùng mà bạn muốn đạt được tại Hàn Quốc là gì?",
+"km": "តើគោលដៅចុងក្រោយដែលអ្នកចង់សម្រេចបាននៅប្រទេសកូរ៉េគឺអ្វី?"
+},
+"예: 특정 분야 전문가 되기, 취업 후 영주권 취득, 창업, 한국 문화 체험 등 구체적인 목표를 작성해 주십시오.": {
+"en": "For example: becoming an expert in a field, getting permanent residency after finding a job, starting a business, experiencing Korean culture. Please describe your goal in detail.",
+"zh": "例如：成为某一领域的专家、就业后取得永久居留权、创业、体验韩国文化等，请具体写出您的目标。",
+"vi": "Ví dụ: trở thành chuyên gia trong một lĩnh vực, có việc làm rồi nhận thẻ thường trú, khởi nghiệp, trải nghiệm văn hóa Hàn Quốc… Hãy viết mục tiêu cụ thể.",
+"km": "ឧទាហរណ៍៖ ក្លាយជាអ្នកជំនាញក្នុងវិស័យណាមួយ ទទួលបានការងារ ហើយទទួលបានសិទ្ធិស្នាក់នៅអចិន្ត្រៃយ៍ បង្កើតអាជីវកម្ម បទពិសោធន៍វប្បធម៌កូរ៉េ ។ល។ សូមសរសេរគោលដៅឱ្យបានជាក់លាក់។"
+},
+"IV. 응답자 정보": {
+"en": "IV. About You",
+"zh": "IV. 答卷人信息",
+"vi": "IV. Thông tin người trả lời",
+"km": "IV. ព័ត៌មានអំពីអ្នកឆ្លើយ"
+},
+"Demographic Information": {
+"en": "Demographic Information",
+"zh": "Demographic Information",
+"vi": "Demographic Information",
+"km": "Demographic Information"
+},
+"대학": {
+"en": "University",
+"zh": "大学",
+"vi": "Trường",
+"km": "សាកលវិទ្យាល័យ"
+},
+"대학을 선택해 주십시오.": {
+"en": "Please choose your university.",
+"zh": "请选择您的大学。",
+"vi": "Vui lòng chọn trường của bạn.",
+"km": "សូមជ្រើសរើសសាកលវិទ្យាល័យរបស់អ្នក។"
+},
+"University": {
+"en": "University",
+"zh": "University",
+"vi": "University",
+"km": "University"
+},
+"경운대학교": {
+"en": "Kyungwoon University",
+"zh": "庆云大学",
+"vi": "Đại học Kyungwoon",
+"km": "សាកលវិទ្យាល័យ Kyungwoon"
+},
+"국립금오공과대학교": {
+"en": "Kumoh National Institute of Technology",
+"zh": "国立金乌工科大学",
+"vi": "Học viện Công nghệ Quốc gia Kumoh",
+"km": "វិទ្យាស្ថានបច្ចេកវិទ្យាជាតិ Kumoh"
+},
+"구미대학교": {
+"en": "Gumi University",
+"zh": "龟尾大学",
+"vi": "Đại học Gumi",
+"km": "សាកលវិទ្យាល័យ Gumi"
+},
+"학년": {
+"en": "Year",
+"zh": "年级",
+"vi": "Năm học",
+"km": "ឆ្នាំសិក្សា"
+},
+"학년을 선택해 주십시오.": {
+"en": "Please choose your year of study.",
+"zh": "请选择您的年级。",
+"vi": "Vui lòng chọn năm học của bạn.",
+"km": "សូមជ្រើសរើសឆ្នាំសិក្សារបស់អ្នក។"
+},
+"Grade": {
+"en": "Grade",
+"zh": "Grade",
+"vi": "Grade",
+"km": "Grade"
+},
+"1학년": {
+"en": "1st year",
+"zh": "大一",
+"vi": "Năm 1",
+"km": "ឆ្នាំទី ១"
+},
+"2학년": {
+"en": "2nd year",
+"zh": "大二",
+"vi": "Năm 2",
+"km": "ឆ្នាំទី ២"
+},
+"3학년": {
+"en": "3rd year",
+"zh": "大三",
+"vi": "Năm 3",
+"km": "ឆ្នាំទី ៣"
+},
+"4학년": {
+"en": "4th year",
+"zh": "大四",
+"vi": "Năm 4",
+"km": "ឆ្នាំទី ៤"
+},
+"대학원(석사·박사)": {
+"en": "Graduate school (master's or doctoral)",
+"zh": "研究生（硕士·博士）",
+"vi": "Sau đại học (thạc sĩ – tiến sĩ)",
+"km": "ថ្នាក់ក្រោយឧត្តម (អនុបណ្ឌិត និងបណ្ឌិត)"
+},
+"전공": {
+"en": "Major",
+"zh": "专业",
+"vi": "Chuyên ngành",
+"km": "ជំនាញ"
+},
+"학과·전공을 선택해 주십시오.": {
+"en": "Please choose your department or major.",
+"zh": "请选择您的院系·专业。",
+"vi": "Vui lòng chọn khoa/chuyên ngành của bạn.",
+"km": "សូមជ្រើសរើសមហាវិទ្យាល័យ ឬជំនាញរបស់អ្នក។"
+},
+"Major": {
+"en": "Major",
+"zh": "Major",
+"vi": "Major",
+"km": "Major"
+},
+"글로벌경영학과": {
+"en": "Global Business (글로벌경영학과)",
+"zh": "全球经营学科 (글로벌경영학과)",
+"vi": "Quản trị kinh doanh toàn cầu (글로벌경영학과)",
+"km": "មហាវិទ្យាល័យគ្រប់គ្រងសកល (글로벌경영학과)"
+},
+"글로벌한국학과": {
+"en": "Global Korean Studies (글로벌한국학과)",
+"zh": "全球韩国学科 (글로벌한국학과)",
+"vi": "Hàn Quốc học toàn cầu (글로벌한국학과)",
+"km": "មហាវិទ្យាល័យកូរ៉េសិក្សាសកល (글로벌한국학과)"
+},
+"디지털콘텐츠학과": {
+"en": "Digital Content (디지털콘텐츠학과)",
+"zh": "数字内容学科 (디지털콘텐츠학과)",
+"vi": "Nội dung số (디지털콘텐츠학과)",
+"km": "មហាវិទ្យាល័យមាតិកាឌីជីថល (디지털콘텐츠학과)"
+},
+"바이오헬스케어학과": {
+"en": "Bio Healthcare (바이오헬스케어학과)",
+"zh": "生物健康护理学科 (바이오헬스케어학과)",
+"vi": "Chăm sóc sức khỏe sinh học (바이오헬스케어학과)",
+"km": "មហាវិទ្យាល័យថែទាំសុខភាពជីវសាស្ត្រ (바이오헬스케어학과)"
+},
+"케어서비스전공": {
+"en": "Care Services (케어서비스전공)",
+"zh": "护理服务专业 (케어서비스전공)",
+"vi": "Dịch vụ chăm sóc (케어서비스전공)",
+"km": "ជំនាញសេវាថែទាំ (케어서비스전공)"
+},
+"위 목록에 없는 학과·전공": {
+"en": "Department or major not listed above",
+"zh": "以上列表中没有的院系·专业",
+"vi": "Khoa/chuyên ngành không có trong danh sách",
+"km": "មហាវិទ្យាល័យ ឬជំនាញដែលមិនមានក្នុងបញ្ជីខាងលើ"
+},
+"나노소재에너지융합전공": {
+"en": "Nano Materials and Energy Convergence (나노소재에너지융합전공)",
+"zh": "纳米材料能源融合专业 (나노소재에너지융합전공)",
+"vi": "Hội tụ vật liệu nano và năng lượng (나노소재에너지융합전공)",
+"km": "ជំនាញសមាហរណកម្មសម្ភារៈណាណូ និងថាមពល (나노소재에너지융합전공)"
+},
+"메디컬IT융합전공": {
+"en": "Medical IT Convergence (메디컬IT융합전공)",
+"zh": "医疗 IT 融合专业 (메디컬IT융합전공)",
+"vi": "Hội tụ IT y tế (메디컬IT융합전공)",
+"km": "ជំនាញសមាហរណកម្ម IT វេជ្ជសាស្ត្រ (메디컬IT융합전공)"
+},
+"스마트제조시스템전공": {
+"en": "Smart Manufacturing Systems (스마트제조시스템전공)",
+"zh": "智能制造系统专业 (스마트제조시스템전공)",
+"vi": "Hệ thống sản xuất thông minh (스마트제조시스템전공)",
+"km": "ជំនាញប្រព័ន្ធផលិតកម្មឆ្លាតវៃ (스마트제조시스템전공)"
+},
+"글로벌경영전공": {
+"en": "Global Business (글로벌경영전공)",
+"zh": "全球经营专业 (글로벌경영전공)",
+"vi": "Quản trị kinh doanh toàn cầu (글로벌경영전공)",
+"km": "ជំនាញគ្រប់គ្រងសកល (글로벌경영전공)"
+},
+"반도체전자통신공학전공": {
+"en": "Semiconductor, Electronics and Communication Engineering (반도체전자통신공학전공)",
+"zh": "半导体电子通信工程专业 (반도체전자통신공학전공)",
+"vi": "Kỹ thuật bán dẫn – điện tử – viễn thông (반도체전자통신공학전공)",
+"km": "ជំនាញវិស្វកម្មសេមីកុងដុកទ័រ អេឡិចត្រូនិក និងទូរគមនាគមន៍ (반도체전자통신공학전공)"
+},
+"스마트건설기계전공": {
+"en": "Smart Construction Machinery (스마트건설기계전공)",
+"zh": "智能建筑机械专业 (스마트건설기계전공)",
+"vi": "Máy xây dựng thông minh (스마트건설기계전공)",
+"km": "ជំនាញគ្រឿងចក្រសំណង់ឆ្លាតវៃ (스마트건설기계전공)"
+},
+"기계자동차공학전공": {
+"en": "Mechanical and Automotive Engineering (기계자동차공학전공)",
+"zh": "机械汽车工程专业 (기계자동차공학전공)",
+"vi": "Kỹ thuật cơ khí – ô tô (기계자동차공학전공)",
+"km": "ជំនាញវិស្វកម្មមេកានិក និងរថយន្ត (기계자동차공학전공)"
+},
+"수강 트랙": {
+"en": "Study track",
+"zh": "授课方向",
+"vi": "Hệ học",
+"km": "ផ្លូវសិក្សា"
+},
+"수강 트랙을 선택해 주십시오.": {
+"en": "Please choose your study track.",
+"zh": "请选择您的授课方向。",
+"vi": "Vui lòng chọn hệ học của bạn.",
+"km": "សូមជ្រើសរើសផ្លូវសិក្សារបស់អ្នក។"
+},
+"Track": {
+"en": "Track",
+"zh": "Track",
+"vi": "Track",
+"km": "Track"
+},
+"한국어 트랙": {
+"en": "Korean track",
+"zh": "韩国语授课",
+"vi": "Hệ tiếng Hàn",
+"km": "ផ្លូវសិក្សាភាសាកូរ៉េ"
+},
+"영어 트랙": {
+"en": "English track",
+"zh": "英语授课",
+"vi": "Hệ tiếng Anh",
+"km": "ផ្លូវសិក្សាភាសាអង់គ្លេស"
+},
+"한국어 구사능력": {
+"en": "Korean proficiency",
+"zh": "韩语能力",
+"vi": "Năng lực tiếng Hàn",
+"km": "សមត្ថភាពភាសាកូរ៉េ"
+},
+"본인의 한국어 구사능력은 어느 수준입니까?": {
+"en": "How well do you speak Korean?",
+"zh": "您的韩语水平如何？",
+"vi": "Trình độ tiếng Hàn của bạn ở mức nào?",
+"km": "តើសមត្ថភាពនិយាយភាសាកូរ៉េរបស់អ្នកស្ថិតក្នុងកម្រិតណា?"
+},
+"매우 능숙하게 구사함 / 최고 수준": {
+"en": "Very fluent / highest level",
+"zh": "非常熟练 / 最高水平",
+"vi": "Sử dụng rất thành thạo / Trình độ cao nhất",
+"km": "ស្ទាត់ជំនាញខ្លាំង / កម្រិតខ្ពស់បំផុត"
+},
+"능숙하게 구사함 / 상급 수준": {
+"en": "Fluent / advanced",
+"zh": "熟练 / 高级水平",
+"vi": "Sử dụng thành thạo / Trình độ cao cấp",
+"km": "ស្ទាត់ជំនាញ / កម្រិតខ្ពស់"
+},
+"보통 수준으로 구사함 / 중급 수준": {
+"en": "Fair / intermediate",
+"zh": "一般 / 中级水平",
+"vi": "Sử dụng ở mức bình thường / Trình độ trung cấp",
+"km": "និយាយបានធម្មតា / កម្រិតមធ្យម"
+},
+"능숙하지 못하게 구사함 / 초급 수준": {
+"en": "Not fluent / beginner",
+"zh": "不太熟练 / 初级水平",
+"vi": "Sử dụng chưa thành thạo / Trình độ sơ cấp",
+"km": "មិនសូវស្ទាត់ / កម្រិតដំបូង"
+},
+"전혀 구사하지 못함 / 기초 수준": {
+"en": "Cannot speak at all / basic",
+"zh": "完全不会 / 基础水平",
+"vi": "Hoàn toàn không sử dụng được / Trình độ cơ bản",
+"km": "មិនចេះសោះ / កម្រិតមូលដ្ឋាន"
+},
+"국적": {
+"en": "Nationality",
+"zh": "国籍",
+"vi": "Quốc tịch",
+"km": "សញ្ជាតិ"
+},
+"국적을 선택해 주십시오.": {
+"en": "Please choose your nationality.",
+"zh": "请选择您的国籍。",
+"vi": "Vui lòng chọn quốc tịch của bạn.",
+"km": "សូមជ្រើសរើសសញ្ជាតិរបស់អ្នក។"
+},
+"Nationality": {
+"en": "Nationality",
+"zh": "Nationality",
+"vi": "Nationality",
+"km": "Nationality"
+},
+"네팔": {
+"en": "Nepal",
+"zh": "尼泊尔",
+"vi": "Nepal",
+"km": "នេប៉ាល់"
+},
+"우즈베키스탄": {
+"en": "Uzbekistan",
+"zh": "乌兹别克斯坦",
+"vi": "Uzbekistan",
+"km": "អ៊ូសបេគីស្ថាន"
+},
+"몽골": {
+"en": "Mongolia",
+"zh": "蒙古",
+"vi": "Mông Cổ",
+"km": "ម៉ុងហ្គោលី"
+},
+"베트남": {
+"en": "Vietnam",
+"zh": "越南",
+"vi": "Việt Nam",
+"km": "វៀតណាម"
+},
+"캄보디아": {
+"en": "Cambodia",
+"zh": "柬埔寨",
+"vi": "Campuchia",
+"km": "កម្ពុជា"
+},
+"미얀마": {
+"en": "Myanmar",
+"zh": "缅甸",
+"vi": "Myanmar",
+"km": "មីយ៉ាន់ម៉ា"
+},
+"중국": {
+"en": "China",
+"zh": "中国",
+"vi": "Trung Quốc",
+"km": "ចិន"
+},
+"키르기스스탄": {
+"en": "Kyrgyzstan",
+"zh": "吉尔吉斯斯坦",
+"vi": "Kyrgyzstan",
+"km": "កៀហ្ស៊ីស៊ីស្ថាន"
+},
+"아제르바이잔": {
+"en": "Azerbaijan",
+"zh": "阿塞拜疆",
+"vi": "Azerbaijan",
+"km": "អាស៊ែបៃហ្សង់"
+},
+"러시아": {
+"en": "Russia",
+"zh": "俄罗斯",
+"vi": "Nga",
+"km": "រុស្ស៊ី"
+},
+"필리핀": {
+"en": "Philippines",
+"zh": "菲律宾",
+"vi": "Philippines",
+"km": "ហ្វីលីពីន"
+},
+"성별": {
+"en": "Gender",
+"zh": "性别",
+"vi": "Giới tính",
+"km": "ភេទ"
+},
+"성별을 선택해 주십시오.": {
+"en": "Please choose your gender.",
+"zh": "请选择您的性别。",
+"vi": "Vui lòng chọn giới tính của bạn.",
+"km": "សូមជ្រើសរើសភេទរបស់អ្នក។"
+},
+"Gender": {
+"en": "Gender",
+"zh": "Gender",
+"vi": "Gender",
+"km": "Gender"
+},
+"남": {
+"en": "Male",
+"zh": "男",
+"vi": "Nam",
+"km": "ប្រុស"
+},
+"여": {
+"en": "Female",
+"zh": "女",
+"vi": "Nữ",
+"km": "ស្រី"
+},
+"한국 연락처 (선택)": {
+"en": "Phone number in Korea (optional)",
+"zh": "韩国联系方式（选填）",
+"vi": "Số điện thoại tại Hàn Quốc (không bắt buộc)",
+"km": "លេខទូរស័ព្ទនៅកូរ៉េ (ស្រេចចិត្ត)"
+},
+"추첨을 통해 기프티콘을 보내 드립니다. 적지 않아도 설문 참여에는 영향이 없습니다.": {
+"en": "Winners of a random draw will receive a mobile gift card (gifticon). Leaving this blank does not affect your survey participation.",
+"zh": "我们将通过抽奖赠送手机礼品券（gifticon）。不填写也不影响参与问卷调查。",
+"vi": "Chúng tôi sẽ gửi phiếu quà tặng di động (gifticon) qua bốc thăm. Không điền cũng không ảnh hưởng đến việc tham gia khảo sát.",
+"km": "យើងនឹងផ្ញើកាតអំណោយតាមទូរស័ព្ទ (gifticon) តាមរយៈការចាប់ឆ្នោត។ ប្រសិនបើមិនបំពេញ ក៏មិនប៉ះពាល់ដល់ការចូលរួមស្ទង់មតិដែរ។"
+},
+"※ 연락처는 추첨을 통한 기프티콘 발송에만 사용되며, 발송 후 즉시 파기합니다. 수집 항목: 휴대전화 번호 · 수집 목적: 기프티콘 추첨 및 발송 · 동의를 거부할 수 있으며, 거부 시 추첨 대상에서만 제외됩니다.": {
+"en": "※ Your phone number is used only to send the gift card through the draw and is deleted right after the gifts are sent. Information collected: mobile phone number · Purpose: gift card draw and delivery · You may refuse to agree; if you do, you will only be excluded from the draw.",
+"zh": "※ 联系方式仅用于抽奖发送礼品券，发送后立即销毁。收集项目：手机号码 · 收集目的：礼品券抽奖及发送 · 您可以拒绝同意，拒绝时仅不参与抽奖。",
+"vi": "※ Số điện thoại chỉ được dùng để gửi phiếu quà tặng qua bốc thăm và sẽ bị hủy ngay sau khi gửi. Thông tin thu thập: số điện thoại di động · Mục đích: bốc thăm và gửi phiếu quà tặng · Bạn có thể từ chối đồng ý; khi từ chối, bạn chỉ không được tham gia bốc thăm.",
+"km": "※ លេខទូរស័ព្ទប្រើតែសម្រាប់ផ្ញើកាតអំណោយតាមរយៈការចាប់ឆ្នោត ហើយនឹងត្រូវលុបចោលភ្លាមៗបន្ទាប់ពីផ្ញើ។ ព័ត៌មានដែលប្រមូល៖ លេខទូរស័ព្ទដៃ · គោលបំណង៖ ចាប់ឆ្នោត និងផ្ញើកាតអំណោយ · អ្នកអាចបដិសេធមិនយល់ព្រម ហើយប្រសិនបើបដិសេធ អ្នកគ្រាន់តែមិនត្រូវបានរាប់បញ្ចូលក្នុងការចាប់ឆ្នោតប៉ុណ្ណោះ។"
+}
+};
+(() => {
+  const LS = ['en', 'zh', 'vi', 'km'];
+  const fill = (o) => {
+    if (!o || !o.ko) return;
+    const lines = o.ko.split('\n');
+    for (const l of LS) {
+      if (o[l]) continue;
+      const t = lines.map((x) => { const k = x.trim(); return k ? ((SURVEY_TR[k] || {})[l] || null) : ''; });
+      if (t.every((x) => x !== null)) o[l] = t.join('\n');
+    }
+  };
+  const S = DEFAULT_SURVEY;
+  for (const k in S.meta) fill(S.meta[k]);
+  for (const it of S.items) {
+    ['title', 'text', 'note', 'who', 'na'].forEach((f) => fill(it[f]));
+    (it.options || []).forEach((o) => fill(o.t));
+    (it.cols || []).forEach((o) => fill(o.t));
+  }
+  S.version = '2026-12-06-i18n';
+})();
+
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const PREVIEW = location.hash === '#preview' || /[?&]preview=1/.test(location.search) || !!(window.APP_PARAMS && APP_PARAMS.preview === '1');
+const ADMIN_URL = window.APP_URL ? APP_URL + '?page=admin' : 'admin.html';
+
+/* 이 페이지에서 새로 쓰는 문구 */
+const X = {
+  ko: { gridRest:'나머지는 모두 \'{na}\'', gridNeed:'모든 항목에 응답해 주세요 (남은 항목 {n}개)', gridOther:'과목명을 적고 만족도를 골라 주세요', upCard:'왼쪽으로 넘기면 다음 장', org1:'조사기관', org2:'조사 수행기관', up:'왼쪽으로 넘기면 다음 문항', intro:'조사 안내', swipe:'옆으로 넘겨 보세요', ready:'이제 설문을 시작해 볼까요?', readySub:'안내를 모두 읽어 주셔서 감사합니다. 솔직한 경험을 들려주세요.', hello:'안녕하세요!', sub:'MEGAversity에 참여한 여러분의 경험을 들려주세요. 여러분의 의견이 더 좋은 수업과 생활 지원으로 이어집니다.', c1:'약 10분', c2:'{n}개 문항', c3:'기프티콘 추첨', pick:'편한 언어를 선택하세요', more:'조사 안내 자세히 보기', anon:'응답 내용은 통계 목적으로만 사용됩니다.', part:'파트 {n}', left:'약 {n}분 남음', skip:'건너뛰기', go:'시작하기', giftOn:'기프티콘 추첨에 참여했어요', lang:'언어 선택', last:'마지막 문항이에요' },
+  vi: { gridRest:'Các mục còn lại: chọn \'{na}\'', gridNeed:'Vui lòng trả lời tất cả các mục (còn {n} mục)', gridOther:'Vui lòng ghi tên và chọn mức độ hài lòng', upCard:'Vuốt sang trái để xem tiếp', org1:'Cơ quan khảo sát', org2:'Đơn vị thực hiện', up:'Vuốt sang trái để sang câu tiếp', intro:'Giới thiệu khảo sát', swipe:'Vuốt sang để xem tiếp', ready:'Bắt đầu khảo sát nhé?', readySub:'Cảm ơn bạn đã đọc hết phần giới thiệu. Hãy chia sẻ trải nghiệm thật của bạn.', hello:'Xin chào!', sub:'Hãy chia sẻ trải nghiệm của bạn khi tham gia MEGAversity. Ý kiến của bạn sẽ giúp lớp học và các hỗ trợ cuộc sống trở nên tốt hơn.', c1:'Khoảng 10 phút', c2:'{n} câu hỏi', c3:'Bốc thăm quà tặng', pick:'Chọn ngôn ngữ bạn thấy thoải mái', more:'Xem chi tiết hướng dẫn khảo sát', anon:'Câu trả lời chỉ được sử dụng cho mục đích thống kê.', part:'Phần {n}', left:'Còn khoảng {n} phút', skip:'Bỏ qua', go:'Bắt đầu', giftOn:'Bạn đã tham gia bốc thăm quà tặng', lang:'Chọn ngôn ngữ', last:'Đây là câu hỏi cuối cùng' },
+  zh: { gridRest:'其余全部选“{na}”', gridNeed:'请回答所有项目（还剩 {n} 项）', gridOther:'请填写名称并选择满意度', upCard:'向左滑动查看下一页', org1:'调查机构', org2:'执行机构', up:'向左滑动进入下一题', intro:'调查说明', swipe:'左右滑动查看', ready:'现在开始答题吧？', readySub:'感谢你读完说明，请真实地分享你的经历。', hello:'你好！', sub:'请分享你参加 MEGAversity 的经历。你的意见将帮助我们把课程和生活支援做得更好。', c1:'约 10 分钟', c2:'{n} 道题', c3:'礼品券抽奖', pick:'请选择你习惯的语言', more:'查看调查说明详情', anon:'回答内容仅用于统计目的。', part:'第 {n} 部分', left:'还剩约 {n} 分钟', skip:'跳过', go:'开始', giftOn:'你已参加礼品券抽奖', lang:'选择语言', last:'这是最后一题' },
+  km: { gridRest:'ផ្នែកដែលនៅសល់ជ្រើស \'{na}\'', gridNeed:'សូមឆ្លើយគ្រប់ជួរ (នៅសល់ {n})', gridOther:'សូមសរសេរឈ្មោះ ហើយជ្រើសរើសកម្រិតពេញចិត្ត', upCard:'អូសទៅឆ្វេង ដើម្បីមើលបន្ត', org1:'ស្ថាប័នស្ទង់មតិ', org2:'ស្ថាប័នអនុវត្ត', up:'អូសទៅឆ្វេង ដើម្បីទៅសំណួរបន្ទាប់', intro:'ការណែនាំអំពីការស្ទង់មតិ', swipe:'អូសទៅចំហៀងដើម្បីមើលបន្ត', ready:'តោះចាប់ផ្តើមការស្ទង់មតិ?', readySub:'សូមអរគុណដែលបានអានការណែនាំទាំងអស់។ សូមចែករំលែកបទពិសោធន៍ពិតរបស់អ្នក។', hello:'សួស្តី!', sub:'សូមចែករំលែកបទពិសោធន៍របស់អ្នកក្នុងការចូលរួម MEGAversity។ មតិរបស់អ្នកនឹងជួយកែលម្អការសិក្សា និងការគាំទ្រការរស់នៅឱ្យកាន់តែប្រសើរ។', c1:'ប្រហែល ១០ នាទី', c2:'{n} សំណួរ', c3:'ចាប់ឆ្នោតកាតអំណោយ', pick:'សូមជ្រើសរើសភាសាដែលអ្នកងាយស្រួល', more:'មើលការណែនាំលម្អិតអំពីការស្ទង់មតិ', anon:'ចម្លើយត្រូវបានប្រើសម្រាប់គោលបំណងស្ថិតិតែប៉ុណ្ណោះ។', part:'ផ្នែកទី {n}', left:'នៅសល់ប្រហែល {n} នាទី', skip:'រំលង', go:'ចាប់ផ្តើម', giftOn:'អ្នកបានចូលរួមការចាប់ឆ្នោតកាតអំណោយ', lang:'ជ្រើសរើសភាសា', last:'នេះជាសំណួរចុងក្រោយ' },
+  en: { gridRest:'Mark the rest as \'{na}\'', gridNeed:'Please answer every row ({n} left)', gridOther:'Please write the name and choose a rating', upCard:'Swipe left for the next page', org1:'Survey by', org2:'Conducted by', up:'Swipe left for the next question', intro:'About the survey', swipe:'Swipe sideways to see more', ready:'Ready to start the survey?', readySub:'Thank you for reading everything. Please share your honest experience.', hello:'Hello!', sub:'Tell us about your experience with MEGAversity. Your opinions will help us improve classes and support for student life.', c1:'About 10 min', c2:'{n} questions', c3:'Gift card draw', pick:'Choose the language you prefer', more:'See survey details', anon:'Your answers are used for statistical purposes only.', part:'Part {n}', left:'About {n} min left', skip:'Skip', go:'Start', giftOn:'You have entered the gift card draw', lang:'Language', last:'This is the last question' }
+};
+
+/* 표시용 텍스트: 이스케이프 + 괄호 묶음은 앞 어절과 함께 줄바꿈되지 않게 */
+function fmt(str) {
+  let h = esc(str);
+  const vi = typeof S !== 'undefined' && S.lang === 'vi';
+  /* 1) 붙어 있는 괄호 묶음: 경운대학교(주관대학), 교육(Teaching) → 한 덩어리 */
+  h = h.replace(/([^\s(（]{1,12}[(（][^()（）]{1,16}[)）][^\s(（]{0,4})/g, (m) => m.length <= 22 ? '<span class="nw">' + m + '</span>' : m);
+  /* 2) 띄어 쓴 괄호 묶음: 들어봤다 (보통) → 앞 어절(베트남어는 두 음절)과 함께 */
+  const re = vi ? /(^|\s)((?:[^\s(（<>]+\s){1,2})?([(（][^()（）<>]{1,16}[)）][^\s<]*)/g : /(^|\s)([^\s(（<>]+\s)?([(（][^()（）<>]{1,16}[)）][^\s<]*)/g;
+  h = h.replace(re, (all, sp, w, par) => {
+    if (w && (w.length + par.length) <= 24) return sp + '<span class="nw">' + w + par + '</span>';
+    return sp + (w || '') + '<span class="nw">' + par + '</span>';
+  });
+  /* 3) 숫자+단위, 물결표 */
+  h = h.replace(/(^|\s)약 (?=\d)/g, '$1약&nbsp;').replace(/ ~ /g, '&nbsp;~&nbsp;');
+  return h;
+}
+const S = { survey: null, settings: { open: true, reviewMode: false, activeLangs: ['ko', 'vi', 'zh', 'km', 'en'] }, lang: 'ko', view: 'welcome', cur: null, answers: {}, started: null, contact: { consent: '', phone: '' }, dir: 1 };
+const T = (o) => tr(o, S.lang);
+const U = (k, v) => { let s = (X[S.lang] && X[S.lang][k]) || (X.ko[k]) || ui(S.lang, k); if (v) for (const n in v) s = s.replace('{' + n + '}', v[n]); return s; };
+const L = (k, v) => ui(S.lang, k, v);
+/* 검토 모드는 test.html에서만 켜짐 (index.html은 항상 실제 응답 모드) */
+const TEST = !!window.TEST_MODE;
+const RV = () => TEST;
+const DK = TEST ? 'mv_draft_test' : 'mv_draft';
+const langs = () => (PREVIEW || TEST) ? LANGS.map((l) => l.code) : (S.settings.activeLangs || ['ko']);
+
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 2600); }
+function saveDraft() { if (!PREVIEW) Store.set(DK, { answers: S.answers, lang: S.lang, cur: S.cur, view: S.view, card: S.card, started: S.started, contact: S.contact, v: S.survey.version, at: Date.now() }); }
+
+/* ---------- 흐름: 파트 시작 화면 + 보이는 문항만 ---------- */
+function steps() {
+  const out = []; let part = 0, pending = null;
+  for (const it of S.survey.items) {
+    if (it.type === 'section') { part++; pending = { kind: 'section', it, part, key: 'sec:' + it.id }; continue; }
+    if (it.type !== 'contact' && !RV() && !isVisible(it, S.answers)) continue;
+    if (pending) { out.push(pending); pending = null; }
+    out.push({ kind: 'q', it, part, key: it.id });
+  }
+  return out;
+}
+const partCount = () => S.survey.items.filter((i) => i.type === 'section').length;
+
+/* ---------- 그림 ---------- */
+const ICON = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+};
+function face(v) {
+  const c = ['', 'var(--f1)', 'var(--f2)', 'var(--f3)', 'var(--f4)', 'var(--f5)'][v];
+  const mouth = { 5: 'M12 23 Q20 31 28 23', 4: 'M13 24 Q20 28.5 27 24', 3: 'M13.5 25.5 H26.5', 2: 'M13 27 Q20 23 27 27', 1: 'M12 28.5 Q20 21 28 28.5' }[v];
+  return `<svg class="face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${c}"/><circle cx="14" cy="16" r="2.4" fill="#fff"/><circle cx="26" cy="16" r="2.4" fill="#fff"/><path d="${mouth}" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>`;
+}
+function level(v) {
+  return `<svg class="lv" viewBox="0 0 34 28" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<rect x="${(i - 1) * 7}" y="${26 - i * 5}" width="5" height="${i * 5}" rx="1.5" fill="${i <= v ? 'var(--blue)' : '#dfe3f2'}"/>`).join('')}</svg>`;
+}
+function heroArt() {
+  /* 세 캠퍼스를 잇는 궤도와 5개 언어 인사 말풍선 */
+  const bub = (x, y, w, t, fill, ink, tail) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="34" rx="17" fill="${fill}"/><path d="M${tail} 33 l6 9 l4 -9z" fill="${fill}"/><text x="${w / 2}" y="22.5" text-anchor="middle" font-size="15" font-weight="700" fill="${ink}" font-family="Pretendard,'Noto Sans KR','Noto Sans Khmer','Noto Sans SC',sans-serif">${t}</text></g>`;
+  const bld = (x, y, s, roof) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="30" cy="62" rx="34" ry="7" fill="#1d3bc4" opacity=".45"/><rect x="2" y="22" width="56" height="40" rx="5" fill="#fff"/><rect x="2" y="22" width="56" height="8" fill="#dbe3ff"/><path d="M-2 24 L30 2 L62 24z" fill="${roof}"/><rect x="24" y="42" width="12" height="20" rx="2" fill="#2f54eb"/><rect x="9" y="36" width="9" height="9" rx="2" fill="#c7d3ff"/><rect x="42" y="36" width="9" height="9" rx="2" fill="#c7d3ff"/></g>`;
+  return `<svg class="art" viewBox="0 0 600 230" role="img" aria-label="세 대학 캠퍼스와 여러 나라 인사">
+    <defs><radialGradient id="gl" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#5f86ff"/><stop offset="1" stop-color="#2f54eb" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="300" cy="150" rx="300" ry="90" fill="url(#gl)"/>
+    <path d="M110 170 Q300 40 490 170" fill="none" stroke="#ffcc33" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <path d="M110 170 Q300 230 490 170" fill="none" stroke="#9fb4ff" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+    ${bld(76, 112, 1.05, '#ffcc33')}${bld(266, 76, 1.2, '#1fbf9f')}${bld(458, 112, 1.05, '#ff8a65')}
+    <circle cx="300" cy="62" r="5" fill="#ffcc33"/>
+    ${bub(8, 34, 112, '안녕하세요', '#fff', '#141a33', 30)}${bub(132, 4, 84, 'Hello', '#ff8a65', '#fff', 24)}
+    ${bub(264, 0, 72, '你好', '#1fbf9f', '#fff', 22)}${bub(382, 4, 96, 'Xin chào', '#ffcc33', '#141a33', 54)}${bub(490, 34, 104, 'សួស្តី', '#fff', '#141a33', 66)}
+  </svg>`;
+}
+function partArt(n) {
+  const col = ['#2f54eb', '#1fbf9f', '#ff8a65', '#ffcc33'][(n - 1) % 4];
+  const shapes = {
+    1: '<rect x="70" y="40" width="160" height="104" rx="14" fill="#fff"/><rect x="88" y="62" width="90" height="10" rx="5" fill="#c7d3ff"/><rect x="88" y="82" width="124" height="10" rx="5" fill="#e3e8ff"/><rect x="88" y="102" width="70" height="10" rx="5" fill="#e3e8ff"/><circle cx="236" cy="44" r="22" fill="COL"/><path d="M226 44l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+    2: '<circle cx="110" cy="92" r="34" fill="#fff"/><circle cx="190" cy="92" r="34" fill="#fff"/><circle cx="150" cy="62" r="30" fill="COL"/><circle cx="110" cy="92" r="10" fill="#c7d3ff"/><circle cx="190" cy="92" r="10" fill="#c7d3ff"/><path d="M128 66 Q150 40 172 66" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+    3: '<path d="M60 140 L120 70 L160 110 L200 60 L250 140z" fill="#fff"/><circle cx="210" cy="48" r="16" fill="COL"/><path d="M200 60 L200 30 L222 38 L200 46" fill="COL"/><rect x="60" y="138" width="190" height="6" rx="3" fill="#c7d3ff"/>',
+    4: '<rect x="96" y="34" width="108" height="116" rx="16" fill="#fff"/><circle cx="150" cy="74" r="20" fill="COL"/><rect x="118" y="106" width="64" height="10" rx="5" fill="#c7d3ff"/><rect x="128" y="124" width="44" height="8" rx="4" fill="#e3e8ff"/>'
+  }[Math.min(n, 4)].replace(/COL/g, col);
+  return `<svg class="pa" viewBox="0 0 300 170" aria-hidden="true"><circle cx="40" cy="30" r="40" fill="#fff" opacity=".5"/><circle cx="270" cy="150" r="50" fill="#fff" opacity=".45"/>${shapes}</svg>`;
+}
+function giftArt() {
+  return '<svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="20" width="40" height="28" rx="5" fill="#2f54eb"/><rect x="3" y="13" width="46" height="11" rx="4" fill="#5f86ff"/><rect x="22" y="13" width="8" height="35" fill="#ffcc33"/><path d="M26 13 C18 2 8 8 16 13 M26 13 C34 2 44 8 36 13" fill="none" stroke="#ffcc33" stroke-width="4" stroke-linecap="round"/></svg>';
+}
+function introHtml(txt) {
+  let out = '', list = false;
+  for (const line of String(txt).split('\n')) {
+    const l = line.trim(); if (!l) continue;
+    const isLi = l.startsWith('- ');
+    if (list && !isLi) { out += '</ul>'; list = false; }
+    if (l.startsWith('### ')) out += `<h4>${esc(l.slice(4))}</h4>`;
+    else if (l.startsWith('## ')) out += `<h3>${esc(l.slice(3))}</h3>`;
+    else if (isLi) { if (!list) { out += '<ul>'; list = true; } out += `<li>${esc(l.slice(2))}</li>`; }
+    else if (l.startsWith('※')) out += `<p class="rem">${esc(l)}</p>`;
+    else out += `<p>${esc(l)}</p>`;
+  }
+  return out + (list ? '</ul>' : '');
+}
+
+/* ---------- 화면 ---------- */
+function render() {
+  document.documentElement.lang = S.lang;
+  document.body.classList.toggle('rvon', RV());
+  document.documentElement.classList.toggle('bx', S.lang === 'zh' && !!BX);
+  if (S.lang === 'zh' && !BX) loadBudoux().then(() => { if (BX) { document.documentElement.classList.add('bx'); phraseify($('#app')); } });
+  document.title = (TEST ? '[검토] ' : '') + T(S.survey.meta.title);
+  if (!S.settings.open && !PREVIEW) return closedView();
+  if (S.view === 'done') return doneView();
+  if (S.view === 'step') return stepView();
+  if (S.view === 'intro') return introView();
+  welcomeView();
+}
+function closedView() {
+  $('#app').innerHTML = `<div class="wrap closed"><svg width="80" height="80" viewBox="0 0 40 40">${face(3).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><h2>${esc(L('closed'))}</h2></div>`;
+}
+function welcomeView() {
+  const m = S.survey.meta, qn = steps().filter((s) => s.kind === 'q').length;
+  const act = langs();
+  $('#app').innerHTML = rvBar() + `
+  <header class="hero"><div class="hin">
+    <div class="brand"><i>M</i>MEGAversity <span>· ${fmt(T(m.kicker))}</span></div>
+    ${logoList().length ? `<div class="hlogos">${logoList().map((x) => `<img src="${esc(x.src)}" alt="${esc(x.cap)}">`).join('')}</div>` : ''}
+    ${heroArt()}
+    <h1>${fmt(T(m.title))}</h1>
+    <p class="sub">${fmt(U('sub'))}</p>
+    <div class="chips"><span>${esc(U('c1'))}</span><span>${esc(U('c2', { n: qn }))}</span><span class="y">${esc(U('c3'))}</span></div>
+  </div></header>
+  <main class="wrap wmain">
+    <section class="langbox"><h2>${esc(U('pick'))} · Language</h2>
+      <div class="lgrid">${LANGS.map((l) => `<button class="lg" data-lang="${l.code}" aria-pressed="${S.lang === l.code}" aria-label="${esc(l.name)} (${esc(l.ko)})" ${act.includes(l.code) ? '' : 'disabled'}><span class="flag">${FLAG[l.code] || ''}</span><b>${esc(l.name)}</b></button>`).join('')}</div>
+      <button class="cta" id="go">${esc(L('start'))} ${ICON.arrow}</button>
+      <p class="anon">${esc(U('anon'))}</p>
+    </section>
+    ${orgsHtml()}
+    <p class="foot">MEGAversity · ANCHOR · <a href="${esc(ADMIN_URL)}"${window.APP_URL ? ' target="_top"' : ''}>admin</a></p>
+  </main>`;
+  document.querySelectorAll('.lg').forEach((b) => b.onclick = () => { S.lang = b.dataset.lang; saveDraft(); welcomeView(); document.documentElement.lang = S.lang; });
+  $('#go').onclick = () => {
+    if (!S.started) S.started = Date.now();
+    const st = steps();
+    if (S.cur && st.some((s) => s.key === S.cur)) return go(S.cur, 1);
+    S.view = 'intro'; S.card = 0; S.dir = 1; saveDraft(); render(); window.scrollTo(0, 0);
+  };
+}
+function logoList() {
+  const m = S.survey.meta || {};
+  return [['logo_kw', 'org1']].map(([k, c]) => ({ src: logoSrc(m, k), cap: U(c) })).filter((x) => x.src);
+}
+function orgsHtml(extra = '') {
+  const l = logoList(); if (!l.length) return '';
+  return `<div class="orgs ${extra}">${l.map((x) => `<figure><img src="${esc(x.src)}" alt="${esc(x.cap)}"><figcaption>${fmt(x.cap)}</figcaption></figure>`).join('')}</div>`;
+}
+const ICON2 = {
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
+};
+/* 하단 좌(이전)·우(다음) 원형 버튼. 마지막 동작은 글자가 있는 알약 버튼 */
+function navHtml(o) {
+  const right = o.pill ? `<button class="fab pill" id="nx">${esc(o.pill)} ${ICON.arrow}</button>` : `<button class="fab" id="nx" aria-label="${esc(L('next'))}" title="${esc(L('next'))}">${ICON2.down}</button>`;
+  return `<nav class="fnav"><div class="wrap"><button class="fab gh" id="pvb" aria-label="${esc(L('prev'))}" title="${esc(L('prev'))}" ${o.noPrev ? 'hidden' : ''}>${ICON2.up}</button>
+    <span class="fhint">${o.hint ? `${ICON.up}<span>${fmt(U(o.hintKey || 'up'))}</span>` : ''}</span>${right}</div></nav><div class="pull"><i id="pullI">${ICON.up}</i></div>`;
+}
+function rvBar() {
+  return RV() ? '<div class="rv"><b>검토용 페이지</b> 응답하지 않아도 넘어갈 수 있고 조건부 문항도 모두 보입니다. 제출하면 ‘검토’로 저장되어 통계에서 빠집니다 · Review mode</div>' : '';
+}
+/* ---------- 조사 안내 카드뉴스 ---------- */
+function introCards() {
+  const m = S.survey.meta, cards = [];
+  const lines = T(m.intro).split('\n').map((l) => l.trim()).filter(Boolean);
+  let section = '', cur = { kind: 'hello', kicker: T(m.kicker), title: '', blocks: [] };
+  const push = () => { if (cur.title || cur.blocks.length) cards.push(cur); };
+  for (const l of lines) {
+    if (l.startsWith('## ')) { push(); section = l.slice(3); cur = { kicker: section, title: '', blocks: [] }; continue; }
+    if (l.startsWith('### ')) {
+      push(); const h = l.slice(4), mm = h.match(/^([\d០-៩]+)[.)]\s*/);
+      cur = { kicker: section, title: mm ? h.slice(mm[0].length) : h, num: mm ? mm[1] : '', blocks: [] }; continue;
+    }
+    if (cur.kind === 'hello' && !cur.title && !cur.blocks.length) { cur.title = l; continue; }
+    if (l.startsWith('- ')) { const last = cur.blocks[cur.blocks.length - 1]; if (last && last.t === 'ul') last.items.push(l.slice(2)); else cur.blocks.push({ t: 'ul', items: [l.slice(2)] }); }
+    else if (l.startsWith('※')) cur.blocks.push({ t: 'rem', s: l });
+    else if (l.includes('→')) cur.blocks.push({ t: 'flow', s: l });
+    else cur.blocks.push({ t: 'p', s: l });
+  }
+  push();
+  cards.forEach((c) => { if (!c.title) { c.title = c.kicker; c.kicker = ''; } });
+  cards.push({ kind: 'final' });
+  return cards;
+}
+function tileHtml(items) {
+  return `<div class="tiles">${items.map((t, i) => {
+    const mm = t.match(/^(.{1,40}?)\s*[:：៖]\s*(.+)$/);
+    return `<div class="tile"><b class="n">${i + 1}</b><div>${mm ? `<strong>${fmt(mm[1])}</strong>${fmt(mm[2])}` : fmt(t)}</div></div>`;
+  }).join('')}</div>`;
+}
+function flowHtml(str) {
+  const parts = str.split('→').map((x) => x.trim());
+  const seg = (p) => { const k = p.search(/[(（]/), c = p.search(/[)）]/); return k < 0 || c < k ? null : { pre: p.slice(0, k), par: p.slice(k, c + 1), sp: p[k - 1] === ' ' ? ' ' : '' }; };
+  const segs = parts.map(seg);
+  if (segs.some((x) => !x)) return `<p>${fmt(str)}</p>`;
+  const wc = segs[1].pre.trim().split(/\s+/).length;
+  const chips = segs.map((x, i) => (i === 0 ? x.pre.trim().split(/\s+/).slice(-wc).join(' ') : x.pre.trim()) + x.sp + x.par);
+  return `<div class="flow">${chips.map((c, i) => `<span class="fc"><b>${i + 1}</b><span>${fmt(c)}</span></span>`).join('<i class="fa">↓</i>')}</div><p>${fmt(str)}</p>`;
+}
+function cardHtml(c, i, n) {
+  if (c.kind === 'final') {
+    const m = S.survey.meta;
+    return `<article class="cn sun" aria-label="${i + 1} / ${n}"><p class="kk"><i>${i + 1} / ${n}</i></p><h2>${fmt(U('ready'))}</h2><p>${fmt(U('readySub'))}</p>
+      <p class="notice2">${fmt(T(m.notice))}</p><p>${fmt(U('anon'))}</p>
+      <p class="sig"><b>${fmt(T(m.org))}</b><br>${fmt(T(m.date))}</p>${orgsHtml()}</article>`;
+  }
+  const cls = c.kind === 'hello' ? 'cn blue' : 'cn';
+  const body = c.blocks.map((b) => b.t === 'ul' ? tileHtml(b.items) : b.t === 'flow' ? flowHtml(b.s) : b.t === 'rem' ? `<p class="rem2">${fmt(b.s)}</p>` : `<p>${fmt(b.s)}</p>`).join('');
+  return `<article class="${cls}" aria-label="${i + 1} / ${n}">${c.num ? `<span class="num">${esc(c.num)}</span>` : ''}
+    <p class="kk"><i>${i + 1} / ${n}</i>${c.kicker ? `<span>${fmt(c.kicker)}</span>` : ''}</p><h2>${fmt(c.title)}</h2>${body}
+    ${c.kind === 'hello' ? heroArt() : ''}</article>`;
+}
+function introView() {
+  const cards = introCards(), n = cards.length;
+  S.card = Math.min(Math.max(S.card || 0, 0), n - 1);
+  const last = S.card === n - 1;
+  $('#app').innerHTML = rvBar() + `<div class="top"><div class="tin">
+    <button class="ib" id="back" aria-label="${esc(L('prev'))}">${ICON.back}</button>
+    <div class="pg"><div class="bar"><i style="width:${Math.round((S.card + 1) / n * 100)}%"></i></div>
+      <div class="meta"><span>${fmt(U('intro'))}</span><span>${S.card + 1} / ${n}</span></div></div>
+    <button class="lbtn" id="lang" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(U('lang'))}"><span class="lflag">${FLAG[S.lang] || ''}</span>${esc((LANGS.find((l) => l.code === S.lang) || {}).short || 'KO')}<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+  <main class="wrap"><section class="cardview view ${S.dir < 0 ? 'back' : ''}">${cardHtml(cards[S.card], S.card, n)}</section></main>`
+    + navHtml({ pill: last ? L('start') : '', hint: !last && (!S.swiped || S.card < 2), hintKey: 'upCard' });
+  $('#back').onclick = introPrev; $('#pvb').onclick = introPrev; $('#nx').onclick = introNext;
+  $('#lang').onclick = langSheet;
+  window.scrollTo(0, 0);
+}
+function introNext() {
+  const n = introCards().length;
+  if (S.card < n - 1) { S.card++; S.dir = 1; saveDraft(); introView(); return; }
+  const st = steps(); go(st[0].key, 1);
+}
+function introPrev() {
+  if (S.card > 0) { S.card--; S.dir = -1; saveDraft(); introView(); return; }
+  S.view = 'welcome'; saveDraft(); render(); window.scrollTo(0, 0);
+}
+function topBar(st, i) {
+  const qs = st.filter((s) => s.kind === 'q'), done = st.slice(0, i + 1).filter((s) => s.kind === 'q').length;
+  const cur = st[i], pos = cur.kind === 'q' ? done : done;
+  const left = Math.max(1, Math.round((qs.length - done) * 14 / 60));
+  return `<div class="top"><div class="tin">
+    <button class="ib" id="back" aria-label="${esc(L('prev'))}">${ICON.back}</button>
+    <div class="pg"><div class="bar"><i style="width:${Math.round(pos / qs.length * 100)}%"></i></div>
+      <div class="meta"><span>${esc(L('step', { a: pos, b: qs.length }))}</span><span>${esc(U('left', { n: left }))}</span></div></div>
+    <button class="lbtn" id="lang" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(U('lang'))}"><span class="lflag">${FLAG[S.lang] || ''}</span>${esc((LANGS.find((l) => l.code === S.lang) || {}).short || 'KO')}<svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div></div>`;
+}
+function stepView() {
+  const st = steps(); let i = st.findIndex((s) => s.key === S.cur); if (i < 0) i = 0;
+  const step = st[i]; S.cur = step.key;
+  const isLast = i === st.length - 1;
+  let body = '';
+  if (step.kind === 'section') {
+    const n = step.part, pc = partCount();
+    body = `<section class="part view ${S.dir < 0 ? 'back' : ''}"><span class="pnum">${esc(U('part', { n }))} / ${pc}</span>
+      <h2>${fmt(T(step.it.title).replace(/^[IVX]+\.\s*/, ''))}</h2><p>${fmt(T(step.it.text))}</p>${partArt(n)}
+      <div class="plist">${Array.from({ length: pc }, (_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}</div></section>`;
+  } else {
+    body = `<section class="qwrap view ${S.dir < 0 ? 'back' : ''}" id="q">${qHtml(step.it)}<p class="err" id="err" hidden></p></section>`;
+  }
+  const hint = !isLast && (!S.swiped || st.slice(0, i + 1).filter((x) => x.kind === 'q').length <= 2);
+  $('#app').innerHTML = rvBar() + topBar(st, i) + `<main class="wrap">${body}</main>` + navHtml({ pill: isLast ? L('submit') : '', hint });
+  $('#pvb').onclick = prev; $('#nx').onclick = next;
+  $('#back').onclick = prev;
+  $('#lang').onclick = langSheet;
+  if (step.kind === 'q') bindQ(step.it);
+  window.scrollTo(0, 0);
+}
+function gridAns(it) { const a = S.answers[it.id]; return a && typeof a === 'object' && !Array.isArray(a) ? a : {}; }
+function gridMissing(it) { const g = gridAns(it); return it.options.map((o, r) => r + 1).filter((r) => !it.options[r - 1].other && g[r] == null); }
+function answered(it) {
+  const a = S.answers[it.id];
+  if (it.type === 'grid') return Object.keys(gridAns(it)).length > 0;
+  if (Array.isArray(a)) return a.length > 0;
+  return a != null && String(a).trim() !== '';
+}
+function otherSelected(it) {
+  const oi = (it.options || []).findIndex((o) => o.other); if (oi < 0) return false;
+  const v = optValue(it, oi), a = S.answers[it.id];
+  return Array.isArray(a) ? a.includes(v) : a === v;
+}
+function qHtml(it) {
+  const title = T(it.title), note = T(it.note), a = S.answers[it.id];
+  if (it.type === 'contact') {
+    const c = S.contact;
+    return `<div class="qh"><h2 class="qt">${fmt(title)}</h2></div>
+      <div class="gift">${giftArt()}<p>${fmt(T(it.text))}</p></div>
+      <p class="consent">${fmt(note)}</p>
+      <div class="row2">
+        <button class="opt" data-consent="Y" role="radio" aria-checked="${c.consent === 'Y'}"><span class="k">✓</span><span class="tx">${esc(L('agree'))}</span></button>
+        <button class="opt" data-consent="N" role="radio" aria-checked="${c.consent === 'N'}"><span class="k">–</span><span class="tx">${esc(L('disagree'))}</span></button></div>
+      <input class="field" type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="${esc(L('phonePh'))}" value="${esc(c.phone)}" ${c.consent === 'Y' ? '' : 'hidden'}>`;
+  }
+  const cond = RV() && it.cond ? `<span class="tag c">조건부 · ${esc(it.cond.q)} = ${esc(it.cond.in.join(', '))}</span>` : '';
+  const whoLines = T(it.who).split('\n').filter((x) => x.trim());
+  const who = whoLines.length ? `<div class="who"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.3.1 4.2 1.7 4.8 4.8"/></svg>${fmt(whoLines[0])}</b>${whoLines.slice(1).map((x) => `<p>${fmt(x)}</p>`).join('')}</div>` : '';
+  const tags = `<div class="tags"><span class="tag">${esc(it.id)}</span>${cond}${title ? `<span class="tag t">${fmt(title)}</span>` : ''}${note && !/^(School|University|Nationality|Grade|Major|Track|Gender)$/.test(note) ? `<span class="tag n">${fmt(note)}</span>` : ''}</div>`;
+  let body = '';
+  if (it.type === 'scale' || it.type === 'single' || it.type === 'multi') {
+    const multi = it.type === 'multi', sel = multi ? (a || []) : [a];
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    body = `<div class="opts" role="${multi ? 'group' : 'radiogroup'}">${it.options.map((o, i) => {
+      const v = optValue(it, i), on = sel.includes(v);
+      const lead = it.type === 'scale' ? (/^D/.test(it.id) ? level(v) : face(v)) : `<span class="k">${multi ? ICON.check : (letters[i] || i + 1)}</span>`;
+      return `<button class="opt${multi ? ' m' : ''}" data-v="${v}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${on}">${lead}<span class="tx">${fmt(T(o.t))}</span>${it.type === 'scale' ? `<span class="sc">${v}</span>` : ''}</button>`;
+    }).join('')}</div>`;
+    if (it.type === 'scale' && T(it.na)) body = body.replace(/<\/div>$/, `<button class="opt na" data-v="${NA}" role="radio" aria-checked="${a === NA}"><span class="k">–</span><span class="tx">${fmt(T(it.na))}</span></button></div>`);
+    if (it.options.some((o) => o.other)) body += `<div class="other" ${otherSelected(it) ? '' : 'hidden'}><input class="field" type="text" id="etc" placeholder="${esc(L('otherPh'))}" value="${esc(S.answers[it.id + '_기타'] || '')}"></div>`;
+    if (multi) body += `<p class="count" id="cnt"></p>`;
+  } else if (it.type === 'grid') {
+    const g = gridAns(it), cols = it.cols || [];
+    body = `<div class="glegend">${cols.map((c, k) => { const v = cols.length - k; return `<span>${face(v)}${v} ${fmt(T(c.t))}</span>`; }).join('')}</div>
+      <div class="gl">${it.options.map((o, r) => {
+        const rv = g[r + 1];
+        return `<div class="gr ${rv != null ? 'g-ok' : ''}" data-r="${r + 1}"><div class="gt">${fmt(T(o.t))}</div>
+          ${o.other ? `<input class="field" type="text" data-etc="1" placeholder="${esc(L('otherPh'))}" value="${esc(S.answers[it.id + '_기타'] || '')}">` : ''}
+          <div class="gb" role="radiogroup">${cols.map((c, k) => { const v = cols.length - k; return `<button class="gc" data-v="${v}" aria-pressed="${rv === v}" aria-label="${esc(T(c.t))}">${face(v)}</button>`; }).join('')}
+          ${o.other ? '' : `<button class="gc na" data-v="${NA}" aria-pressed="${rv === NA}">${fmt(T(it.na))}</button>`}</div></div>`;
+      }).join('')}</div>
+      <button class="grest" id="grest" type="button">${esc(U('gridRest', { na: T(it.na) }))}</button>`;
+  } else if (it.type === 'text') body = `<input class="field" type="text" id="tx" value="${esc(a || '')}" placeholder="${esc(L('textPh'))}">`;
+  else if (it.type === 'longtext') body = `<textarea class="field" id="tx" placeholder="${esc(L('textPh'))}">${esc(a || '')}</textarea>`;
+  return `<div class="qh">${who}${tags}<h2 class="qt">${fmt(T(it.text))}${it.required ? ' <span class="req">*</span>' : ''}</h2></div>${body}`;
+}
+function setNextEnabled(it) {
+  return;
+  const b = $('#next'); if (!b) { stepView(); return; }
+  if (RV() || !it.required || it.type === 'contact') return;
+  b.disabled = !answered(it);
+}
+function bindQ(it) {
+  const q = $('#q');
+  if (it.type === 'contact') {
+    q.querySelectorAll('[data-consent]').forEach((b) => b.onclick = () => {
+      S.contact.consent = b.dataset.consent; saveDraft();
+      q.querySelectorAll('[data-consent]').forEach((x) => x.setAttribute('aria-checked', x === b));
+      const ph = $('#phone'); ph.hidden = S.contact.consent !== 'Y'; if (ph.hidden) { ph.value = ''; S.contact.phone = ''; } else ph.focus();
+    });
+    $('#phone').oninput = (e) => { S.contact.phone = e.target.value.trim(); saveDraft(); };
+    return;
+  }
+  const tx = $('#tx');
+  if (tx) { tx.oninput = () => { if (tx.value.trim()) S.answers[it.id] = tx.value; else delete S.answers[it.id]; saveDraft(); refreshDock(it); }; tx.onkeydown = (e) => { if (e.key === 'Enter' && tx.tagName === 'INPUT') next(); }; }
+  const etc = $('#etc');
+  if (etc) etc.oninput = () => { S.answers[it.id + '_기타'] = etc.value; saveDraft(); };
+  q.querySelectorAll('.opt[data-v]').forEach((b) => b.onclick = () => choose(it, Number(b.dataset.v)));
+  if (it.type === 'grid') {
+    const paint = () => {
+      const g = gridAns(it);
+      q.querySelectorAll('.gr').forEach((row) => {
+        const r = Number(row.dataset.r); row.classList.toggle('g-ok', g[r] != null);
+        if (g[r] != null) row.classList.remove('miss');
+        row.querySelectorAll('.gc').forEach((b) => b.setAttribute('aria-pressed', g[r] === Number(b.dataset.v)));
+      });
+      const gr = $('#grest'); if (gr) gr.hidden = !gridMissing(it).length;
+    };
+    q.querySelectorAll('.gr').forEach((row) => {
+      const r = Number(row.dataset.r);
+      row.querySelectorAll('.gc').forEach((b) => b.onclick = () => {
+        const g = Object.assign({}, gridAns(it)), v = Number(b.dataset.v);
+        if (g[r] === v && it.options[r - 1].other) delete g[r]; else g[r] = v;
+        S.answers[it.id] = g; saveDraft(); $('#err').hidden = true; paint();
+        const nx = row.nextElementSibling; if (nx && g[r] != null && nx.getBoundingClientRect().bottom > innerHeight - 90) nx.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      const et = row.querySelector('[data-etc]'); if (et) et.oninput = () => { S.answers[it.id + '_기타'] = et.value; saveDraft(); };
+    });
+    const gr = $('#grest');
+    if (gr) gr.onclick = () => { const g = Object.assign({}, gridAns(it)); gridMissing(it).forEach((r) => { g[r] = NA; }); S.answers[it.id] = g; saveDraft(); $('#err').hidden = true; paint(); };
+    paint();
+    return;
+  }
+  updateOpts(it);
+}
+function refreshDock(it) {
+  const optional = !it.required;
+  const sk = $('#skip');
+  if (optional && sk && answered(it)) { sk.remove(); }
+  return;
+  setNextEnabled(it);
+}
+function choose(it, v) {
+  $('#err').hidden = true;
+  if (it.type === 'multi') {
+    let arr = (S.answers[it.id] || []).slice();
+    const none = it.options.map((o, i) => o.none ? optValue(it, i) : null).filter((x) => x != null);
+    if (arr.includes(v)) arr = arr.filter((x) => x !== v);
+    else if (none.includes(v)) arr = [v];
+    else { arr = arr.filter((x) => !none.includes(x)); if (!it.max || arr.length < it.max) arr.push(v); else { toast(L('maxPick', { n: it.max })); return; } }
+    if (arr.length) S.answers[it.id] = arr; else delete S.answers[it.id];
+    saveDraft(); updateOpts(it); setNextEnabled(it);
+    return;
+  }
+  S.answers[it.id] = v; saveDraft();
+  if (otherSelected(it)) { stepView(); setTimeout(() => $('#etc') && $('#etc').focus(), 60); return; }
+  updateOpts(it);
+  clearTimeout(choose.t); choose.t = setTimeout(next, 260);
+}
+function updateOpts(it) {
+  const q = $('#q'); if (!q) return;
+  const a = S.answers[it.id], sel = Array.isArray(a) ? a : [a];
+  q.querySelectorAll('.opt[data-v]').forEach((b) => {
+    const on = sel.includes(Number(b.dataset.v)); b.setAttribute('aria-checked', on);
+    if (it.type === 'multi') b.disabled = !on && it.max && sel.filter((x) => x != null).length >= it.max;
+  });
+  const o = q.querySelector('.other'); if (o) o.hidden = !otherSelected(it);
+  const c = $('#cnt'); if (c) c.innerHTML = `<b>${esc(L('picked', { n: (a || []).length }))}</b>${it.max ? ' · ' + esc(L('maxPick', { n: it.max })) : ''}`;
+}
+function validate(it) {
+  if (RV()) return true;
+  let msg = '';
+  if (it.type === 'contact') { if (S.contact.consent === 'Y' && !/^01[016789]-?\d{3,4}-?\d{4}$/.test(S.contact.phone)) msg = L('phoneBad'); }
+  else if (it.type === 'grid') {
+    const miss = gridMissing(it), oi = it.options.findIndex((o) => o.other), g = gridAns(it);
+    const otx = oi >= 0 ? (S.answers[it.id + '_기타'] || '').trim() : '';
+    if (it.required && miss.length) {
+      msg = U('gridNeed', { n: miss.length });
+      miss.forEach((r) => { const row = document.querySelector(`.gr[data-r="${r}"]`); if (row) row.classList.add('miss'); });
+      const f = document.querySelector(`.gr[data-r="${miss[0]}"]`); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else if (oi >= 0 && (!!otx !== (g[oi + 1] != null))) msg = U('gridOther');
+  }
+  else if (it.required && !answered(it)) msg = L('required');
+  else if (otherSelected(it) && !(S.answers[it.id + '_기타'] || '').trim()) msg = L('otherPh');
+  if (msg) { const e = $('#err'); e.textContent = msg; e.hidden = false; const q = $('#q'); q.classList.remove('shake'); void q.offsetWidth; q.classList.add('shake'); }
+  return !msg;
+}
+function go(key, dir) { S.cur = key; S.view = 'step'; S.dir = dir; saveDraft(); stepView(); }
+function prev() {
+  const st = steps(), i = st.findIndex((s) => s.key === S.cur);
+  if (i <= 0) { S.view = 'intro'; S.card = 99; S.dir = -1; saveDraft(); render(); window.scrollTo(0, 0); return; }
+  go(st[i - 1].key, -1);
+}
+async function next() {
+  clearTimeout(choose.t);
+  const st = steps(), i = st.findIndex((s) => s.key === S.cur), step = st[i];
+  if (step.kind === 'q' && !validate(step.it)) return;
+  if (i < st.length - 1) return go(st[i + 1].key, 1);
+  const btn = $('#nx'); btn.disabled = true; btn.textContent = L('sending');
+  try {
+    const gift = !TEST && S.contact.consent === 'Y' && S.contact.phone; /* 검토 응답은 경품 추첨에 넣지 않음 */
+    if (!PREVIEW) {
+      const row = flattenAnswers(S.survey, S.answers); if (RV()) row['구분'] = '검토';
+      await Api.request('submit', { row, lang: S.lang, durationSec: S.started ? Math.round((Date.now() - S.started) / 1000) : '', contact: gift ? { phone: S.contact.phone } : null });
+      Store.del(DK);
+    }
+    S.answers = {}; S.started = null; S.cur = null; S.contact = { consent: '', phone: '' }; S.view = 'done'; S.gift = !!gift;
+    render();
+  } catch (e) { btn.disabled = false; btn.innerHTML = esc(L('submit')) + ' ' + ICON.arrow; toast(L('fail')); }
+}
+function doneView() {
+  $('#app').innerHTML = `<main class="wrap done view">
+    <svg class="ok" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#2f54eb"/><circle cx="48" cy="48" r="36" fill="#5f86ff"/><path d="M30 49l12 12 25-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>${esc(L('doneTitle'))}</h2><p>${fmt(T(S.survey.meta.thanks) || L('doneBody'))}</p>
+    ${S.gift ? `<span class="badge">${esc(U('giftOn'))}</span>` : ''}
+    <div style="margin-top:28px"><button class="ghost" id="again">${esc(L('again'))}</button></div>${orgsHtml()}</main><div class="conf" id="conf"></div>`;
+  $('#again').onclick = () => { S.view = 'welcome'; render(); window.scrollTo(0, 0); };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cols = ['#2f54eb', '#ffcc33', '#1fbf9f', '#ff8a65', '#5f86ff'];
+    $('#conf').innerHTML = Array.from({ length: 46 }, () => `<i style="left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * cols.length)]};animation-duration:${2.2 + Math.random() * 1.8}s;animation-delay:${Math.random() * .6}s;transform:rotate(${Math.random() * 360}deg)"></i>`).join('');
+    setTimeout(() => { const c = $('#conf'); if (c) c.innerHTML = ''; }, 4800);
+  }
+}
+function langSheet() {
+  /* 언어 버튼 바로 아래로 펼쳐지는 국기 드롭다운 */
+  const act = langs(), btn = $('#lang'); if (!btn) return;
+  const r = btn.getBoundingClientRect();
+  const el = document.createElement('div'); el.className = 'sheet ddwrap';
+  el.innerHTML = `<div class="dd" role="menu" aria-label="${esc(U('lang'))}" style="top:${Math.round(r.bottom + 8)}px;right:${Math.max(8, Math.round(innerWidth - r.right))}px">${LANGS.map((l) => `<button class="ddi" role="menuitemradio" aria-checked="${S.lang === l.code}" data-lang="${l.code}" ${act.includes(l.code) ? '' : 'disabled'}><span class="flag">${FLAG[l.code] || ''}</span><b>${esc(l.name)}</b>${S.lang === l.code ? '<i class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>' : ''}</button>`).join('')}</div>`;
+  const close = () => { el.remove(); btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('keydown', esc_); };
+  const esc_ = (e) => { if (e.key === 'Escape') close(); };
+  el.onclick = (e) => { const b = e.target.closest('.ddi'); if (b && !b.disabled) { const nl = b.dataset.lang; close(); if (nl !== S.lang) { S.lang = nl; saveDraft(); S.dir = 0; render(); } } else if (!e.target.closest('.dd')) close(); };
+  document.addEventListener('keydown', esc_);
+  document.body.appendChild(el); btn.setAttribute('aria-expanded', 'true');
+  const first = el.querySelector('.ddi[aria-checked=true]') || el.querySelector('.ddi'); if (first) first.focus({ preventScroll: true });
+}
+/* ---------- 쇼츠처럼 세로로 밀어 넘기기 ---------- */
+(() => {
+  let y0 = null, x0 = 0, t0 = 0, v = null, busy = false, horiz = null;
+  const reset = () => { if (v) { v.classList.remove('drag'); v.style.transform = ''; v.style.opacity = ''; } const p = $('#pullI'); if (p) p.classList.remove('on'); };
+  const fly = (fwd, fn) => {
+    if (busy) return; busy = true; S.swiped = true;
+    const el = $('.view');
+    if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.remove('drag'); el.style.transform = ''; el.classList.add(fwd ? 'fly' : 'flyb'); setTimeout(() => { busy = false; fn(); }, 200); }
+    else { busy = false; fn(); }
+  };
+  const SW_VIEWS = ['step', 'intro', 'welcome'];
+  const canSwipe = (e) => SW_VIEWS.includes(S.view) && !document.querySelector('.sheet') && !(e.target.closest && e.target.closest('textarea,input'));
+  const goNext = () => { if (S.view === 'intro') introNext(); else if (S.view === 'welcome') { const g = $('#go'); if (g) g.click(); } else next(); };
+  const goPrev = () => { if (S.view === 'intro') introPrev(); else if (S.view === 'step') prev(); };
+  let lastTap = 0;
+  document.addEventListener('touchend', (e) => { const n = Date.now(); if (n - lastTap < 320 && !(e.target.closest && e.target.closest('button,a,label,input,textarea,select,[role=button],.opt,.lg,.fab'))) e.preventDefault(); lastTap = n; }, { passive: false });
+  document.addEventListener('dblclick', (e) => e.preventDefault());
+  document.addEventListener('touchstart', (e) => {
+    if (!canSwipe(e) || e.touches.length !== 1) { y0 = null; return; }
+    const t = e.touches[0];
+    if (t.clientX < 24 || t.clientX > innerWidth - 24) { y0 = null; return; } /* 화면 가장자리는 브라우저 뒤로가기 제스처에 양보 */
+    y0 = t.clientY; x0 = t.clientX; t0 = Date.now(); v = $('.view'); horiz = null;
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (y0 == null || !v) return;
+    const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+    if (horiz === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) horiz = Math.abs(dx) > Math.abs(dy) * 1.2;
+    if (!horiz) return;
+    if (S.view === 'welcome' && dx > 0) return;
+    v.classList.add('drag'); v.style.transform = `translateX(${dx * 0.4}px)`; v.style.opacity = String(1 - Math.min(Math.abs(dx) / 900, .3));
+    const p = $('#pullI'); if (p) p.classList.toggle('on', dx < -70);
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (y0 == null) return;
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0, th = Date.now() - t0 < 350 ? 45 : 80;
+    y0 = null;
+    if (!horiz || Math.abs(dx) < Math.abs(dy)) { reset(); return; }
+    if (dx < -th) { const ok = trySwipeNext(); if (ok) fly(true, goNext); else reset(); }
+    else if (dx > th && S.view !== 'welcome') fly(false, goPrev);
+    else reset();
+  });
+  function trySwipeNext() {
+    if (S.view !== 'step') return true;
+    const st = steps(), i = st.findIndex((x) => x.key === S.cur), step = st[i];
+    if (!step || i === st.length - 1) { if (step && step.kind === 'q' && validate(step.it)) { const b = $('#nx'); if (b) b.focus(); } return false; }
+    return step.kind === 'section' || validate(step.it);
+  }
+})();
+document.addEventListener('keydown', (e) => {
+  if (S.view === 'intro' && !document.querySelector('.sheet')) {
+    if (['ArrowRight', 'ArrowDown', 'Enter'].includes(e.key)) { e.preventDefault(); introNext(); }
+    if (['ArrowLeft', 'ArrowUp'].includes(e.key)) { e.preventDefault(); introPrev(); }
+    return;
+  }
+  if (S.view !== 'step' || document.querySelector('.sheet')) return;
+  const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea') return;
+  const st = steps(), step = st.find((s) => s.key === S.cur); if (!step) return;
+  if (e.key === 'Enter' || e.key === 'ArrowRight') { next(); return; }
+  if (e.key === 'ArrowLeft') { prev(); return; }
+  if (step.kind === 'q' && /^[1-9]$/.test(e.key)) { const b = document.querySelectorAll('.opt[data-v]')[Number(e.key) - 1]; if (b && !b.disabled) b.click(); }
+});
+
+/* 중국어는 띄어쓰기가 없어 BudouX로 구(句) 단위 경계를 찾아 그 자리에서만 줄바꿈 */
+let BX = null, bxLoading = null;
+function loadBudoux() {
+  if (BX || bxLoading) return bxLoading;
+  bxLoading = import('https://cdn.jsdelivr.net/npm/budoux@0.6.4/+esm').then((m) => { BX = m.loadDefaultSimplifiedChineseParser(); }).catch(() => { BX = null; });
+  return bxLoading;
+}
+function phraseify(root) {
+  if (S.lang !== 'zh' || !BX) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => /[\u4e00-\u9fff]/.test(n.data) && !n.parentElement.closest('script,style,textarea,.lg,.lbtn') ? 1 : 2 });
+  const list = []; while (w.nextNode()) list.push(w.currentNode);
+  for (const n of list) { if (n.data.includes('\u200b')) continue; n.data = BX.parse(n.data).join('\u200b'); }
+}
+new MutationObserver(() => { if (S.lang === 'zh') { if (BX) phraseify($('#app')); else loadBudoux().then(() => phraseify($('#app'))); } })
+  .observe(document.getElementById('app'), { childList: true, subtree: true });
+(() => {
+  const ua = navigator.userAgent, ios = /iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const v = Number((ua.match(/Version\/(\d+)/) || [])[1] || 0);
+  const safari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|KAKAOTALK|NAVER|Instagram|FBAN|Line\//.test(ua);
+  if (ios && safari && !navigator.standalone) document.documentElement.classList.add('ios-float');
+})();
+(async function init() {
+  if (PREVIEW) { const p = $('#pv'); p.hidden = false; p.textContent = ui('ko', 'preview'); }
+  try {
+    const r = await Api.request('getSurvey');
+    S.survey = r.survey && r.survey.items && r.survey.items.length ? r.survey : clone(DEFAULT_SURVEY);
+    S.settings = Object.assign(S.settings, r.settings || {});
+  } catch (e) { S.survey = clone(DEFAULT_SURVEY); }
+  const act = S.settings.activeLangs || ['ko'];
+  const d = !PREVIEW && Store.get(DK, null);
+  const fresh = d && (!d.at || Date.now() - d.at < 1000 * 60 * 60 * 24 * 14); /* 2주 지난 임시저장은 무시 */
+  if (fresh && ((d.answers && Object.keys(d.answers).length) || d.view === 'step' || d.view === 'intro')) {
+    /* 새로고침해도 응답·위치 유지. 문항이 바뀌었으면 지금 있는 문항의 응답만 남김 */
+    const ids = new Set((S.survey.items || []).map((x) => x.id));
+    const byId = {}; (S.survey.items || []).forEach((x) => { byId[x.id] = x; });
+    const fits = (it, val) => it.type === 'grid' ? (val && typeof val === 'object' && !Array.isArray(val)) : it.type === 'multi' ? Array.isArray(val) : ['scale', 'single'].includes(it.type) ? typeof val === 'number' : typeof val === 'string';
+    const ans = {}; Object.entries(d.answers || {}).forEach(([k, val]) => { const base = k.replace(/_기타$/, ''); if (ids.has(base) && (k !== base || fits(byId[base], val))) ans[k] = val; });
+    Object.assign(S, { answers: ans, lang: d.lang || 'ko', cur: d.cur || null, view: d.view === 'step' ? 'step' : (d.view === 'intro' ? 'intro' : 'welcome'), card: d.card || 0, started: d.started });
+    if (d.contact) S.contact = Object.assign(S.contact || {}, d.contact);
+    if (Object.keys(ans).length || S.view === 'step') setTimeout(() => toast(ui(S.lang, 'restore')), 300);
+  } else {
+    const nl = (navigator.language || '').slice(0, 2).toLowerCase(); if (TEST || act.includes(nl)) S.lang = nl;
+  }
+  /* 언어별 배포 링크: ?lang=vi 처럼 들어오면 그 언어로 시작 */
+  const ql = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  if (ql && LANGS.some((l) => l.code === ql) && (PREVIEW || TEST || act.includes(ql))) S.lang = ql;
+  if (!PREVIEW && !TEST && !act.includes(S.lang)) S.lang = act[0] || 'ko';
+  render();
+})();
+}
+</script>
+</body>
+</html>
