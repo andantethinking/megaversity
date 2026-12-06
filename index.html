@@ -288,8 +288,9 @@ textarea.field{min-height:150px;resize:vertical;line-height:1.55}
    ========================================================================= */
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbznViu76RBQkllGVUk-A_4ajY1rnLgGShpj_VE-hxbH2F1upghjizTDMC4lQtwjh41Bkg/exec',              // 예: 'https://script.google.com/macros/s/AKfy.../exec'
+  SHEET_URL: 'https://docs.google.com/spreadsheets/d/1q75kdDn9bFCr8eNOVbifpGbu83K36ZCJOWL2Sdl9yMI/edit', // 원본 응답 시트
   DEMO_PASSWORD: 'demo',    // 데모 모드 관리자 비밀번호 (실서비스는 Apps Script 쪽 ADMIN_PW 사용)
-  VERSION: '1.0.0'
+  VERSION: '1.1.0'
 };
 
 const LANGS = [
@@ -638,10 +639,11 @@ const Demo = {
     return { ok: true, rid };
   },
   check(pw) { if (pw !== CONFIG.DEMO_PASSWORD) throw new Error('비밀번호가 올바르지 않습니다.'); },
-  login({ pw }) { this.check(pw); return { ok: true }; },
+  login({ pw }) { return { ok: true, role: this.role(pw) }; },
+  role(pw) { if (pw === CONFIG.DEMO_PASSWORD) return 'admin'; if (pw === 'view') return 'viewer'; throw new Error('접속 코드가 올바르지 않습니다.'); },
   getAll({ pw }) {
-    this.check(pw);
-    return { ok: true, survey: this.survey(), settings: this.settings(), responses: Store.get('mv_responses', []), contacts: Store.get('mv_contacts', []) };
+    const role = this.role(pw), contacts = Store.get('mv_contacts', []);
+    return { ok: true, role, survey: this.survey(), settings: this.settings(), responses: Store.get('mv_responses', []), contacts: role === 'admin' ? contacts : [], contactCount: contacts.length };
   },
   saveSurvey({ pw, survey }) { this.check(pw); Store.set('mv_survey', survey); return { ok: true }; },
   saveSettings({ pw, settings }) { this.check(pw); Store.set('mv_settings', settings); return { ok: true }; },

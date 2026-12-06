@@ -296,6 +296,46 @@ dialog{border-radius:var(--r)}
 .tr{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px}
 .lgset{display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 12px;border-radius:14px;background:var(--soft)}
 .lgset .mflag{width:28px;height:28px}
+
+/* ===== 결과 한눈에 ===== */
+.hbtn{background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 15px;font-weight:700;text-decoration:none;font-size:14px}.hbtn:hover{background:rgba(255,255,255,.28)}
+.ovbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:14px}.ovbar h2{margin:0}.ovbar .lede{margin:4px 0 0}.ovbar .sp{flex:1}
+.ovbar select{border:1.5px solid var(--line);border-radius:12px;padding:0 10px;min-height:42px;background:var(--paper);font:inherit}
+.hero2{display:grid;grid-template-columns:minmax(220px,1fr) 2.4fr;gap:18px;background:linear-gradient(135deg,#2f54eb,#4867f5 55%,#5f86ff);color:#fff;border-radius:22px;padding:24px 26px;box-shadow:0 18px 36px -22px rgba(47,84,235,.9);position:relative;overflow:hidden}
+.hero2::after{content:"";position:absolute;right:-70px;bottom:-90px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hl .kick{font-weight:700;opacity:.85;font-size:14px}.hl .big{display:block;font-size:64px;line-height:1;font-weight:900;letter-spacing:-2px;margin:6px 0}.hl .big small{font-size:22px;margin-left:4px;letter-spacing:0}
+.hl p{margin:0;opacity:.9;font-size:14px}.spark{display:flex;align-items:flex-end;gap:3px;height:46px;margin-top:14px}.spark i{flex:1;background:rgba(255,255,255,.75);border-radius:3px 3px 1px 1px;min-width:4px}.sx{font-size:12px!important;opacity:.7!important;margin-top:4px!important}
+.rings{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative;z-index:1}
+.ring{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ring svg{width:100%;max-width:118px;height:auto}.ring b{position:absolute;top:0;left:0;right:0;aspect-ratio:1;max-width:118px;margin:0 auto;display:grid;place-items:center;font-size:21px;font-weight:900}
+.ring b small{font-size:11px;font-weight:700;opacity:.8;margin-left:1px}.ring span{font-size:12.5px;font-weight:700;opacity:.92;margin-top:6px;line-height:1.35}
+.sh{margin:28px 2px 12px;font-size:18px;font-weight:800}.sh small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pcard,.tcard,.gcard{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px}.pcard.wide{grid-row:span 2}
+.pcard h4,.tcard h4,.gcard h4{margin:0 0 12px;font-size:15px;font-weight:800}.tn{margin:-8px 0 12px;font-size:12.5px;color:var(--mute)}
+.uni{display:flex;gap:2px;height:30px;border-radius:8px;overflow:hidden;margin:4px 0 10px}.uni i{min-width:3px}
+.ulg{display:flex;flex-direction:column;gap:6px;font-size:14px}.ulg span{display:flex;align-items:center;gap:8px}.ulg i{width:12px;height:12px;border-radius:4px;flex:none}.ulg b{margin-left:auto}
+.sqrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.sqrow div{text-align:center}.sqrow b{display:block;font-size:26px;font-weight:900;color:var(--blue)}.sqrow span{font-size:12.5px;color:var(--mute)}
+.pb{display:grid;grid-template-columns:minmax(70px,38%) 1fr 34px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}.pb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pb b{text-align:right}
+.tb{height:10px;background:var(--track);border-radius:99px;overflow:hidden}.tb i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.sat{width:100%;border-collapse:collapse}.sat th{text-align:left;font-size:12.5px;padding:8px 10px;background:var(--soft)}.sat td{padding:8px 10px;border-bottom:1px solid #eef0f6;font-size:14px;vertical-align:middle}
+.sat tr.ph td{background:transparent;font-weight:800;color:var(--blue);font-size:13px;padding-top:14px}.sat .qid{font-weight:800;white-space:nowrap}.sat small{color:var(--mute)}.sat td:last-child{display:flex;align-items:center;gap:10px;min-width:260px}
+.mch{flex:none;width:52px;text-align:center;font-weight:900;font-size:15px;border-radius:10px;padding:3px 0;background:var(--soft);color:var(--ink)}.mch.none{background:#e9ecf6;color:var(--mute)}
+.dvb{flex:1;display:flex;gap:2px;height:14px;border-radius:5px;overflow:hidden}.dvb i{min-width:2px;color:#fff;font-size:11px;font-weight:800;font-style:normal;display:grid;place-items:center}
+.dvb.big{height:34px;border-radius:9px;margin:4px 0 12px}.dvb.empty{background:#eef0f6;color:var(--mute);font-size:12px;display:grid;place-items:center}
+.gb2{display:grid;grid-template-columns:minmax(90px,40%) 1fr 40px 40px;gap:8px;align-items:center;font-size:13.5px;margin:7px 0}.gb2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gb2 b{text-align:right;font-weight:800}.gb2 small{color:var(--mute);text-align:right}.gb2.off{opacity:.45}
+.gt2{height:12px;background:var(--track);border-radius:99px;overflow:hidden}.gt2 i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8fa6ff,#2f54eb)}
+.tcard ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tcard li{display:grid;grid-template-columns:24px 1fr 42px;gap:8px;align-items:start}
+.tcard li em{font-style:normal;width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--blue);font-weight:900;display:grid;place-items:center;font-size:13px}
+.tcard li:first-child em{background:var(--blue);color:#fff}.tcard li span{display:block;font-size:13.5px;line-height:1.4;margin-bottom:4px}.tcard li b{text-align:right;font-size:14px}
+.q12l{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.q12l span{display:inline-flex;align-items:center;gap:6px}.q12l i{width:10px;height:10px;border-radius:3px}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.voices figure{margin:0;background:var(--paper);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;position:relative}
+.voices figure::before{content:"\201C";position:absolute;top:-6px;left:14px;font-size:54px;color:#c9d4ff;font-family:Georgia,serif}
+.voices blockquote{margin:14px 0 10px;font-size:14.5px;line-height:1.6}.voices figcaption{font-size:12px;color:var(--mute)}
+@media(max-width:1000px){.rings{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.voices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.sat th:nth-child(3),.sat td.n{display:none}.sat td{padding:7px 6px}.hero2{grid-template-columns:1fr}.grid2,.grid4,.voices{grid-template-columns:1fr}.pcard.wide{grid-row:auto}.sat td:last-child{min-width:170px}}
+@media print{.band,.tabs,.ovbar .btn,.ovbar select,.warn{display:none!important}body{background:#fff}.hero2,.pcard,.tcard,.gcard,.panel,.voices figure{box-shadow:none;border:1px solid #dfe3ef;break-inside:avoid}.hero2{-webkit-print-color-adjust:exact;print-color-adjust:exact}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -304,10 +344,10 @@ dialog{border-radius:var(--r)}
   <div class="brand"><i>M</i><div><b>MEGAversity</b><small>유학생 만족도 조사 · 관리자</small></div></div>
   <span class="badge" id="mode"></span><span class="sp"></span><span id="hlogos" class="hlogos"></span>
   <span id="who" class="who"></span>
-  <button id="reload" hidden>새로고침</button><button id="logout" hidden>로그아웃</button>
+  <a id="sheetBtn" class="hbtn" target="_blank" rel="noopener" hidden>원본 시트 열기 ↗</a><button id="reload" hidden>새로고침</button><button id="logout" hidden>로그아웃</button>
 </div></header>
 <nav class="tabs" id="tabs" hidden><div class="bin">
-  <a href="#dash">응답 현황</a><a href="#items">문항 관리</a><a href="#responses">응답 결과</a><a href="#settings">설정</a>
+  <a href="#overview">결과 한눈에</a><a href="#dash" data-admin>응답 현황</a><a href="#items" data-admin>문항 관리</a><a href="#responses">응답 결과</a><a href="#settings" data-admin>설정</a>
 </div></nav>
 <main id="main"></main>
 <dialog id="dlg"><div class="dh"><b id="dlgT"></b><span style="flex:1"></span><button class="btn sm" id="dlgX">닫기</button></div><div class="db" id="dlgB"></div></dialog>
@@ -320,8 +360,9 @@ dialog{border-radius:var(--r)}
    ========================================================================= */
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbznViu76RBQkllGVUk-A_4ajY1rnLgGShpj_VE-hxbH2F1upghjizTDMC4lQtwjh41Bkg/exec',              // 예: 'https://script.google.com/macros/s/AKfy.../exec'
+  SHEET_URL: 'https://docs.google.com/spreadsheets/d/1q75kdDn9bFCr8eNOVbifpGbu83K36ZCJOWL2Sdl9yMI/edit', // 원본 응답 시트
   DEMO_PASSWORD: 'demo',    // 데모 모드 관리자 비밀번호 (실서비스는 Apps Script 쪽 ADMIN_PW 사용)
-  VERSION: '1.0.0'
+  VERSION: '1.1.0'
 };
 
 const LANGS = [
@@ -670,10 +711,11 @@ const Demo = {
     return { ok: true, rid };
   },
   check(pw) { if (pw !== CONFIG.DEMO_PASSWORD) throw new Error('비밀번호가 올바르지 않습니다.'); },
-  login({ pw }) { this.check(pw); return { ok: true }; },
+  login({ pw }) { return { ok: true, role: this.role(pw) }; },
+  role(pw) { if (pw === CONFIG.DEMO_PASSWORD) return 'admin'; if (pw === 'view') return 'viewer'; throw new Error('접속 코드가 올바르지 않습니다.'); },
   getAll({ pw }) {
-    this.check(pw);
-    return { ok: true, survey: this.survey(), settings: this.settings(), responses: Store.get('mv_responses', []), contacts: Store.get('mv_contacts', []) };
+    const role = this.role(pw), contacts = Store.get('mv_contacts', []);
+    return { ok: true, role, survey: this.survey(), settings: this.settings(), responses: Store.get('mv_responses', []), contacts: role === 'admin' ? contacts : [], contactCount: contacts.length };
   },
   saveSurvey({ pw, survey }) { this.check(pw); Store.set('mv_survey', survey); return { ok: true }; },
   saveSettings({ pw, settings }) { this.check(pw); Store.set('mv_settings', settings); return { ok: true }; },
@@ -2702,12 +2744,12 @@ async function copy(text) { try { await navigator.clipboard.writeText(text); toa
 $('#mode').textContent = Api.demo ? '데모 모드 · 이 브라우저에만 저장' : '구글 시트 연결됨';
 if (Api.demo) $('#mode').classList.add('demo');
 function loginView(err) {
-  $('#tabs').hidden = true; $('#reload').hidden = $('#logout').hidden = true;
-  $('#main').innerHTML = `<div class="panel login"><h2>관리자 로그인</h2><p class="lede">문항 수정과 결과 확인은 관리자만 이용할 수 있습니다.</p>
-    <form id="lf"><label class="f" for="pw">비밀번호</label><input type="password" id="pw" autocomplete="current-password" required>
-    <button class="btn pri" style="width:100%">로그인</button></form>
+  $('#tabs').hidden = true; $('#reload').hidden = $('#logout').hidden = $('#sheetBtn').hidden = true;
+  $('#main').innerHTML = `<div class="panel login"><h2>설문 결과 · 관리자</h2><p class="lede">접속 코드를 입력하면 응답 결과를 한눈에 볼 수 있습니다.</p>
+    <form id="lf"><label class="f" for="pw">접속 코드</label><input type="password" id="pw" autocomplete="current-password" required>
+    <button class="btn pri" style="width:100%">들어가기</button></form>
     ${err ? `<p style="color:var(--acc);font-weight:600">${esc(err)}</p>` : ''}
-    <p class="hint">${Api.demo ? `데모 모드 비밀번호: <b>${esc(CONFIG.DEMO_PASSWORD)}</b> — 실제 운영 시에는 Apps Script의 ADMIN_PW를 사용합니다.` : '창을 닫으면 다시 로그인해야 합니다.'}</p></div>`;
+    <p class="hint">${Api.demo ? `데모 모드 — 관리자 <b>${esc(CONFIG.DEMO_PASSWORD)}</b> · 결과 열람 <b>view</b>` : '창을 닫으면 다시 로그인해야 합니다.'}</p></div>`;
   $('#lf').onsubmit = async (e) => { e.preventDefault(); PW = $('#pw').value; try { await load(); try { sessionStorage.setItem('mv_pw', PW); } catch (x) {} } catch (x) { loginView(x.message); } };
   $('#pw').focus();
 }
@@ -2717,10 +2759,15 @@ async function load() {
   D.fromDefault = !(r.survey && r.survey.items && r.survey.items.length);
   D.settings = Object.assign({ open: true, reviewMode: false, activeLangs: ['ko', 'vi', 'zh', 'km', 'en'] }, r.settings || {});
   D.responses = r.responses || []; D.contacts = r.contacts || [];
+  D.role = r.role || 'admin'; D.contactCount = r.contactCount != null ? r.contactCount : D.contacts.length;
+  D.sheetUrl = r.sheetUrl || CONFIG.SHEET_URL || '';
   D.reviewCount = D.responses.filter((o) => o['구분'] === '검토').length;
   R = D.responses.filter((o) => o['구분'] !== '검토').map((o) => ({ rid: o['응답ID'], ts: String(o['제출시각'] || ''), lang: o['언어'] || '', dur: Number(o['소요시간(초)']) || 0, ans: parseRow(D.survey, o) }));
   if (!dirty) E = clone(D.survey);
   $('#tabs').hidden = false; $('#reload').hidden = $('#logout').hidden = false;
+  $$('#tabs [data-admin]').forEach((a) => { a.hidden = D.role !== 'admin'; });
+  const sb = $('#sheetBtn'); sb.hidden = !D.sheetUrl; sb.href = D.sheetUrl || '#';
+  $('#who').textContent = D.role === 'admin' ? '관리자' : '결과 열람';
   renderLogos();
   route();
 }
@@ -2728,9 +2775,10 @@ $('#reload').onclick = () => load().then(() => toast('최신 데이터를 불러
 $('#logout').onclick = () => { try { sessionStorage.removeItem('mv_pw'); } catch (e) {} PW = ''; loginView(); };
 window.addEventListener('hashchange', () => { if (PW) route(); });
 function route() {
-  const v = (location.hash || '#dash').slice(1);
+  let v = (location.hash || '#overview').slice(1);
+  if (D.role !== 'admin' && !['overview', 'responses'].includes(v)) v = 'overview';
   $$('#tabs a').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
-  ({ dash: dashView, items: itemsView, responses: respView, settings: settingsView }[v] || dashView)();
+  ({ overview: overviewView, dash: dashView, items: itemsView, responses: respView, settings: settingsView }[v] || overviewView)();
 }
 
 /* ---------------- 통계 ---------------- */
@@ -2771,6 +2819,131 @@ function stackBar(s) {
 function legend(it) { return `<div class="legend">${it.options.map((o, i) => `<span><i style="background:${SCALE_COLORS[i]}"></i>${5 - i} ${esc(tr(o.t, 'ko'))}</span>`).join('')}</div>`; }
 function groupCounts(rows, it) { const s = stat(it, rows); return s; }
 
+/* ---------------- 결과 한눈에 (인포그래픽) ---------------- */
+let of = { d1: '', d0: '' };
+const UNI_COLORS = ['#2f54eb', '#12a88a', '#e8590c'];
+const pctTxt = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
+function ring(value, max, label, sub, color = '#fff') {
+  const r = 34, c = 2 * Math.PI * r, f = isNaN(value) ? 0 : Math.max(0, Math.min(1, value / max));
+  return `<div class="ring" role="img" aria-label="${esc(label)} ${isNaN(value) ? '응답 없음' : esc(String(value))}">
+    <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="8"/>
+    <circle cx="40" cy="40" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/></svg>
+    <b>${sub}</b><span>${esc(label)}</span></div>`;
+}
+/* 5점 척도 분포: 5(파랑) → 1(빨강), 칸 사이 2px 간격 */
+function divBar(s, big) {
+  if (!s || !s.n) return `<div class="dvb empty${big ? ' big' : ''}">응답 없음</div>`;
+  return `<div class="dvb${big ? ' big' : ''}">${s.dist.map((c, i) => c ? `<i style="flex:${c};background:${SCALE_COLORS[i]}" title="${5 - i}점 ${c}명 (${pct(c, s.n)}%)">${big && c / s.n >= .08 ? Math.round(c / s.n * 100) + '%' : ''}</i>` : '').join('')}</div>`;
+}
+function meanChip(m) { return isNaN(m) ? '<span class="mch none">–</span>' : `<span class="mch" style="--p:${((m - 1) / 4 * 100).toFixed(1)}%">${m.toFixed(2)}</span>`; }
+function topList(it, rows, k = 3) {
+  if (!it) return '';
+  const s = stat(it, rows), N = rows.filter((r) => r.ans[it.id] != null).length;
+  const order = s.counts.map((c, i) => i).filter((i) => s.counts[i] > 0).sort((a, b) => s.counts[b] - s.counts[a]).slice(0, k);
+  const max = Math.max(1, ...order.map((i) => s.counts[i]));
+  return `<div class="tcard"><h4>${esc(shortLabel(it))}</h4><p class="tn">${N}명 응답${it.type === 'multi' ? ' · 복수 선택' : ''}</p>
+    ${order.length ? `<ol>${order.map((i, r) => `<li><em>${r + 1}</em><div><span>${esc(tr(it.options[i].t, 'ko'))}</span>
+      <div class="tb"><i style="width:${s.counts[i] / max * 100}%"></i></div></div><b>${pctTxt(s.counts[i], N)}</b></li>`).join('')}</ol>` : '<p class="hint">아직 응답이 없습니다.</p>'}</div>`;
+}
+function overviewView() {
+  const rows = R.filter((r) => (!of.d1 || String(r.ans.D1) === of.d1) && (!of.d0 || String(r.ans.D0) === of.d0));
+  const n = rows.length, I = item;
+  const st = (id) => I(id) ? stat(I(id), rows) : null;
+  const q92 = st('Q9-2'), q91 = st('Q9-1'), q12 = st('Q12'), q2 = st('Q2'), q4 = st('Q4');
+  const ts = rows.map((r) => r.ts).filter(Boolean).sort();
+  const days = {}; rows.forEach((r) => { const d = r.ts.slice(0, 10); if (d) days[d] = (days[d] || 0) + 1; });
+  const dk = Object.keys(days).sort(), dmax = Math.max(1, ...dk.map((k) => days[k]));
+  const avgDur = n ? rows.reduce((a, r) => a + r.dur, 0) / n / 60 : 0;
+  const top2 = (s) => s && s.n ? Math.round((s.dist[0] + s.dist[1]) / s.n * 100) : NaN;
+  /* 응답자 구성 */
+  const uni = I('D1') ? stat(I('D1'), rows) : null;
+  const uniTot = uni ? uni.counts.reduce((a, b) => a + b, 0) : 0;
+  const prof = (id, opt = {}) => {
+    const it = I(id); if (!it) return '';
+    const s = stat(it, rows), cnt = it.type === 'scale' ? s.dist : s.counts, labels = it.type === 'scale' ? it.options.map((o) => tr(o.t, 'ko').split(' / ')[1] || tr(o.t, 'ko')) : it.options.map((o) => tr(o.t, 'ko'));
+    const tot = cnt.reduce((a, b) => a + b, 0), max = Math.max(1, ...cnt);
+    let idx = cnt.map((c, i) => i); if (opt.sort) idx.sort((a, b) => cnt[b] - cnt[a]);
+    if (opt.hideZero) idx = idx.filter((i) => cnt[i] > 0);
+    return `<div class="pcard"><h4>${esc(opt.title || shortLabel(it))}</h4>${tot ? idx.map((i) => `<div class="pb" title="${esc(labels[i])} ${cnt[i]}명"><span>${esc(labels[i])}</span><div class="tb"><i style="width:${cnt[i] / max * 100}%"></i></div><b>${cnt[i]}</b></div>`).join('') : '<p class="hint">응답 없음</p>'}</div>`;
+  };
+  const sq = I('SQ') ? stat(I('SQ'), rows) : null;
+  const both = rows.filter((r) => Array.isArray(r.ans.SQ) && r.ans.SQ.includes(1) && r.ans.SQ.includes(2)).length;
+  /* 영역별 만족도 (5점 척도) */
+  const parts = []; let cur = null;
+  D.survey.items.forEach((it) => {
+    if (it.type === 'section') { cur = { t: tr(it.title, 'ko'), list: [] }; parts.push(cur); return; }
+    if (it.type === 'scale' && !/^D/.test(it.id) && cur) cur.list.push(it);
+  });
+  const satRows = parts.filter((p) => p.list.length).map((p) => `<tr class="ph"><td colspan="4">${esc(p.t)}</td></tr>` + p.list.map((it) => {
+    const s = stat(it, rows);
+    return `<tr><td class="qid">${esc(it.id)}</td><td>${esc(shortLabel(it))}${s.na ? `<small> · 해당 없음 ${s.na}</small>` : ''}</td><td class="n">${s.n}</td><td>${meanChip(s.mean)}${divBar(s)}</td></tr>`;
+  }).join('')).join('');
+  /* 교과목·분야별 */
+  const gridCard = (id, title) => {
+    const it = I(id); if (!it) return '';
+    const s = stat(it, rows), list = s.rows.filter((x) => !x.other || x.n).map((x) => ({ ...x, label: x.label.replace(/^\[\d학기\]\s*/, '') }));
+    const sorted = list.slice().sort((a, b) => (b.n ? b.mean : -1) - (a.n ? a.mean : -1));
+    return `<div class="gcard"><h4>${esc(title)}</h4><p class="tn">5점 만점 평균 · 막대 옆 숫자는 응답 수 (${esc(tr(it.na, 'ko'))} 제외)</p>
+      ${sorted.map((x) => `<div class="gb2${x.n ? '' : ' off'}" title="${esc(x.label)} — 평균 ${x.n ? x.mean.toFixed(2) : '-'}, ${x.n}명"><span>${esc(x.label)}</span>
+        <div class="gt2"><i style="width:${x.n ? ((x.mean - 1) / 4 * 100).toFixed(1) : 0}%"></i></div><b>${x.n ? x.mean.toFixed(2) : '–'}</b><small>${x.n}명</small></div>`).join('')}</div>`;
+  };
+  /* 목소리 */
+  const voices = [];
+  rows.slice().reverse().forEach((r) => { ['Q14', 'Q12-1'].forEach((k) => { const v = r.ans[k]; if (v && String(v).trim().length > 4) voices.push({ t: String(v).trim(), k, lang: r.lang }); }); });
+  const LBL = Object.fromEntries(LANGS.map((l) => [l.code, l.name]));
+  $('#main').innerHTML = `<div class="ov">
+  <div class="ovbar"><div><h2>결과 한눈에</h2><p class="lede">${Api.demo ? '데모 데이터 기준' : '구글 시트 응답 기준'} · ${esc(nowStr().slice(0, 16))} 불러옴${D.reviewCount ? ` · 검토용 응답 ${D.reviewCount}건 제외` : ''}</p></div><span class="sp"></span>
+    ${filterSel('D1', 'd1', of)}${filterSel('D0', 'd0', of)}
+    ${D.sheetUrl ? `<a class="btn" href="${esc(D.sheetUrl)}" target="_blank" rel="noopener">원본 시트 열기 ↗</a>` : ''}<button class="btn" id="ovPrint">인쇄 · PDF</button></div>
+  ${D.settings.reviewMode ? '<div class="warn"><b>검토 모드</b>가 켜져 있어 학생 응답이 아직 정식으로 집계되지 않을 수 있습니다.</div>' : ''}
+
+  <section class="hero2">
+    <div class="hl"><span class="kick">총 응답</span><b class="big">${n}<small>명</small></b>
+      <p>${ts.length ? `${esc(ts[0].slice(0, 10))} ~ ${esc(ts[ts.length - 1].slice(0, 10))}` : '아직 응답이 없습니다'}${n ? ` · 평균 ${avgDur.toFixed(1)}분` : ''}</p>
+      ${dk.length ? `<div class="spark" role="img" aria-label="일별 응답 수">${dk.slice(-21).map((k) => `<i style="height:${Math.max(6, days[k] / dmax * 100)}%" title="${esc(k)} · ${days[k]}명"></i>`).join('')}</div><p class="sx">최근 ${Math.min(21, dk.length)}일 일별 응답</p>` : ''}</div>
+    <div class="rings">
+      ${ring(q92 && q92.mean, 5, '전반적 만족도', q92 && q92.n ? q92.mean.toFixed(2) + '<small>/5</small>' : '–', '#ffcc33')}
+      ${ring(top2(q91), 100, '추천 의향 (추천 이상)', isNaN(top2(q91)) ? '–' : top2(q91) + '<small>%</small>', '#7ee0c3')}
+      ${ring(top2(q12), 100, '경북 취업·정주 의향', isNaN(top2(q12)) ? '–' : top2(q12) + '<small>%</small>', '#ffb48a')}
+      ${ring(q2 && q2.mean, 5, '공동교육과정 수업', q2 && q2.n ? q2.mean.toFixed(2) + '<small>/5</small>' : '–', '#fff')}
+      ${ring(q4 && q4.mean, 5, '비교과 프로그램', q4 && q4.n ? q4.mean.toFixed(2) + '<small>/5</small>' : '–', '#fff')}
+    </div>
+  </section>
+
+  <h3 class="sh">누가 응답했나요</h3>
+  <div class="grid2">
+    <div class="pcard wide"><h4>대학</h4>
+      ${uniTot ? `<div class="uni">${uni.counts.map((c, i) => c ? `<i style="flex:${c};background:${UNI_COLORS[i]}" title="${esc(tr(I('D1').options[i].t, 'ko'))} ${c}명"></i>` : '').join('')}</div>
+      <div class="ulg">${uni.counts.map((c, i) => `<span><i style="background:${UNI_COLORS[i]}"></i>${esc(tr(I('D1').options[i].t, 'ko'))} <b>${c}명</b> ${pctTxt(c, uniTot)}</span>`).join('')}</div>` : '<p class="hint">응답 없음</p>'}
+      ${sq ? `<div class="sqrow"><div><b>${pctTxt(sq.counts[0], n)}</b><span>공동교육과정 수업 참여</span></div><div><b>${pctTxt(sq.counts[1], n)}</b><span>비교과 프로그램 참여</span></div><div><b>${pctTxt(both, n)}</b><span>둘 다 참여</span></div></div>` : ''}</div>
+    ${prof('D0', { sort: true, hideZero: true, title: '국적' })}
+    ${prof('D2', { title: '학년' })}
+    ${prof('D5', { title: '수강 트랙' })}${prof('D6', { title: '성별' })}
+    ${prof('D4', { title: '한국어 구사능력' })}
+  </div>
+
+  <h3 class="sh">영역별 만족도 <small>5점 만점 평균 · 막대는 응답 분포 (파랑 = 긍정, 빨강 = 부정)</small></h3>
+  <div class="panel"><div style="overflow-x:auto"><table class="sat"><thead><tr><th>문항</th><th>내용</th><th class="n">응답</th><th>평균 · 분포</th></tr></thead><tbody>${satRows}</tbody></table></div>
+    <div class="legend"><span><i style="background:var(--s5)"></i>5 매우 긍정</span><span><i style="background:var(--s4)"></i>4</span><span><i style="background:var(--s3)"></i>3 보통</span><span><i style="background:var(--s2)"></i>2</span><span><i style="background:var(--s1)"></i>1 매우 부정</span></div></div>
+
+  <h3 class="sh">교과목별 · 분야별 만족도</h3>
+  <div class="grid2">${gridCard('Q2-1', '공동교육과정 교과목별')}${gridCard('Q4-1', '비교과 프로그램 분야별')}</div>
+
+  <h3 class="sh">학생들이 가장 많이 꼽은 것</h3>
+  <div class="grid4">${['Q9', 'Q11', 'Q6-2', 'Q10', 'Q2-3', 'Q5-2', 'Q4-2', 'Q1-1'].map((id) => topList(I(id), rows)).join('')}</div>
+
+  <h3 class="sh">지역 정주</h3>
+  <div class="grid2"><div class="pcard"><h4>졸업 후 경북 취업·정주 의향</h4>${divBar(q12, true)}
+    ${q12 && q12.n ? `<div class="q12l">${I('Q12').options.map((o, i) => `<span><i style="background:${SCALE_COLORS[i]}"></i>${esc(tr(o.t, 'ko').replace(/\s*\(.*\)$/, ''))} <b>${q12.dist[i]}</b></span>`).join('')}</div>` : ''}</div>
+    ${topList(I('Q13'), rows, 5)}</div>
+
+  <h3 class="sh">학생들의 목소리 <small>Q14 한국에서의 목표 · Q12-1 정주 희망 이유 (최근 응답 순)</small></h3>
+  <div class="voices">${voices.slice(0, 9).map((v) => `<figure><blockquote>${esc(v.t.length > 220 ? v.t.slice(0, 220) + '…' : v.t)}</blockquote><figcaption>${esc(v.k)} · ${esc(LBL[v.lang] || v.lang)}</figcaption></figure>`).join('') || '<p class="hint">아직 서술형 응답이 없습니다.</p>'}</div>
+  </div>`;
+  $$('#main [data-f]').forEach((sel) => sel.onchange = () => { of[sel.dataset.f] = sel.value; overviewView(); });
+  $('#ovPrint').onclick = () => window.print();
+}
+
 /* ---------------- 응답 현황 ---------------- */
 function dashView() {
   const n = R.length, td = R.filter((r) => r.ts.startsWith(today())).length;
@@ -2790,7 +2963,7 @@ function dashView() {
   ${D.settings.reviewMode ? '<div class="warn"><b>검토 모드</b>가 켜져 있습니다. 학생 배포 전에 설정 탭에서 꺼 주세요.</div>' : ''}
   ${D.reviewCount ? `<p class="hint">검토 모드로 제출된 응답 ${D.reviewCount}건은 모든 집계에서 제외됩니다(시트에는 구분=검토로 남아 있음).</p>` : ''}
   <div class="grid g4"><div class="panel kpi hi"><b>${n}</b><span>총 응답</span></div><div class="panel kpi"><b>${td}</b><span>오늘 응답</span></div>
-  <div class="panel kpi"><b>${avgDur ? avgDur.toFixed(1) : '-'}<small style="font-size:16px"> 분</small></b><span>평균 소요시간</span></div><div class="panel kpi"><b>${D.contacts.length}</b><span>추첨 연락처 등록</span></div></div>
+  <div class="panel kpi"><b>${avgDur ? avgDur.toFixed(1) : '-'}<small style="font-size:16px"> 분</small></b><span>평균 소요시간</span></div><div class="panel kpi"><b>${D.contactCount}</b><span>추첨 연락처 등록</span></div></div>
   <div class="grid g2" style="margin-top:14px">
    <div class="panel"><h3>일별 응답 추이 <span class="hint">(최근 14일)</span></h3>${dk.length ? `<div class="cols">${dk.map((k) => `<div style="height:${days[k] / dmax * 100}%"><span>${days[k]}</span></div>`).join('')}</div><div class="colx">${dk.map((k) => `<span>${k.slice(5).replace('-', '/')}</span>`).join('')}</div>` : '<p class="hint">아직 응답이 없습니다.</p>'}</div>
    <div class="panel"><h3>응답 언어</h3>${hbars(LANGS.map((l) => l.name), langs, n, { hl: false })}</div>
@@ -3185,17 +3358,17 @@ function respView() {
   <div class="panel scroll"><table class="stack"><thead><tr><th>응답ID</th><th>제출시각</th><th>언어</th><th>대학</th><th>국적</th><th>학년</th><th>전공</th><th class="n">Q2</th><th class="n">Q3</th><th class="n">Q4</th><th class="n">Q12</th></tr></thead>
   <tbody>${rows.slice().reverse().map((r) => `<tr data-rid="${esc(r.rid)}" style="cursor:pointer"><td><b>${esc(r.rid)}</b></td><td class="n">${esc(r.ts.slice(0, 16))}</td><td>${esc(r.lang)}</td><td>${esc(lab('D1', r))}</td><td>${esc(lab('D0', r))}</td><td>${esc(lab('D2', r))}</td><td>${esc(['D3-1', 'D3-2', 'D3-3', 'D3'].map((k) => lab(k, r)).filter(Boolean).join(', '))}</td>
    <td class="n">${esc(r.ans.Q2 ?? '')}</td><td class="n">${esc(r.ans.Q3 ?? '')}</td><td class="n">${esc(r.ans.Q4 ?? '')}</td><td class="n">${esc(r.ans.Q12 ?? '')}</td></tr>`).join('') || '<tr><td colspan="11" class="hint">응답이 없습니다.</td></tr>'}</tbody></table></div>
-  <div class="panel" style="margin-top:14px"><div class="bar" style="margin:0 0 10px"><h3 style="margin:0">기프티콘 추첨 <span class="hint">(동의자 ${D.contacts.length}명)</span></h3><span class="sp"></span>
+  ${D.role === 'admin' ? `<div class="panel" style="margin-top:14px"><div class="bar" style="margin:0 0 10px"><h3 style="margin:0">기프티콘 추첨 <span class="hint">(동의자 ${D.contacts.length}명)</span></h3><span class="sp"></span>
    <button class="btn sm" id="tgl">${showPhone ? '번호 가리기' : '번호 보기'}</button><input type="number" id="dn" value="10" min="1" style="width:80px"><button class="btn dark" id="draw">추첨</button></div>
-   <div id="winners" class="hint">연락처는 응답 내용과 분리된 Contacts 탭에 저장됩니다. 경품 발송 후에는 즉시 파기하세요.</div></div>`;
+   <div id="winners" class="hint">연락처는 응답 내용과 분리된 Contacts 탭에 저장됩니다. 경품 발송 후에는 즉시 파기하세요.</div></div>` : ''}`;
   $$('[data-f]').forEach((s) => s.onchange = () => { rf[s.dataset.f] = s.value; respView(); });
   $('#q').onchange = (e) => { rf.q = e.target.value.trim(); respView(); };
   $$('tr[data-rid]').forEach((tr_) => tr_.onclick = () => detail(R.find((r) => r.rid === tr_.dataset.rid)));
   $('#csv1').onclick = () => download(fileName('응답원자료(보기문구)', 'csv'), csv(rows, true), 'text/csv');
   $('#csv2').onclick = () => download(fileName('응답원자료(코드)', 'csv'), csv(rows, false), 'text/csv');
   $('#cp').onclick = () => copy(csv(rows, true).replace(/^﻿/, '').replace(/,/g, '\t'));
-  $('#tgl').onclick = () => { showPhone = !showPhone; respView(); };
-  $('#draw').onclick = () => {
+  if ($('#tgl')) $('#tgl').onclick = () => { showPhone = !showPhone; respView(); };
+  if ($('#draw')) $('#draw').onclick = () => {
     const n = Math.max(1, Number($('#dn').value) || 1), pool = D.contacts.slice();
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
     const w = pool.slice(0, n);
